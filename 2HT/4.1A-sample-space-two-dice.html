@@ -58,9 +58,12 @@ table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;back
 #race .f{font-size:24px;color:var(--muted)}
 #race .bar.top{background:var(--amber)}
 table.ss{border-collapse:collapse;font-size:30px;margin:auto}
-table.ss th{background:var(--navy);color:#fff;width:62px;height:48px}
+table.ss th{background:var(--navy);color:#fff;width:62px;height:48px;border:2px solid var(--navy)}
 table.ss th.c{background:var(--teal)}
-table.ss th.corner{background:#fff;color:var(--muted);font-size:24px;font-weight:400}
+table.ss th.corner{background:var(--navy);color:#fff}
+.sswrap{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:4px 8px}
+.sswrap .d2{grid-column:2;text-align:center;font-size:24px;color:var(--muted);font-weight:700}
+.sswrap .d1{writing-mode:vertical-rl;font-size:24px;color:var(--muted);font-weight:700}
 table.ss td{border:2px solid var(--navy);width:62px;height:48px;text-align:center;background:#fff;transition:background .3s,transform .2s;font-weight:700}
 table.ss td.hl{background:#FFD98A}
 table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
@@ -91,7 +94,7 @@ table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
  <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:10px">
   <button class="btn ghost" id="ssShow" style="align-self:center">Show the sample space diagram ▶</button>
   <div id="ssWrap" style="display:none"><p class="sub" style="text-align:center">Sample space diagram: two dice, add the pips</p>
-  <table class="ss" id="ss"></table></div>
+  <div class="sswrap"><div class="d2">die 2 →</div><div class="d1">die 1 →</div><table class="ss" id="ss"></table></div></div>
  </div>
 </div>
 </main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“There are ___ outcomes, because 6 · 6 = 36.” · “I predict ___, because ___.”<br>“The sum ___ is most probable, because it has ___ cells.”</span></div>
@@ -117,7 +120,7 @@ function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.c
 const P=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
 function face(el,n){el.innerHTML='';for(let k=0;k<9;k++){const i=document.createElement('i');if(P[n].includes(k))i.className='on';el.appendChild(i)}}
 // table
-let h='<tr><th class="corner">die 1 ↓<br>die 2 →</th>'+[1,2,3,4,5,6].map(c=>'<th class="c">'+c+'</th>').join('')+'</tr>';
+let h='<tr><th class="corner">+</th>'+[1,2,3,4,5,6].map(c=>'<th>'+c+'</th>').join('')+'</tr>';
 for(let r=1;r<=6;r++){h+='<tr><th>'+r+'</th>';for(let c=1;c<=6;c++)h+=`<td id="c${r}${c}">${r+c}</td>`;h+='</tr>'}
 $('#ss').innerHTML=h;
 // race
