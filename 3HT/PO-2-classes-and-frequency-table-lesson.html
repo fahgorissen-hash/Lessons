@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3HT · PO 2 classes and frequency table</title><style>:root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1d33;font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
+section.slide{position:absolute;inset:0;display:none;padding:96px 56px 70px}
+section.slide.on{display:block}
+section.slide>.bar{position:absolute;left:0;top:0;right:0;height:72px;background:var(--accent)}
+section.slide.teal>.bar{background:var(--teal)}
+section.slide.navy>.bar{background:var(--navy)}
+section.slide>.foot{position:absolute;left:56px;bottom:16px;font-size:12px;color:var(--muted)}
+section.slide>.school{position:absolute;right:28px;top:14px;height:44px;padding:0 14px;border-radius:8px;background:#fff;color:var(--navy);font-weight:bold;font-size:16px;line-height:1.05;display:flex;align-items:center;text-align:center}
+h1{font-size:36px;margin:0 0 6px}
+.sub{font-size:24px;color:var(--muted);margin:0 0 18px}
+.big{font-size:30px}
+.card{background:var(--card);border-radius:14px;padding:18px 22px}
+.row{display:flex;gap:24px}
+.col{flex:1}
+.title-box{border:2px solid var(--ink);padding:18px 40px;font-size:26px;letter-spacing:3px;text-transform:uppercase;display:inline-block;background:#fff}
+.say{position:absolute;left:56px;right:56px;bottom:46px;height:76px;display:flex;background:var(--card);border-radius:4px}
+.say b{background:var(--accent);color:#fff;width:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.15}
+section.teal .say b{background:var(--teal)}
+.say span{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-size:20px}
+table.t{border-collapse:collapse;font-size:22px}
+table.t th,table.t td{border:2px solid var(--navy);padding:6px 16px;text-align:center}
+table.t th{background:var(--navy);color:#fff;font-weight:bold}
+table.t td.hd{background:#eceaf7;font-weight:bold}
+.lines{font-size:25px;line-height:1.55}
+.lines div{white-space:nowrap}
+.mc{display:flex;gap:16px;align-items:flex-start;margin:12px 0}
+.mc .n{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;flex:none}
+section.teal .mc .n{background:var(--teal)}
+.mc .q{font-size:23px;font-weight:bold}
+.mc .opts{font-size:21px;margin-top:4px;word-spacing:4px}
+.opt{display:inline-block;padding:1px 10px;border-radius:14px;margin-right:12px}
+.opt.right.shown{background:#d8f3dc;outline:2px solid #2d8a4e}
+.why{font-size:19px;color:#2d6a4f;margin-top:4px}
+.x{color:var(--xr)} .y{color:var(--yb)}
+.u{text-decoration:underline}
+.mistake{color:var(--red);font-weight:bold}
+ul.goals{font-size:26px;line-height:1.6}
+.step{visibility:hidden}
+.step.shown{visibility:visible;animation:fadein .35s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.now{outline:3px solid #ffd54a;outline-offset:4px;border-radius:4px}
+iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff}
+/* control bar */
+#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:6px 8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;font-size:14px;transition:opacity .3s}
+#bar.dim{opacity:0}
+#bar.dim:hover{opacity:1}
+section.slide .notes{display:none}
+#bar button,#bar a{font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+#bar button.on{background:var(--navy);color:#fff}
+#pos{color:var(--muted);padding:0 8px;min-width:150px;text-align:center}
+#timer{font-variant-numeric:tabular-nums;min-width:70px}
+#timer.low{background:#ffe1e1}
+#pen{position:fixed;inset:0;z-index:40;display:none;cursor:crosshair}
+#pen.on{display:block}
+#pentools{position:fixed;right:12px;top:12px;z-index:51;display:none;gap:6px;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line)}
+#pentools.on{display:flex}
+#pentools button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+#pentools button.sel{border-color:#000}
+#pentools .clear{width:auto;border-radius:8px;border:1px solid var(--line);background:#fff;padding:0 10px}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(28,29,51,.96);display:none;overflow:auto;padding:30px}
+#overview.on{display:block}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+#overview .tile{background:#fff;border-radius:10px;padding:12px 14px;cursor:pointer;font-size:16px;min-height:80px;border:3px solid transparent}
+#overview .tile.cur{border-color:#ffd54a}
+#overview .tile small{color:var(--muted);display:block}
+#overview h2{color:#fff;margin:0 0 14px;font-size:22px}
+#overview a{color:#ffd54a}
+#notes{position:fixed;right:12px;bottom:66px;width:420px;max-height:50vh;overflow:auto;background:#fffbe6;border:1px solid #e6d27a;border-radius:10px;padding:14px 16px;z-index:55;display:none;font-size:16px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#notes.on{display:block}
+#notes h3{margin:0 0 6px;font-size:15px;color:#7a6400;text-transform:uppercase;letter-spacing:1px}
+.plan img{max-width:100%;max-height:450px;border:1px solid var(--line)}
+@media print{#bar,#pen,#pentools{display:none}}
+table.t.words td{text-align:left}
+.numcards{display:flex;flex-direction:column;gap:10px}
+.nc{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:10px 16px;font-size:22px}
+.nc .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+section.tight .mc{margin:6px 0}
+section.tight .mc .q{font-size:21px}
+section.tight .mc .opts{font-size:19px}
+section.tight h1{font-size:32px}
+section.tight .sub{margin-bottom:8px;font-size:21px}
+.side{color:var(--muted);font-size:19px;margin-left:14px}
+.check{font-size:24px;line-height:1.7}
+.check .box{display:inline-block;width:24px;height:24px;border:2px solid var(--navy);border-radius:4px;margin-right:12px;vertical-align:-4px}
+.cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
+td.hl{background:#fff3b0}
+.lit{background:#fff3b0!important}
+:root{--accent:#3c4090}</style></head>
+<body><div id="stage">
+<section class="slide" data-title="Welcome"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <div class="title-box" style="margin:0 0 22px 0">Welcome to mathematics</div>
+  <div class="row">
+    <div class="col plan" style="flex:1.6"><img src="" alt="Seating plan"></div>
+    <div class="col" style="flex:.75">
+      <div class="card big">PIF, books and homework out, 5 minutes of reading please!</div>
+      <div class="card" style="margin-top:22px;background:#26285e;color:#fff;text-align:center;font-size:32px;font-weight:bold;line-height:1.2;padding:24px">NO DUTCH ZONE<br><span style="font-size:24px;color:#ffd54a">SPEAK ENGLISH</span></div>
+    </div>
+  </div>
+  <div class="notes">Reading time: 5 minutes.</div>
+</section>
+<section class="slide" data-title="Pif-time! Words"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <div class="title-box" style="margin:0 0 22px 0">Pif-time!</div>
+  <div class="row">
+    <div class="col" style="flex:.6"><svg viewBox="0 0 300 160" width="330"><g fill="none" stroke-width="16">
+<path d="M20 150 A130 130 0 0 1 280 150" stroke="#e53935"/><path d="M36 150 A114 114 0 0 1 264 150" stroke="#fb8c00"/>
+<path d="M52 150 A98 98 0 0 1 248 150" stroke="#fdd835"/><path d="M68 150 A82 82 0 0 1 232 150" stroke="#43a047"/>
+<path d="M84 150 A66 66 0 0 1 216 150" stroke="#1e88e5"/><path d="M100 150 A50 50 0 0 1 200 150" stroke="#8e24aa"/></g></svg></div>
+    <div class="col">
+      <h1>Words!</h1>
+      <table class="t words" style="font-size:21px"><tr><th>word</th><th>what it means</th></tr><tr><td><b>class</b></td><td>a group of values, for example 30 –< 60</td></tr><tr><td><b>class width</b></td><td>how wide every class is, for example 30</td></tr><tr><td><b>30 –< 60</b></td><td>from 30 up to 60; the value 60 itself goes in the next class</td></tr><tr><td><b>absolute frequency</b></td><td>how many answers are in a class</td></tr><tr><td><b>relative frequency</b></td><td>the percentage of all answers that are in a class</td></tr><tr><td><b>total</b></td><td>all answers together: n</td></tr></table>
+    </div>
+  </div>
+  <div class="notes">WORDS before the entry ticket. Say each word, the class repeats it.</div>
+</section>
+<section class="slide teal tight" data-title="Last lesson's exit ticket"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <h1>Last lesson's exit ticket: show me with your fingers</h1>
+  <p class="sub">Hold up 1–5 fingers for each question.</p>
+  <div class="mc"><div class="n">1</div><div><div class="q">The measuring rule says “whole minutes”. Which answer follows the rule?</div><div class="opts"><span class="opt">1) half an hour</span><span class="opt right">2) 25</span><span class="opt">3) 25.5</span><span class="opt">4) an hour or so</span><span class="opt">5) not much</span></div><div class="why step" data-s="1">Answer 2: only 25 is a whole number of minutes</div></div></div><div class="mc"><div class="n">2</div><div><div class="q">Which data are quantitative?</div><div class="opts"><span class="opt">1) hair colour</span><span class="opt right">2) shoe size</span><span class="opt">3) birthplace</span><span class="opt">4) sport</span><span class="opt">5) eye colour</span></div><div class="why step" data-s="2">Answer 2: a shoe size is a number</div></div></div><div class="mc"><div class="n">3</div><div><div class="q">How many usable answers does your group need at least?</div><div class="opts"><span class="opt">1) 10</span><span class="opt">2) 15</span><span class="opt">3) 20</span><span class="opt right">4) 25</span><span class="opt">5) 30</span></div><div class="why step" data-s="3">Answer 4: n ≥ 25</div></div></div><div class="mc"><div class="n">4</div><div><div class="q">How confident do you feel about your research question?</div><div class="opts">1 = Not yet &nbsp; 2 = A little &nbsp; 3 = Getting there &nbsp; 4 = Confident &nbsp; 5 = I could teach it!</div></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I chose ___ because …” · “Can you explain why ___ is right?”</span></div>
+  <div class="notes">LAST LESSON'S EXIT TICKET, repeated as a quick start. Press → to show the answers one by one. The last question is the confidence check (no right answer), always last.</div>
+</section>
+<section class="slide" data-title="Today"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <div class="title-box" style="margin:0 0 26px 0">Today</div>
+  <ul class="goals"><li>You check and count your answers.</li><li>You put the answers in 4 to 6 classes.</li><li>You make a frequency table.</li><li>Checkpoint 1: 25 answers and your classes.</li><li>Checkpoint 2: your frequency table.</li></ul>
+</section>
+<section class="slide " data-title="Usable or not? Show me on your whiteboard"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <h1>Usable or not? Show me on your whiteboard</h1>
+  <p class="sub">Only books count. Whole minutes. Did not read = 0.</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 20px"><div class="nc" style="align-items:flex-start"><div class="n">1</div><div><b>about an hour</b><div class="step why" data-s="1" style="font-size:19px">Not usable. It is not a whole number of minutes. Ask again.</div></div></div><div class="nc" style="align-items:flex-start"><div class="n">2</div><div><b>45</b><div class="step why" data-s="2" style="font-size:19px">Usable: 45 minutes.</div></div></div><div class="nc" style="align-items:flex-start"><div class="n">3</div><div><b>0</b><div class="step why" data-s="3" style="font-size:19px">Usable: 0 minutes. This person did not read.</div></div></div><div class="nc" style="align-items:flex-start"><div class="n">4</div><div><b>2 hours on my phone</b><div class="step why" data-s="4" style="font-size:19px">Not usable. Reading on a phone does not count.</div></div></div><div class="nc" style="align-items:flex-start"><div class="n">5</div><div><b>30 minutes</b><div class="step why" data-s="5" style="font-size:19px">Usable: 30 minutes.</div></div></div><div class="nc" style="align-items:flex-start"><div class="n">6</div><div><b>1 hour and 15 minutes</b><div class="step why" data-s="6" style="font-size:19px">Usable. 1 hour = 60 minutes, so 60 + 15 = 75 minutes.</div></div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The answer ___ is usable / not usable because ___.”</span></div>
+  <div class="notes">Mini whiteboards: write the number in minutes, or a cross if the answer is not usable. Press → to show the answers one by one. 3 minutes.</div>
+</section>
+<section class="slide " data-title="Check your data" data-timer="5"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <h1>Check your data</h1>
+  <p class="sub">Do this first, before you make classes.</p>
+  <div class="numcards"><div class="nc"><div class="n">1</div><div>Copy all your new answers onto the raw data list.</div></div><div class="nc"><div class="n">2</div><div>Cross out every answer that does not follow your measuring rule. Write down why.</div></div><div class="nc"><div class="n">3</div><div>Make sure that all answers have the same unit.</div></div><div class="nc"><div class="n">4</div><div>Count the usable answers and write n = … on your sheet. You need n ≥ 25.</div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“We have ___ usable answers, so n = ___.”</span></div>
+  <div class="notes">About 5 minutes.</div>
+</section>
+<section class="slide " data-title="Example: making classes"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <h1>Example: making classes</h1>
+  <p class="sub">Our 25 example answers, in minutes, in order:</p>
+  <table class="t" style="font-size:20px"><tr><td style="">0</td><td style="">10</td><td style="">15</td><td style="">25</td><td style="">30</td><td style="">35</td><td style="">40</td><td style="">45</td><td style="">45</td><td style="">45</td><td style="">50</td><td style="">55</td><td style="">60</td></tr><tr><td style="">60</td><td style="">65</td><td style="">70</td><td style="">75</td><td style="">80</td><td style="">85</td><td style="">90</td><td style="">95</td><td style="">105</td><td style="">110</td><td style="">120</td><td style="">140</td><td style=""></td></tr></table><div class="lines" style="font-size:21px;margin-top:12px;line-height:1.45">
+   <div class="step" data-s="1">Smallest value: 0. Largest value: 140.</div>
+   <div class="step" data-s="2">The range is 140 − 0 = 140.</div>
+   <div class="step" data-s="3">We want about 5 classes: 140 : 5 = 28. A handy class width is 30.</div>
+   <div class="step" data-s="4">The classes are 0 –< 30, 30 –< 60, 60 –< 90, 90 –< 120 and 120 –< 150.</div>
+   <div class="step" data-s="5">30 –< 60 means from 30 up to 60. The value 60 itself goes in the next class.</div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The class width is ___ because ___.” · “The answer ___ goes in the class ___.”</span></div>
+  <div class="notes">One line per click. Kern notation: 30 –< 60. Check on the survey page, tab 2, with the class’s own answers.</div>
+</section>
+<section class="slide " data-title="Example: the frequency table"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <h1>Example: the frequency table</h1>
+  <p class="sub">Relative frequency = number in the class : total × 100%</p>
+  <table class="t" style="font-size:19px"><tr><th>Class (minutes)</th><th>Absolute frequency</th><th>Relative frequency</th><th>Calculation</th></tr><tr><td>0 –< 30</td><td>4</td><td class="step" data-s="1">16%</td><td class="step" data-s="2" style="text-align:left">4 : 25 × 100% = 16%</td></tr><tr><td>30 –< 60</td><td>8</td><td class="step" data-s="3">32%</td><td class="step" data-s="4" style="text-align:left">8 : 25 × 100% = 32%</td></tr><tr><td>60 –< 90</td><td>7</td><td class="step" data-s="5">28%</td><td class="step" data-s="6" style="text-align:left">7 : 25 × 100% = 28%</td></tr><tr><td>90 –< 120</td><td>4</td><td class="step" data-s="7">16%</td><td class="step" data-s="8" style="text-align:left">4 : 25 × 100% = 16%</td></tr><tr><td>120 –< 150</td><td>2</td><td class="step" data-s="9">8%</td><td class="step" data-s="10" style="text-align:left">2 : 25 × 100% = 8%</td></tr><tr><td>Total</td><td>25</td><td class="step" data-s="11">100%</td><td class="step" data-s="12" style="text-align:left">Check: 16 + 32 + 28 + 16 + 8 = 100</td></tr></table><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“___ of the ___ answers are in this class, so the relative frequency is ___%.”</span></div>
+  <div class="notes">Write the whole calculation for every class. If the total is 99.9% or 100.1%, that is because of rounding.</div>
+</section>
+<section class="slide" data-title="Class survey: classes and table (activity)" data-timer="5" style="padding:0"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <iframe class="activity" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Class survey: from answers to a poster&lt;/title&gt;
+&lt;style&gt;:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,&quot;Carlito&quot;,&quot;Segoe UI&quot;,Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:18px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:18px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs .btn{font-size:21px;padding:9px 18px}
+.pane{display:none;flex:1;min-height:0;flex-direction:column;gap:14px}
+.pane.on{display:flex}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;flex:1;min-height:0}
+label.f{font-size:18px;color:var(--muted);display:block;margin-bottom:2px}
+input.t{font:inherit;font-size:24px;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 12px;width:100%;background:#fff}
+input.num{font:inherit;font-size:40px;font-weight:700;width:190px;text-align:center;border:3px solid var(--navy);border-radius:14px;padding:4px 8px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;overflow:auto;max-height:46vh}
+.chip{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:4px 10px 4px 8px;font-size:24px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.chip small{font-size:14px;color:var(--muted);font-weight:400}
+.chip.out{border-color:#bbb;color:#aaa;text-decoration:line-through}
+.chip .x{font-size:16px;color:var(--muted);padding:0 2px}
+.prog{height:22px;background:var(--line);border-radius:11px;overflow:hidden;flex:1}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.prog i.ok{background:var(--green)}
+.big2{font-size:34px;font-weight:700}
+.warn{color:var(--amber);font-weight:700;font-size:22px}
+.good{color:var(--green);font-weight:700;font-size:22px}
+.sorted{display:flex;flex-wrap:wrap;gap:18px 6px;padding-top:10px}
+.sorted span{min-width:52px;padding:4px 6px;text-align:center;border:2px solid var(--line);border-radius:8px;font-size:22px;font-weight:700;background:#fff;position:relative;transition:all .3s}
+.sorted span sup{position:absolute;top:-14px;left:2px;font-size:12px;color:var(--muted);font-weight:400}
+.sorted span.lo{background:#E8E7F6;border-color:#9da0cf}
+.sorted span.hi{background:#DDF1F0;border-color:#7cc9c7}
+.sorted span.mid{background:#FFD98A;border-color:var(--amber)}
+.sorted span.q{background:#B9E3C9;border-color:var(--green)}
+.sorted span.gone{opacity:.35}
+.ctl{display:flex;align-items:center;gap:10px;font-size:24px}
+.ctl .btn{padding:4px 16px;font-size:26px}
+.ctl b{min-width:70px;text-align:center;font-size:30px}
+table.nt td.l{text-align:left}
+table.nt td.calc{font-size:22px;color:var(--ink);text-align:left;min-width:280px}
+table.nt tr.tot td{font-weight:700;background:var(--card)}
+.calc .h{visibility:hidden}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:24px;align-items:baseline}
+.stat dt{color:var(--muted)}
+.stat dd{margin:0;font-weight:700}
+.stat dd span.w{font-weight:400;color:var(--ink)}
+svg text{font-family:Calibri,Carlito,Arial,sans-serif}
+.legend{display:grid;grid-template-columns:22px auto auto;gap:4px 10px;font-size:20px;align-items:center}
+.legend i{width:20px;height:20px;border-radius:4px;display:block}
+.bigq{font-size:28px;font-weight:700;color:var(--navy)}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header class=&quot;top&quot;&gt;&lt;h1&gt;Class survey: from answers to a poster&lt;/h1&gt;&lt;span class=&quot;cls&quot;&gt;3HT · PO statistics&lt;/span&gt;
+&lt;div class=&quot;timer&quot; data-min=&quot;15&quot;&gt;&lt;svg viewBox=&quot;0 0 40 40&quot;&gt;&lt;circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,.25)&quot; stroke-width=&quot;5&quot;/&gt;&lt;circle class=&quot;a&quot; cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(-90 20 20)&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;t&quot;&gt;15:00&lt;/span&gt;&lt;/div&gt;
+&lt;button class=&quot;hbtn&quot; data-fs&gt;⛶ Full screen&lt;/button&gt;&lt;/header&gt;
+&lt;main&gt;
+&lt;div class=&quot;row&quot; style=&quot;justify-content:space-between&quot;&gt;
+ &lt;div class=&quot;tabs&quot; id=&quot;tabs&quot;&gt;
+  &lt;button class=&quot;btn&quot; data-t=&quot;1&quot;&gt;1 Collect&lt;/button&gt;
+  &lt;button class=&quot;btn ghost&quot; data-t=&quot;2&quot;&gt;2 Classes&lt;/button&gt;
+  &lt;button class=&quot;btn ghost&quot; data-t=&quot;3&quot;&gt;3 Frequency table&lt;/button&gt;
+  &lt;button class=&quot;btn ghost&quot; data-t=&quot;4&quot;&gt;4 Pie chart + histogram&lt;/button&gt;
+  &lt;button class=&quot;btn ghost&quot; data-t=&quot;5&quot;&gt;5 Centre + spread&lt;/button&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;hint&quot;&gt;The answers are saved in this browser, so you can use them again next lesson.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;bigq&quot; id=&quot;qline&quot;&gt;&lt;/div&gt;
+
+&lt;!-- 1 COLLECT --&gt;
+&lt;section class=&quot;pane on&quot; id=&quot;p1&quot;&gt;
+ &lt;div class=&quot;grid2&quot;&gt;
+  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;gap:10px&quot;&gt;
+   &lt;div&gt;&lt;label class=&quot;f&quot;&gt;Research question&lt;/label&gt;&lt;input class=&quot;t&quot; id=&quot;q&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;row&quot; style=&quot;flex-wrap:nowrap&quot;&gt;&lt;div style=&quot;flex:1&quot;&gt;&lt;label class=&quot;f&quot;&gt;Unit&lt;/label&gt;&lt;input class=&quot;t&quot; id=&quot;u&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;div&gt;&lt;label class=&quot;f&quot;&gt;Measuring rule: so everybody means exactly the same&lt;/label&gt;&lt;input class=&quot;t&quot; id=&quot;m&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;row&quot; style=&quot;margin-top:6px&quot;&gt;
+    &lt;input class=&quot;num&quot; id=&quot;v&quot; inputmode=&quot;decimal&quot; placeholder=&quot;answer&quot;&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;add&quot;&gt;Add ⏎&lt;/button&gt;
+    &lt;button class=&quot;btn ghost&quot; id=&quot;undo&quot;&gt;Undo last&lt;/button&gt;
+   &lt;/div&gt;
+   &lt;div class=&quot;hint&quot;&gt;Type an answer and press Enter. Click an answer to cross it out (unusable) or to bring it back. Use a decimal point: 4.5&lt;/div&gt;
+   &lt;div class=&quot;row&quot; style=&quot;margin-top:auto&quot;&gt;
+    &lt;button class=&quot;btn ghost&quot; id=&quot;demo&quot;&gt;Load example data (25 answers)&lt;/button&gt;
+    &lt;button class=&quot;btn ghost&quot; id=&quot;clr&quot;&gt;Clear all answers&lt;/button&gt;
+   &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
+   &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;big2&quot; id=&quot;ncount&quot;&gt;n = 0&lt;/span&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;pbar&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span id=&quot;goal&quot; class=&quot;hint&quot;&gt;goal: at least 25 usable answers&lt;/span&gt;&lt;/div&gt;
+   &lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 2 CLASSES --&gt;
+&lt;section class=&quot;pane&quot; id=&quot;p2&quot;&gt;
+ &lt;div class=&quot;grid2&quot;&gt;
+  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
+   &lt;p class=&quot;sub&quot;&gt;Step 1. Put the answers in order and look at the smallest and the largest value.&lt;/p&gt;
+   &lt;div class=&quot;sorted&quot; id=&quot;sorted2&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;stat&quot; id=&quot;mm&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;gap:14px&quot;&gt;
+   &lt;p class=&quot;sub&quot;&gt;Step 2. Choose the first class and the class width. Aim for 4 to 6 classes.&lt;/p&gt;
+   &lt;div class=&quot;ctl&quot;&gt;first class starts at &lt;button class=&quot;btn ghost&quot; id=&quot;sMinus&quot;&gt;−&lt;/button&gt;&lt;b id=&quot;sv&quot;&gt;0&lt;/b&gt;&lt;button class=&quot;btn ghost&quot; id=&quot;sPlus&quot;&gt;+&lt;/button&gt;&lt;/div&gt;
+   &lt;div class=&quot;ctl&quot;&gt;class width &lt;button class=&quot;btn ghost&quot; id=&quot;wMinus&quot;&gt;−&lt;/button&gt;&lt;b id=&quot;wv&quot;&gt;10&lt;/b&gt;&lt;button class=&quot;btn ghost&quot; id=&quot;wPlus&quot;&gt;+&lt;/button&gt;&lt;/div&gt;
+   &lt;div id=&quot;classcheck&quot;&gt;&lt;/div&gt;
+   &lt;div id=&quot;classlist&quot; style=&quot;font-size:26px;line-height:1.5&quot;&gt;&lt;/div&gt;
+   &lt;div class=&quot;hint&quot;&gt;0 –&amp;lt; 30 means: from 0 up to 30, but 30 itself is not in this class. 30 goes in the next class.&lt;/div&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 3 TABLE --&gt;
+&lt;section class=&quot;pane&quot; id=&quot;p3&quot;&gt;
+ &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;calcbtn&quot;&gt;Show the next calculation&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; id=&quot;calcall&quot;&gt;Show all&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; id=&quot;calchide&quot;&gt;Hide all&lt;/button&gt;&lt;/div&gt;
+ &lt;div class=&quot;card&quot; style=&quot;flex:1;display:flex;justify-content:center;align-items:flex-start;overflow:auto&quot;&gt;&lt;table class=&quot;nt&quot; id=&quot;ftab&quot;&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 4 CHARTS --&gt;
+&lt;section class=&quot;pane&quot; id=&quot;p4&quot;&gt;
+ &lt;div class=&quot;grid2&quot;&gt;
+  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;
+   &lt;div class=&quot;row&quot;&gt;&lt;b style=&quot;font-size:24px&quot;&gt;Pie chart&lt;/b&gt;&lt;button class=&quot;btn ghost&quot; id=&quot;angbtn&quot; style=&quot;font-size:18px;padding:6px 12px&quot;&gt;Show the sector angles&lt;/button&gt;&lt;/div&gt;
+   &lt;div class=&quot;row&quot; style=&quot;flex-wrap:nowrap;align-items:flex-start;gap:14px&quot;&gt;
+    &lt;svg id=&quot;pie&quot; viewBox=&quot;0 0 300 300&quot; style=&quot;width:300px;flex:none&quot;&gt;&lt;/svg&gt;
+    &lt;div class=&quot;legend&quot; id=&quot;leg&quot;&gt;&lt;/div&gt;
+   &lt;/div&gt;
+   &lt;div id=&quot;angcalc&quot; style=&quot;font-size:20px;line-height:1.45&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;gap:8px&quot;&gt;
+   &lt;b style=&quot;font-size:24px&quot;&gt;Histogram&lt;/b&gt;
+   &lt;svg id=&quot;hist&quot; viewBox=&quot;0 0 560 380&quot; style=&quot;width:100%&quot;&gt;&lt;/svg&gt;
+   &lt;div class=&quot;hint&quot;&gt;In a histogram the bars touch: the classes join up without gaps.&lt;/div&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- 5 CENTRE AND SPREAD --&gt;
+&lt;section class=&quot;pane&quot; id=&quot;p5&quot;&gt;
+ &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;gap:10px&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;b style=&quot;font-size:22px&quot;&gt;The answers in order&lt;/b&gt;
+   &lt;button class=&quot;btn&quot; id=&quot;stepbtn&quot; style=&quot;font-size:20px;padding:6px 16px&quot;&gt;Next step&lt;/button&gt;
+   &lt;button class=&quot;btn ghost&quot; id=&quot;stepall&quot; style=&quot;font-size:20px;padding:6px 16px&quot;&gt;Show all&lt;/button&gt;
+   &lt;button class=&quot;btn ghost&quot; id=&quot;stepreset&quot; style=&quot;font-size:20px;padding:6px 16px&quot;&gt;Start again&lt;/button&gt;
+   &lt;span class=&quot;hint&quot; id=&quot;stephint&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;sorted&quot; id=&quot;sorted5&quot; style=&quot;margin-top:8px&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div class=&quot;grid2&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;dl class=&quot;stat&quot; id=&quot;stats&quot;&gt;&lt;/dl&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;justify-content:center&quot;&gt;&lt;b style=&quot;font-size:22px&quot;&gt;Boxplot&lt;/b&gt;&lt;svg id=&quot;box&quot; viewBox=&quot;0 0 600 170&quot; style=&quot;width:100%&quot;&gt;&lt;/svg&gt;&lt;/div&gt;
+ &lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;&lt;div class=&quot;say&quot;&gt;&lt;b&gt;SAY IT&lt;br&gt;LIKE THIS&lt;/b&gt;&lt;span id=&quot;say&quot;&gt;“Our question is ___. We measure it in ___.” · “The answer ___ is not usable because ___.”&lt;/span&gt;&lt;/div&gt;
+&lt;script&gt;// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector(&#x27;.timer&#x27;); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector(&#x27;.t&#x27;), arc=el.querySelector(&#x27;circle.a&#x27;);
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+&#x27;:&#x27;+String(s%60).padStart(2,&#x27;0&#x27;);arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle(&#x27;done&#x27;,left&lt;=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left&lt;=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=&gt;{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener(&#x27;click&#x27;,e=&gt;{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener(&#x27;contextmenu&#x27;,e=&gt;{e.preventDefault();left=total;run=false;draw()});
+  el.title=&#x27;Click: start / pause. Right-click: reset to &#x27;+(total/60)+&#x27; minutes.&#x27;;
+  draw();
+})();
+document.querySelectorAll(&#x27;[data-fs]&#x27;).forEach(b=&gt;b.addEventListener(&#x27;click&#x27;,()=&gt;{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$(&#x27;div&#x27;,box).forEach((d,i)=&gt;setTimeout(()=&gt;d.classList.add(&#x27;show&#x27;),(delay||700)*i)) }
+&lt;/script&gt;&lt;script&gt;
+const KEY=&#x27;po3ht_survey_v1&#x27;;
+const DEMO={q:&#x27;How many minutes did you read a book last week?&#x27;,u:&#x27;minutes&#x27;,m:&#x27;Only reading books (no phone, no homework). Round to whole minutes. Did not read = 0.&#x27;,
+ v:[45,0,60,140,30,85,105,10,65,45,90,40,120,55,75,15,60,35,110,50,80,25,45,95,70]};
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&amp;&amp;s.v)return s}catch(e){}return {q:DEMO.q,u:DEMO.u,m:DEMO.m,v:[],x:[],start:0,width:30}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const fmt=x=&gt;{if(!isFinite(x))return &#x27;–&#x27;;const r=Math.round(x*10)/10;return String(r)};
+const cm=x=&gt;fmt(x);
+function usable(){return S.v.filter((_,i)=&gt;!S.x.includes(i))}
+function sorted(){return usable().slice().sort((a,b)=&gt;a-b)}
+
+// ---------- tabs
+let tab=1;
+$$(&#x27;#tabs .btn&#x27;).forEach(b=&gt;b.onclick=()=&gt;show(+b.dataset.t));
+function show(t){tab=t;$$(&#x27;#tabs .btn&#x27;).forEach(b=&gt;b.classList.toggle(&#x27;ghost&#x27;,+b.dataset.t!==t));$$(&#x27;.pane&#x27;).forEach((p,i)=&gt;p.classList.toggle(&#x27;on&#x27;,i+1===t));render()}
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.target.tagName===&#x27;INPUT&#x27;)return;if(e.key&gt;=&#x27;1&#x27;&amp;&amp;e.key&lt;=&#x27;5&#x27;)show(+e.key);if(e.key===&#x27; &#x27;){e.preventDefault();if(tab===3)$(&#x27;#calcbtn&#x27;).click();if(tab===5)$(&#x27;#stepbtn&#x27;).click()}});
+
+// ---------- 1 collect
+[&#x27;q&#x27;,&#x27;u&#x27;,&#x27;m&#x27;].forEach(k=&gt;{const el=$(&#x27;#&#x27;+k);el.value=S[k]||&#x27;&#x27;;el.oninput=()=&gt;{S[k]=el.value;save();qline()}});
+function qline(){$(&#x27;#qline&#x27;).textContent=tab===1?&#x27;&#x27;:(S.q||&#x27;&#x27;)+(S.u?&#x27;  (&#x27;+S.u+&#x27;)&#x27;:&#x27;&#x27;)}
+function addVal(){const raw=$(&#x27;#v&#x27;).value.trim().replace(&#x27;,&#x27;,&#x27;.&#x27;);if(raw===&#x27;&#x27;)return;const x=Number(raw);if(!isFinite(x)){$(&#x27;#v&#x27;).select();return}S.v.push(x);save();$(&#x27;#v&#x27;).value=&#x27;&#x27;;$(&#x27;#v&#x27;).focus();render()}
+$(&#x27;#add&#x27;).onclick=addVal;$(&#x27;#v&#x27;).addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Enter&#x27;)addVal()});
+$(&#x27;#undo&#x27;).onclick=()=&gt;{if(!S.v.length)return;const i=S.v.length-1;S.v.pop();S.x=S.x.filter(k=&gt;k!==i);save();render()};
+$(&#x27;#demo&#x27;).onclick=()=&gt;{S={q:DEMO.q,u:DEMO.u,m:DEMO.m,v:DEMO.v.slice(),x:[],start:0,width:30};[&#x27;q&#x27;,&#x27;u&#x27;,&#x27;m&#x27;].forEach(k=&gt;$(&#x27;#&#x27;+k).value=S[k]);save();render()};
+let clrArm=0;$(&#x27;#clr&#x27;).onclick=()=&gt;{if(!clrArm){clrArm=1;$(&#x27;#clr&#x27;).textContent=&#x27;Sure? Click again to clear&#x27;;setTimeout(()=&gt;{clrArm=0;$(&#x27;#clr&#x27;).textContent=&#x27;Clear all answers&#x27;},3000);return}clrArm=0;$(&#x27;#clr&#x27;).textContent=&#x27;Clear all answers&#x27;;S.v=[];S.x=[];save();render()};
+function r1(){const n=usable().length,crossed=S.x.length;
+ $(&#x27;#ncount&#x27;).textContent=&#x27;n = &#x27;+n;
+ $(&#x27;#goal&#x27;).textContent=crossed?`${crossed} crossed out · goal: at least 25 usable answers`:&#x27;goal: at least 25 usable answers&#x27;;
+ const pb=$(&#x27;#pbar&#x27;);pb.style.width=Math.min(100,n/25*100)+&#x27;%&#x27;;pb.classList.toggle(&#x27;ok&#x27;,n&gt;=25);
+ $(&#x27;#chips&#x27;).innerHTML=S.v.map((x,i)=&gt;`&lt;span class=&quot;chip${S.x.includes(i)?&#x27; out&#x27;:&#x27;&#x27;}&quot; data-i=&quot;${i}&quot;&gt;&lt;small&gt;${i+1}&lt;/small&gt;${cm(x)}&lt;/span&gt;`).join(&#x27;&#x27;);
+ $$(&#x27;#chips .chip&#x27;).forEach(c=&gt;c.onclick=()=&gt;{const i=+c.dataset.i;S.x=S.x.includes(i)?S.x.filter(k=&gt;k!==i):S.x.concat(i);save();render()});
+}
+
+// ---------- 2 classes
+function classes(){const d=sorted();if(!d.length)return [];const w=S.width,st=S.start;const out=[];let a=st;let guard=0;
+ while((a&lt;=d[d.length-1]||out.length===0)&amp;&amp;guard&lt;40){out.push([a,a+w]);a+=w;guard++}
+ return out.map(([a,b])=&gt;({a,b,n:d.filter(x=&gt;x&gt;=a&amp;&amp;x&lt;b).length}))}
+function niceW(){const d=sorted();if(d.length&lt;2)return 10;const r=d[d.length-1]-d[0];const raw=r/5;const nice=[1,2,5,10,15,20,25,30,40,50,60,75,100,150,200,250,500,1000];return nice.find(x=&gt;x&gt;=raw)||raw}
+$(&quot;#sMinus&quot;).onclick=()=&gt;{S.start-=step();save();render()};$(&quot;#sPlus&quot;).onclick=()=&gt;{S.start+=step();save();render()};
+$(&quot;#wMinus&quot;).onclick=()=&gt;{S.width=Math.max(step(),S.width-step());save();render()};$(&quot;#wPlus&quot;).onclick=()=&gt;{S.width+=step();save();render()};
+function step(){return S.width&gt;=20?5:(S.width&gt;=5?1:0.5)}
+function sortedHTML(d,cls){return d.map((x,i)=&gt;`&lt;span id=&quot;${cls}${i}&quot;&gt;&lt;sup&gt;${i+1}&lt;/sup&gt;${cm(x)}&lt;/span&gt;`).join(&#x27;&#x27;)}
+function r2(){const d=sorted();$(&#x27;#sorted2&#x27;).innerHTML=sortedHTML(d,&#x27;a&#x27;);
+ if(!d.length){$(&#x27;#mm&#x27;).innerHTML=&#x27;&lt;dt&gt;No answers yet.&lt;/dt&gt;&lt;dd&gt;&lt;/dd&gt;&#x27;;$(&#x27;#classlist&#x27;).innerHTML=&#x27;&#x27;;$(&#x27;#classcheck&#x27;).innerHTML=&#x27;&#x27;;return}
+ const mn=d[0],mx=d[d.length-1];
+ $(&#x27;#mm&#x27;).innerHTML=`&lt;dt&gt;smallest value&lt;/dt&gt;&lt;dd&gt;${cm(mn)}&lt;/dd&gt;&lt;dt&gt;largest value&lt;/dt&gt;&lt;dd&gt;${cm(mx)}&lt;/dd&gt;&lt;dt&gt;range&lt;/dt&gt;&lt;dd&gt;${cm(mx)} − ${cm(mn)} = ${cm(mx-mn)}&lt;/dd&gt;&lt;dt&gt;tip&lt;/dt&gt;&lt;dd&gt;&lt;span class=&quot;w&quot;&gt;${cm(mx-mn)} : 5 = ${fmt((mx-mn)/5)}, so a class width of about ${niceW()} works well.&lt;/span&gt;&lt;/dd&gt;`;
+ $(&#x27;#sv&#x27;).textContent=cm(S.start);$(&#x27;#wv&#x27;).textContent=cm(S.width);
+ const C=classes();const k=C.length;const first=d[0]&lt;S.start;
+ let msg=&#x27;&#x27;;if(first)msg=`&lt;span class=&quot;warn&quot;&gt;The smallest value ${cm(d[0])} is not in any class. Start lower.&lt;/span&gt;`;
+ else if(k&lt;4)msg=`&lt;span class=&quot;warn&quot;&gt;${k} classes: that is too few. Make the class width smaller.&lt;/span&gt;`;
+ else if(k&gt;6)msg=`&lt;span class=&quot;warn&quot;&gt;${k} classes: that is too many. Make the class width bigger.&lt;/span&gt;`;
+ else msg=`&lt;span class=&quot;good&quot;&gt;${k} classes. Good: 4 to 6 classes.&lt;/span&gt;`;
+ $(&#x27;#classcheck&#x27;).innerHTML=msg;
+ $(&#x27;#classlist&#x27;).innerHTML=C.map(c=&gt;`&lt;div&gt;${cm(c.a)} –&amp;lt; ${cm(c.b)} &amp;nbsp;&lt;span class=&quot;hint&quot;&gt;(${c.n} answers)&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;);
+}
+
+// ---------- 3 table
+let shown=0;
+$(&#x27;#calcbtn&#x27;).onclick=()=&gt;{shown++;r3()};$(&#x27;#calcall&#x27;).onclick=()=&gt;{shown=99;r3()};$(&#x27;#calchide&#x27;).onclick=()=&gt;{shown=0;r3()};
+function tallyHTML(n){let s=&#x27;&#x27;;const g=Math.floor(n/5),r=n%5;for(let i=0;i&lt;g;i++)s+=&#x27;&lt;span style=&quot;text-decoration:line-through;letter-spacing:1px&quot;&gt;||||&lt;/span&gt; &#x27;;s+=&#x27;|&#x27;.repeat(r);return s}
+function r3(){const C=classes(),n=usable().length;let h=`&lt;tr&gt;&lt;th&gt;${S.u?&#x27;class (&#x27;+S.u+&#x27;)&#x27;:&#x27;class&#x27;}&lt;/th&gt;&lt;th&gt;tally&lt;/th&gt;&lt;th&gt;absolute frequency&lt;/th&gt;&lt;th&gt;relative frequency&lt;/th&gt;&lt;th&gt;calculation&lt;/th&gt;&lt;/tr&gt;`;
+ let tp=0;C.forEach((c,i)=&gt;{const p=n?c.n/n*100:0;tp+=Math.round(p*10)/10;const vis=i&lt;shown;
+  h+=`&lt;tr&gt;&lt;td&gt;${cm(c.a)} –&amp;lt; ${cm(c.b)}&lt;/td&gt;&lt;td class=&quot;l&quot; style=&quot;font-size:22px&quot;&gt;${tallyHTML(c.n)}&lt;/td&gt;&lt;td&gt;${c.n}&lt;/td&gt;&lt;td&gt;${vis?fmt(p)+&#x27;%&#x27;:&#x27;&#x27;}&lt;/td&gt;&lt;td class=&quot;calc&quot;&gt;${vis?`${c.n} : ${n} × 100% ${Math.abs(p-Math.round(p*10)/10)&gt;1e-9?&#x27;≈&#x27;:&#x27;=&#x27;} ${fmt(p)}%`:&#x27;&#x27;}&lt;/td&gt;&lt;/tr&gt;`});
+ const all=shown&gt;=C.length;
+ h+=`&lt;tr class=&quot;tot&quot;&gt;&lt;td&gt;total&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;${n}&lt;/td&gt;&lt;td&gt;${all?fmt(tp)+&#x27;%&#x27;:&#x27;&#x27;}&lt;/td&gt;&lt;td class=&quot;calc&quot;&gt;${all?(Math.abs(tp-100)&lt;0.05?&#x27;Check: the total is 100%.&#x27;:&#x27;The total is &#x27;+fmt(tp)+&#x27;% because of rounding. That is fine.&#x27;):&#x27;&#x27;}&lt;/td&gt;&lt;/tr&gt;`;
+ $(&#x27;#ftab&#x27;).innerHTML=h}
+
+// ---------- 4 charts
+const PAL=[&#x27;#3C4090&#x27;,&#x27;#13A3A0&#x27;,&#x27;#E39B12&#x27;,&#x27;#A63D95&#x27;,&#x27;#1E9E5A&#x27;,&#x27;#8A8DC9&#x27;,&#x27;#7A5230&#x27;,&#x27;#555&#x27;];
+let angShown=false;$(&#x27;#angbtn&#x27;).onclick=()=&gt;{angShown=!angShown;$(&#x27;#angbtn&#x27;).textContent=angShown?&#x27;Hide the sector angles&#x27;:&#x27;Show the sector angles&#x27;;r4()};
+function r4(){const C=classes(),n=usable().length;const pie=$(&#x27;#pie&#x27;);let s=&#x27;&#x27;;let a0=-90;
+ if(n){C.forEach((c,i)=&gt;{const ang=c.n/n*360;if(c.n===0)return;const a1=a0+ang;const r=140,cx=150,cy=150;
+   if(ang&gt;=359.999){s+=`&lt;circle cx=&quot;${cx}&quot; cy=&quot;${cy}&quot; r=&quot;${r}&quot; fill=&quot;${PAL[i%8]}&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;`}
+   else{const p=(a)=&gt;[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const [x0,y0]=p(a0),[x1,y1]=p(a1);
+   s+=`&lt;path d=&quot;M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${ang&gt;180?1:0} 1 ${x1},${y1} Z&quot; fill=&quot;${PAL[i%8]}&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;`}
+   if(ang&gt;=22){const mid=(a0+a1)/2,[tx,ty]=[cx+92*Math.cos(mid*Math.PI/180),cy+92*Math.sin(mid*Math.PI/180)];s+=`&lt;text x=&quot;${tx}&quot; y=&quot;${ty+7}&quot; text-anchor=&quot;middle&quot; font-size=&quot;20&quot; font-weight=&quot;700&quot; fill=&quot;#fff&quot;&gt;${fmt(c.n/n*100)}%&lt;/text&gt;`}
+   a0=a1})}
+ pie.innerHTML=s;
+ $(&#x27;#leg&#x27;).innerHTML=C.map((c,i)=&gt;`&lt;i style=&quot;background:${PAL[i%8]}&quot;&gt;&lt;/i&gt;&lt;span&gt;${cm(c.a)} –&amp;lt; ${cm(c.b)}&lt;/span&gt;&lt;span class=&quot;hint&quot;&gt;${n?fmt(c.n/n*100):0}%&lt;/span&gt;`).join(&#x27;&#x27;);
+ $(&#x27;#angcalc&#x27;).innerHTML=angShown&amp;&amp;n?C.map((c,i)=&gt;{const g=c.n/n*360;return `&lt;div&gt;&lt;i style=&quot;display:inline-block;width:14px;height:14px;border-radius:3px;background:${PAL[i%8]}&quot;&gt;&lt;/i&gt; ${c.n} : ${n} × 360° ${Math.abs(g-Math.round(g*10)/10)&gt;1e-9?&#x27;≈&#x27;:&#x27;=&#x27;} ${fmt(g)}°&lt;/div&gt;`}).join(&#x27;&#x27;):&#x27;&#x27;;
+ // histogram
+ const W=560,H=380,L=70,B=310,T=30,R=20;const mx=Math.max(1,...C.map(c=&gt;c.n));const top=Math.ceil(mx/ (mx&gt;10?2:1))*(mx&gt;10?2:1);
+ const k=C.length||1;const bw=(W-L-R)/k;let h=&#x27;&#x27;;
+ const tick=top&gt;10?2:1;
+ for(let y=0;y&lt;=top;y+=tick){const yy=B-(B-T)*y/top;h+=`&lt;line x1=&quot;${L}&quot; y1=&quot;${yy}&quot; x2=&quot;${W-R}&quot; y2=&quot;${yy}&quot; stroke=&quot;#E4E3F0&quot;/&gt;&lt;text x=&quot;${L-10}&quot; y=&quot;${yy+6}&quot; text-anchor=&quot;end&quot; font-size=&quot;18&quot; fill=&quot;#26285E&quot;&gt;${y}&lt;/text&gt;`}
+ C.forEach((c,i)=&gt;{const x=L+i*bw,hh=(B-T)*c.n/top;h+=`&lt;rect x=&quot;${x}&quot; y=&quot;${B-hh}&quot; width=&quot;${bw}&quot; height=&quot;${hh}&quot; fill=&quot;${PAL[0]}&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.5&quot;/&gt;`;
+   h+=`&lt;text x=&quot;${x}&quot; y=&quot;${B+24}&quot; text-anchor=&quot;middle&quot; font-size=&quot;18&quot; fill=&quot;#26285E&quot;&gt;${cm(c.a)}&lt;/text&gt;`});
+ if(C.length)h+=`&lt;text x=&quot;${L+k*bw}&quot; y=&quot;${B+24}&quot; text-anchor=&quot;middle&quot; font-size=&quot;18&quot; fill=&quot;#26285E&quot;&gt;${cm(C[C.length-1].b)}&lt;/text&gt;`;
+ h+=`&lt;line x1=&quot;${L}&quot; y1=&quot;${B}&quot; x2=&quot;${W-R}&quot; y2=&quot;${B}&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;2&quot;/&gt;&lt;line x1=&quot;${L}&quot; y1=&quot;${T-10}&quot; x2=&quot;${L}&quot; y2=&quot;${B}&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;2&quot;/&gt;`;
+ h+=`&lt;text x=&quot;${(L+W-R)/2}&quot; y=&quot;${B+56}&quot; text-anchor=&quot;middle&quot; font-size=&quot;20&quot; fill=&quot;#26285E&quot;&gt;${S.u||&#x27;value&#x27;}&lt;/text&gt;&lt;text transform=&quot;translate(20 ${(T+B)/2}) rotate(-90)&quot; text-anchor=&quot;middle&quot; font-size=&quot;20&quot; fill=&quot;#26285E&quot;&gt;absolute frequency&lt;/text&gt;`;
+ $(&#x27;#hist&#x27;).innerHTML=h}
+
+// ---------- 5 centre and spread (Kern: odd n -&gt; median left out of the halves)
+function median(a){const n=a.length;if(!n)return NaN;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2}
+function medTxt(a,off){const n=a.length;if(!n)return &#x27;–&#x27;;if(n%2){const k=(n+1)/2;return `value number ${k+off} = ${cm(a[k-1])}`}const k=n/2;return `(${cm(a[k-1])} + ${cm(a[k])}) : 2 = ${cm((a[k-1]+a[k])/2)}  (values ${k+off} and ${k+1+off})`}
+let st5=0;const STEPS=[&#x27;median&#x27;,&#x27;Q1&#x27;,&#x27;Q3&#x27;,&#x27;mean&#x27;,&#x27;mode&#x27;,&#x27;spread&#x27;];
+$(&#x27;#stepbtn&#x27;).onclick=()=&gt;{st5=Math.min(STEPS.length,st5+1);r5()};$(&#x27;#stepall&#x27;).onclick=()=&gt;{st5=STEPS.length;r5()};$(&#x27;#stepreset&#x27;).onclick=()=&gt;{st5=0;r5()};
+function r5(){const d=sorted(),n=d.length;$(&#x27;#sorted5&#x27;).innerHTML=sortedHTML(d,&#x27;b&#x27;);
+ if(!n){$(&#x27;#stats&#x27;).innerHTML=&#x27;&lt;dt&gt;No answers yet.&lt;/dt&gt;&lt;dd&gt;&lt;/dd&gt;&#x27;;$(&#x27;#box&#x27;).innerHTML=&#x27;&#x27;;return}
+ const odd=n%2===1,h=Math.floor(n/2);const lo=d.slice(0,h),hi=d.slice(odd?h+1:h);
+ const med=median(d),q1=median(lo),q3=median(hi);const sum=d.reduce((a,b)=&gt;a+b,0);
+ const cnt={};d.forEach(x=&gt;cnt[x]=(cnt[x]||0)+1);const mxc=Math.max(...Object.values(cnt));const modes=Object.keys(cnt).filter(k=&gt;cnt[k]===mxc).map(Number).sort((a,b)=&gt;a-b);
+ const C=classes();const mc=Math.max(...C.map(c=&gt;c.n));const mcl=C.filter(c=&gt;c.n===mc);
+ const sp=(i)=&gt;$(&#x27;#b&#x27;+i);
+ // highlights
+ if(st5&gt;=1){if(odd)sp(h).classList.add(&#x27;mid&#x27;);else{sp(h-1).classList.add(&#x27;mid&#x27;);sp(h).classList.add(&#x27;mid&#x27;)}}
+ if(st5&gt;=2){lo.forEach((_,i)=&gt;sp(i).classList.add(&#x27;lo&#x27;));const l=lo.length;if(l%2)sp((l-1)/2).classList.replace(&#x27;lo&#x27;,&#x27;q&#x27;);else{sp(l/2-1).classList.replace(&#x27;lo&#x27;,&#x27;q&#x27;);sp(l/2).classList.replace(&#x27;lo&#x27;,&#x27;q&#x27;)}}
+ if(st5&gt;=3){const o=odd?h+1:h;hi.forEach((_,i)=&gt;sp(o+i).classList.add(&#x27;hi&#x27;));const l=hi.length;if(l%2)sp(o+(l-1)/2).classList.replace(&#x27;hi&#x27;,&#x27;q&#x27;);else{sp(o+l/2-1).classList.replace(&#x27;hi&#x27;,&#x27;q&#x27;);sp(o+l/2).classList.replace(&#x27;hi&#x27;,&#x27;q&#x27;)}}
+ if(st5&gt;=1&amp;&amp;st5&lt;4&amp;&amp;odd&amp;&amp;st5&gt;=2)sp(h).classList.add(&#x27;mid&#x27;);
+ $(&#x27;#stephint&#x27;).textContent=[&#x27;Click “Next step” to find the median.&#x27;, odd?`n = ${n} is odd, so the median is the middle value.`:`n = ${n} is even, so the median is between the two middle values.`, odd?&#x27;The median is left out. Q1 is the median of the left half.&#x27;:&#x27;Q1 is the median of the left half.&#x27;,&#x27;Q3 is the median of the right half.&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;][st5]||&#x27;&#x27;;
+ let s=&#x27;&#x27;;
+ s+=`&lt;dt&gt;n&lt;/dt&gt;&lt;dd&gt;${n}&lt;/dd&gt;`;
+ if(st5&gt;=1)s+=`&lt;dt&gt;median&lt;/dt&gt;&lt;dd&gt;${medTxt(d,0)}&lt;/dd&gt;`;
+ if(st5&gt;=2)s+=`&lt;dt&gt;first quartile Q1&lt;/dt&gt;&lt;dd&gt;${medTxt(lo,0)}&lt;/dd&gt;`;
+ if(st5&gt;=3)s+=`&lt;dt&gt;third quartile Q3&lt;/dt&gt;&lt;dd&gt;${medTxt(hi,odd?h+1:h)}&lt;/dd&gt;`;
+ if(st5&gt;=4)s+=`&lt;dt&gt;mean&lt;/dt&gt;&lt;dd&gt;${cm(sum)} : ${n} ${Math.abs(sum/n-Math.round(sum/n*10)/10)&gt;1e-9?&#x27;≈&#x27;:&#x27;=&#x27;} ${fmt(sum/n)}&lt;/dd&gt;`;
+ if(st5&gt;=5)s+=`&lt;dt&gt;mode&lt;/dt&gt;&lt;dd&gt;${mxc===1?&#x27;&lt;span class=&quot;w&quot;&gt;no mode: every value occurs once. Use the modal class.&lt;/span&gt;&#x27;:modes.map(cm).join(&#x27; and &#x27;)+` &lt;span class=&quot;w&quot;&gt;(occurs ${mxc} times)&lt;/span&gt;`}&lt;/dd&gt;&lt;dt&gt;modal class&lt;/dt&gt;&lt;dd&gt;${mcl.map(c=&gt;cm(c.a)+&#x27; –&amp;lt; &#x27;+cm(c.b)).join(&#x27; and &#x27;)}&lt;/dd&gt;`;
+ if(st5&gt;=6)s+=`&lt;dt&gt;range&lt;/dt&gt;&lt;dd&gt;${cm(d[n-1])} − ${cm(d[0])} = ${cm(d[n-1]-d[0])}&lt;/dd&gt;&lt;dt&gt;interquartile range&lt;/dt&gt;&lt;dd&gt;${cm(q3)} − ${cm(q1)} = ${cm(q3-q1)}&lt;/dd&gt;`;
+ $(&#x27;#stats&#x27;).innerHTML=s;
+ // boxplot
+ const W=600,L=40,R=30,y0=40,bh=50;const mn=d[0],mx=d[n-1];const step=niceStep(mx-mn);const a=Math.floor(mn/step)*step,b=Math.ceil(mx/step)*step||step;
+ const X=v=&gt;L+(W-L-R)*(v-a)/((b-a)||1);let g=&#x27;&#x27;;
+ if(st5&gt;=6){g+=`&lt;line x1=&quot;${X(mn)}&quot; y1=&quot;${y0+bh/2}&quot; x2=&quot;${X(q1)}&quot; y2=&quot;${y0+bh/2}&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;3&quot;/&gt;&lt;line x1=&quot;${X(q3)}&quot; y1=&quot;${y0+bh/2}&quot; x2=&quot;${X(mx)}&quot; y2=&quot;${y0+bh/2}&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;3&quot;/&gt;`;
+  g+=`&lt;rect x=&quot;${X(q1)}&quot; y=&quot;${y0}&quot; width=&quot;${X(q3)-X(q1)}&quot; height=&quot;${bh}&quot; fill=&quot;#DDF1F0&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;3&quot;/&gt;`;
+  [mn,med,mx].forEach(v=&gt;g+=`&lt;line x1=&quot;${X(v)}&quot; y1=&quot;${y0}&quot; x2=&quot;${X(v)}&quot; y2=&quot;${y0+bh}&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;3&quot;/&gt;`);
+  const lab=[[mn,&#x27;min&#x27;],[q1,&#x27;Q1&#x27;],[med,&#x27;median&#x27;],[q3,&#x27;Q3&#x27;],[mx,&#x27;max&#x27;]];lab.forEach(([v,t],i)=&gt;g+=`&lt;text x=&quot;${X(v)}&quot; y=&quot;${y0-10-(i%2)*0}&quot; text-anchor=&quot;middle&quot; font-size=&quot;16&quot; fill=&quot;#6B6E96&quot;&gt;${t}&lt;/text&gt;`)}
+ g+=`&lt;line x1=&quot;${L}&quot; y1=&quot;125&quot; x2=&quot;${W-R}&quot; y2=&quot;125&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;2&quot;/&gt;`;
+ for(let v=a;v&lt;=b+1e-9;v+=step)g+=`&lt;line x1=&quot;${X(v)}&quot; y1=&quot;120&quot; x2=&quot;${X(v)}&quot; y2=&quot;130&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;2&quot;/&gt;&lt;text x=&quot;${X(v)}&quot; y=&quot;152&quot; text-anchor=&quot;middle&quot; font-size=&quot;17&quot; fill=&quot;#26285E&quot;&gt;${cm(v)}&lt;/text&gt;`;
+ g+=`&lt;text x=&quot;${W-R}&quot; y=&quot;168&quot; text-anchor=&quot;end&quot; font-size=&quot;15&quot; fill=&quot;#6B6E96&quot;&gt;${S.u||&#x27;&#x27;}&lt;/text&gt;`;
+ $(&#x27;#box&#x27;).innerHTML=g}
+function niceStep(r){const c=[1,2,5,10,20,25,50,100,200,250,500,1000];return c.find(x=&gt;r/x&lt;=10)||1000}
+
+function render(){qline();if(tab===1)r1();if(tab===2)r2();if(tab===3)r3();if(tab===4)r4();if(tab===5)r5()}
+render();$(&#x27;#v&#x27;).focus();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Class survey: classes and table"></iframe>
+  <div class="notes">SHARED ACTIVITY, max 5 minutes (the timer in the bar is set to 5:00, click it to start). About 5 minutes, only if there is time. Use tab 2 “Classes” and tab 3 “Frequency table”. 1. Look at the smallest and the largest answer. 2. Choose a class width so that you get 4 to 6 classes. 3. Predict on your whiteboard: how many answers are in the first class? 4. Show the calculations one by one and check them. The page keeps Wednesday’s answers if you use the same computer, the same browser and the online lesson both times. When you are done, click ▶ in the bar to go on (arrow keys work inside the activity while you are in it).</div>
+</section>
+<section class="slide navy" data-title="Checkpoint 1: 25 usable answers and your classes"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <div class="cp">CHECKPOINT 1 · after about 15 minutes</div>
+  <h1>25 usable answers and your classes</h1>
+  <div class="row"><div class="col card check"><b>Your checkpoint sheet shows:</b><div><span class="box"></span>n = … with at least 25 usable answers,</div><div><span class="box"></span>unusable answers crossed out, with the reason,</div><div><span class="box"></span>4 to 6 classes in the frequency table on your sheet.</div></div>
+  <div class="col card" style="font-size:22px"><b>Then:</b><ul style="line-height:1.6"><li>Your teacher checks and writes initials.</li><li>Then make the frequency table.</li></ul></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“We have n = ___. Our class width is ___.”</span></div>
+  <div class="notes">Groups with fewer than 25 answers: they ask other students now (in pairs) and continue with classes later.</div>
+</section>
+<section class="slide " data-title="Make your frequency table" data-timer="12"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <h1>Make your frequency table</h1>
+  <p class="sub">Work in two pairs. Both pairs work at the same time.</p>
+  <div class="numcards"><div class="nc"><div class="n">1</div><div>Pair 1 counts the answers per class. Pair 2 counts them again and checks. Then swap for the next part.</div></div><div class="nc"><div class="n">2</div><div>Write the absolute frequency of every class. The total must be n.</div></div><div class="nc"><div class="n">3</div><div>Calculate every relative frequency: number in the class : total × 100%. Write the whole calculation.</div></div><div class="nc"><div class="n">4</div><div>Check: do the relative frequencies add up to 100% (or almost, because of rounding)?</div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“We counted ___ answers in the class ___.” · “___ : ___ × 100% = ___%”</span></div>
+  <div class="notes">About 12 minutes.</div>
+</section>
+<section class="slide navy" data-title="Checkpoint 2: Your frequency table"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <div class="cp">CHECKPOINT 2 · at the end of the lesson</div>
+  <h1>Your frequency table</h1>
+  <div class="row"><div class="col card check"><b>Your checkpoint sheet shows:</b><div><span class="box"></span>every class with its absolute frequency,</div><div><span class="box"></span>every relative frequency with the whole calculation,</div><div><span class="box"></span>the totals: n and 100%.</div></div>
+  <div class="col card" style="font-size:22px"><b>Then:</b><ul style="line-height:1.6"><li>Your teacher writes initials.</li><li>Hand in your checkpoint sheet.</li><li>You get it back on 6 January.</li></ul></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The total is ___, so our table is correct.”</span></div>
+  <div class="notes">Initial, then collect the checkpoint sheets. You keep them over the Christmas holiday.</div>
+</section>
+<section class="slide" data-title="Homework: what to do"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div><div class="title-box" style="margin:0 0 22px 0">Let's begin!</div><table class="t" style="font-size:21px;text-align:left;width:1100px"><tr><td style="text-align:left">What to do?</td><td style="text-align:left">No homework. Enjoy the Christmas holiday!</td></tr><tr><td style="text-align:left">How to do this?</td><td style="text-align:left">Your teacher keeps your checkpoint sheet until 6 January.</td></tr><tr><td style="text-align:left">Questions?</td><td style="text-align:left">No questions for the first minutes, everybody gets started first. While you’re allowed to work together, questions are always first discussed in your pair.</td></tr><tr><td style="text-align:left">Done early?</td><td style="text-align:left">Make a first sketch of your poster: where does each part go?</td></tr><tr><td style="text-align:left">Hint?</td><td style="text-align:left">Next lesson you need your frequency table for the pie chart and the histogram.</td></tr></table></section>
+<section class="slide teal tight" data-title="Exit ticket"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <h1>Exit ticket: show me with your fingers</h1>
+  <p class="sub">Hold up 1–5 fingers for each question.</p>
+  <div class="mc"><div class="n">1</div><div><div class="q">The classes are 30 –< 60 and 60 –< 90. In which class does the answer 60 go?</div><div class="opts"><span class="opt">1) 30 –< 60</span><span class="opt right">2) 60 –< 90</span><span class="opt">3) both</span><span class="opt">4) neither</span><span class="opt">5) your choice</span></div><div class="why step" data-s="1">Answer 2: 30 –< 60 stops just before 60, so 60 goes in 60 –< 90</div></div></div><div class="mc"><div class="n">2</div><div><div class="q">10 of the 25 answers are in one class. What is the relative frequency of this class?</div><div class="opts"><span class="opt">1) 10%</span><span class="opt">2) 25%</span><span class="opt">3) 35%</span><span class="opt right">4) 40%</span><span class="opt">5) 50%</span></div><div class="why step" data-s="2">Answer 4: 10 : 25 × 100% = 40%</div></div></div><div class="mc"><div class="n">3</div><div><div class="q">Your relative frequencies add up to 85%. What has most likely happened?</div><div class="opts"><span class="opt">1) it is fine</span><span class="opt right">2) miscounted</span><span class="opt">3) n too big</span><span class="opt">4) too many classes</span><span class="opt">5) few answers</span></div><div class="why step" data-s="3">Answer 2: rounding gives at most a few tenths of a percent, not 15%, so you miscounted</div></div></div><div class="mc"><div class="n">4</div><div><div class="q">How confident do you feel about classes and the frequency table?</div><div class="opts">1 = Not yet &nbsp; 2 = A little &nbsp; 3 = Getting there &nbsp; 4 = Confident &nbsp; 5 = I could teach it!</div></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I chose ___ because …” · “Can you explain why ___ is right?”</span></div>
+  <div class="notes">EXIT TICKET. Press → to show the answers one by one. The last question is the confidence check (no right answer), always last.</div>
+</section>
+<section class="slide navy" data-title="Asking for help"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 2</div>
+  <h1>Asking for help</h1>
+  <div class="row" style="font-size:17.5px;line-height:1.35">
+    <div class="col"><b>1. Starting the request</b><br>“Excuse me, can I ask for help with my math homework?”<br>“Hey, could you help me understand this math problem?”<br><br>
+      <b>2. Specify the problem</b><br>“I'm having trouble with … . Could you explain it to me?”<br>“I don't get how to … . Can you show me?”<br><br>
+      <b>3. Be specific</b><br>“I'm stuck on question number … . Could you give me a hint?”<br>“I don't understand how to find the … . Could you go through it step by step?”<br><br>
+      <b>4. Request for clarification</b><br>“Could you clarify what ‘…’ means?”<br>“I'm not sure about the steps in … . Can you break it down for me?”</div>
+    <div class="col"><b>5. Expressing confusion</b><br>“I'm a bit confused about the concept of … . Can you help me out?”<br>“I tried solving the problem, but it's still confusing. What am I missing?”<br><br>
+      <b>6. Seeking guidance</b><br>“What's the best way to approach this type of math problem?”<br>“Do you have any tips for remembering the formulas?”<br><br>
+      <b>7. Asking for examples</b><br>“Could you show me an example of how to solve a similar problem?”<br>“I learn better with examples. Can you provide one for this concept?”<br><br>
+      <b>8. Expressing appreciation</b><br>“Thanks for taking the time to help me!”<br>“I really appreciate your assistance. It makes things clearer.”</div>
+  </div>
+</section>
+</div>
+<script>window.LESSON_HOME="../index.html";</script><script>'use strict';
+(function(){
+const stage=document.getElementById('stage');
+const slides=[...stage.querySelectorAll('section.slide')];
+let S=0,K=0;
+const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
+function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
+function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function render(){
+  slides.forEach((s,i)=>s.classList.toggle('on',i===S));
+  const g=groups(slides[S]);
+  g.forEach((grp,i)=>grp.forEach(e=>{e.classList.toggle('shown',i<K);e.classList.toggle('now',false);}));
+  slides[S].querySelectorAll('.opt.right').forEach(o=>{const w=o.closest('.mc')&&o.closest('.mc').querySelector('.why.step');o.classList.toggle('shown',w?w.classList.contains('shown'):true);});
+  slides[S].querySelectorAll('[data-hl-at]').forEach(el=>el.classList.toggle('lit',K>=+el.dataset.hlAt));
+  document.getElementById('pos').textContent=`slide ${S+1}/${slides.length}`+(g.length?` · step ${K}/${g.length}`:'');
+  const n=slides[S].querySelector('.notes');
+  document.getElementById('notestext').innerHTML=n?n.innerHTML:'<i>No notes for this slide.</i>';
+  location.hash=S+1;
+  clearPen();
+}
+function go(d){const g=groups(slides[S]).length;
+  if(d>0){if(K<g){K++;}else if(S<slides.length-1){S++;K=0;}}
+  else{if(K>0){K--;}else if(S>0){S--;K=groups(slides[S]).length;}}
+  render();}
+function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
+// bar
+const bar=document.createElement('div');bar.id='bar';
+bar.innerHTML=`<button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
+<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="timer" title="Click: start/pause · right-click: set minutes">15:00</button><button id="bfs">Full screen</button>`;
+document.body.appendChild(bar);
+const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);
+const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+document.getElementById('bnotes').onclick=e=>{notes.classList.toggle('on');e.target.classList.toggle('on');};
+document.getElementById('bfs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+function overview(){ov.innerHTML=`<h2>${document.title} · <a href="${window.LESSON_HOME||'../index.html'}">all lessons</a></h2><div class="grid">`+slides.map((s,i)=>{const t=(s.dataset.title||(s.querySelector('h1,.title-box')||{}).textContent||'').trim();return `<div class="tile${i===S?' cur':''}" data-i="${i}"><small>${i+1}</small>${t}</div>`}).join('')+'</div>';
+  ov.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{jump(+t.dataset.i);ov.classList.remove('on');});}
+document.getElementById('bov').onclick=()=>{overview();ov.classList.toggle('on');};
+// timer
+let tLeft=15*60,tRun=null;const tb=document.getElementById('timer');
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function tShow(){tb.textContent=fmt(tLeft);tb.classList.toggle('low',tLeft<=60);tb.classList.toggle('on',!!tRun);}
+tb.onclick=()=>{if(tRun){clearInterval(tRun);tRun=null;}else{tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);if(!tLeft){clearInterval(tRun);tRun=null;}tShow();},1000);}tShow();};
+tb.oncontextmenu=e=>{e.preventDefault();const m=prompt('Minutes?',String(Math.round(tLeft/60)||15));if(m&&+m>0){clearInterval(tRun);tRun=null;tLeft=Math.round(+m*60);tShow();}};
+function setTimer(min){clearInterval(tRun);tRun=null;tLeft=min*60;tShow();}
+// pen
+const pen=document.createElement('canvas');pen.id='pen';document.body.appendChild(pen);
+const pt=document.createElement('div');pt.id='pentools';
+const cols=['#d72323','#1f5fd6','#2d8a4e','#26285e','#ffd54a'];
+pt.innerHTML=cols.map((c,i)=>`<button style="background:${c}" data-c="${c}" class="${i?'':'sel'}"></button>`).join('')+'<button class="clear">Clear</button>';
+document.body.appendChild(pt);
+let pc=cols[0],drawing=false;const ctx=pen.getContext('2d');
+function resizePen(){const d=ctx.getImageData?null:null;pen.width=innerWidth;pen.height=innerHeight;}
+function clearPen(){ctx.clearRect(0,0,pen.width,pen.height);}
+pt.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{pc=b.dataset.c;pt.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');});
+pt.querySelector('.clear').onclick=clearPen;
+document.getElementById('bpen').onclick=e=>{pen.classList.toggle('on');pt.classList.toggle('on');e.target.classList.toggle('on');};
+pen.onpointerdown=e=>{drawing=true;ctx.beginPath();ctx.moveTo(e.clientX,e.clientY);ctx.strokeStyle=pc;ctx.lineWidth=pc==='#ffd54a'?22:4;ctx.globalAlpha=pc==='#ffd54a'?.35:1;ctx.lineCap='round';ctx.lineJoin='round';};
+pen.onpointermove=e=>{if(drawing){ctx.lineTo(e.clientX,e.clientY);ctx.stroke();}};
+pen.onpointerup=pen.onpointerleave=()=>drawing=false;
+// keys (also presenter clickers: PageDown/PageUp)
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1);}
+  else if(e.key==='Home')jump(0);else if(e.key==='End')jump(slides.length-1);
+  else if(e.key==='f')document.getElementById('bfs').click();
+  else if(e.key==='n')document.getElementById('bnotes').click();
+  else if(e.key==='o')document.getElementById('bov').click();
+  else if(e.key==='p')document.getElementById('bpen').click();
+  else if(e.key==='Escape'){ov.classList.remove('on');}});
+stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
+let hideT;addEventListener('mousemove',()=>{bar.classList.remove('dim');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.add('dim'),3000);});
+// slides may set a timer: data-timer="15"
+const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
+addEventListener('resize',fit);fit();
+const h=parseInt(location.hash.slice(1));if(h)S=Math.min(slides.length,h)-1;
+render();obs();
+const _r=render;render=function(){_r();obs();};
+})();
+</script></body></html>
