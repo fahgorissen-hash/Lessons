@@ -116,11 +116,12 @@ function render(){
   $('#steps').innerHTML='';$('#extra').innerHTML='';
   if(q.type!=='rnd'){
     if(q.table){$('#extra').innerHTML='<table class="nt"><tr><th>mark</th>'+q.table.map(r=>'<td>'+r[0]+'</td>').join('')+'</tr><tr><th>frequency</th>'+q.table.map(r=>'<td>'+r[1]+'</td>').join('')+'</tr></table>'}
-    drawTowers(q.data,false);
+    $('#viz').innerHTML='';
   } else drawRound(q,0);
 }
 function show(){
-  const q=Q[qi]; if(stage>0) return; stage=1;
+  const q=Q[qi]; if(stage>1) return; stage++;
+  if(stage===1){ if(q.type!=='rnd') drawTowers(q.data,false); else drawRound(q,0.5); return; }
   if(q.type!=='rnd'){
     drawTowers(q.data,true);
     $('#steps').innerHTML=q.steps.map(s=>'<div>'+s+'</div>').join('');setTimeout(()=>revealSteps($('#steps'),900),900);
@@ -175,7 +176,7 @@ function drawRound(q,phase){
     // place value of this digit
     const pv = idx<intLen ? intLen-1-idx : -(idx-intLen+1); idx++;
     const c = pv===p?'rd':(pv===p-1?'nx':'');
-    html+=`<span class="${phase?c:''}">${ch}</span>`;}
+    html+=`<span class="${phase===1?c:''}">${ch}</span>`;}
   $('#extra').innerHTML='<div class="card digits">'+html+'</div>';
   if(!phase){$('#viz').innerHTML='';return;}
   const nd=Math.floor(Math.round(Math.abs(x)/Math.pow(10,p-1)*1e6)/1e6)%10;
@@ -190,12 +191,12 @@ function drawRound(q,phase){
   s+=`<text x="${(L+R)/2}" y="${Y+62}" font-size="22" text-anchor="middle" fill="#6B6E96">halfway</text>`;
   const px=scale(x);
   s+=`<g id="pt" style="transition:all 1s"><circle cx="${px}" cy="${Y}" r="13" fill="#E39B12" stroke="#fff" stroke-width="3"/><text x="${px}" y="${Y-44}" font-size="34" text-anchor="middle" font-weight="700" fill="#9a5b00">${fmt(x,(str.split('.')[1]||'').length)}</text></g>`;
-  if(phase){const ax=scale(ans);
+  if(phase===1){const ax=scale(ans);
     s+=`<path id="arr" d="M${px},${Y-14} Q${(px+ax)/2},${Y-120} ${ax},${Y-34}" fill="none" stroke="#D62828" stroke-width="5" marker-end="url(#ar)" stroke-dasharray="400" stroke-dashoffset="400" style="transition:stroke-dashoffset 1.2s .9s"/>`;
     s+=`<rect x="${ax-90}" y="${Y+96}" width="180" height="58" rx="12" fill="#3C4090" opacity="0" id="ansbox" style="transition:opacity .5s 2s"/><text id="anstx" x="${ax}" y="${Y+136}" font-size="34" font-weight="700" text-anchor="middle" fill="#fff" opacity="0" style="transition:opacity .5s 2s">≈ ${fmt(ans,dec)}</text>`;
   }
   s+='</svg>'; $('#viz').innerHTML=s;
-  if(phase){
+  if(phase===1){
     // zoom-in effect
     const svg=$('#viz svg'); svg.style.transition='transform .8s'; svg.style.transform='scale(.55)'; requestAnimationFrame(()=>requestAnimationFrame(()=>svg.style.transform='scale(1)'));
     setTimeout(()=>{$('#arr').style.strokeDashoffset=0;$('#ansbox').setAttribute('opacity',1);$('#anstx').setAttribute('opacity',1)},50);
@@ -206,6 +207,6 @@ function drawRound(q,phase){
 }
 $('#show').onclick=show; $('#next').onclick=()=>go(qi+1); $('#prev').onclick=()=>go(qi-1);
 $('#boards').onclick=()=>{let n=3;const v=$('#viz'),keep=v.innerHTML;v.innerHTML='<div class="boards">3</div>';const iv=setInterval(()=>{n--; if(n>0)v.querySelector('.boards').textContent=n; else {clearInterval(iv);v.querySelector('.boards').textContent='Boards up!';setTimeout(()=>{v.innerHTML=keep;},1400)}},800)};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stage?go(qi+1):show()} if(e.key==='ArrowLeft'||e.key==='PageUp')go(qi-1)});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stage>1?go(qi+1):show()} if(e.key==='ArrowLeft'||e.key==='PageUp')go(qi-1)});
 render();
 </script></body></html>
