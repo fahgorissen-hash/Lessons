@@ -122,7 +122,7 @@ svg text{font-family:Calibri,Carlito,Arial,sans-serif}
    </div>
   </div>
   <div class="card" style="display:flex;flex-direction:column;gap:12px">
-   <div class="row"><span class="big2" id="ncount">n = 0</span><div class="prog"><i id="pbar"></i></div><span id="goal" class="hint">goal: at least 25 usable answers</span></div>
+   <div class="row"><span class="big2" id="ncount">n = 0</span><div class="prog"><i id="pbar"></i></div><span id="goal" class="hint">goal: at least 20 usable answers</span></div>
    <div class="chips" id="chips"></div>
   </div>
  </div>
@@ -235,8 +235,8 @@ $('#demo').onclick=()=>{S={q:DEMO.q,u:DEMO.u,m:DEMO.m,v:DEMO.v.slice(),x:[],star
 let clrArm=0;$('#clr').onclick=()=>{if(!clrArm){clrArm=1;$('#clr').textContent='Sure? Click again to clear';setTimeout(()=>{clrArm=0;$('#clr').textContent='Clear all answers'},3000);return}clrArm=0;$('#clr').textContent='Clear all answers';S.v=[];S.x=[];save();render()};
 function r1(){const n=usable().length,crossed=S.x.length;
  $('#ncount').textContent='n = '+n;
- $('#goal').textContent=crossed?`${crossed} crossed out · goal: at least 25 usable answers`:'goal: at least 25 usable answers';
- const pb=$('#pbar');pb.style.width=Math.min(100,n/25*100)+'%';pb.classList.toggle('ok',n>=25);
+ $('#goal').textContent=crossed?`${crossed} crossed out · goal: at least 20 usable answers`:'goal: at least 20 usable answers';
+ const pb=$('#pbar');pb.style.width=Math.min(100,n/20*100)+'%';pb.classList.toggle('ok',n>=20);
  $('#chips').innerHTML=S.v.map((x,i)=>`<span class="chip${S.x.includes(i)?' out':''}" data-i="${i}"><small>${i+1}</small>${cm(x)}</span>`).join('');
  $$('#chips .chip').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;S.x=S.x.includes(i)?S.x.filter(k=>k!==i):S.x.concat(i);save();render()});
 }
