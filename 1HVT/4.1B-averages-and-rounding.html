@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Show me: averages and rounding</title>
+<style>:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:18px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:18px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.q{font-size:38px;font-weight:700;display:flex;align-items:center}
+#viz{background:var(--card);border-radius:18px;display:flex;align-items:center;justify-content:center;min-height:380px}
+#viz svg{width:100%;height:100%;max-height:440px}
+.digits{font-size:84px;font-weight:700;letter-spacing:2px;text-align:center}
+.digits span{display:inline-block;padding:0 4px;border-radius:10px;transition:all .4s}
+.digits .rd{outline:4px solid var(--navy);outline-offset:-2px}
+.digits .nx{background:#FFE3A8;color:#9a5b00}
+.ctr{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.boards{font-size:60px;font-weight:800;color:var(--navy);text-align:center}
+.left{display:flex;flex-direction:column;gap:16px}
+</style></head><body><header class="top"><h1>Show me: averages and rounding</h1><span class="cls">1HVT · 4.1 B</span>
+<div class="timer" data-min="15"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">15:00</span></div>
+<button class="hbtn" data-fs>⛶ Full screen</button></header>
+<main>
+<div class="ctr"><p class="sub" id="instr">Write the answer on your whiteboard. Then hold it up!</p><div class="dots" id="dots"></div></div>
+<div class="stage">
+ <div class="left">
+  <div class="card q" id="qtext"></div>
+  <div id="extra"></div>
+  <div class="card steps" id="steps" style="flex:1"></div>
+ </div>
+ <div id="viz"></div>
+</div>
+<div class="row">
+ <button class="btn ghost" id="prev">◀ Back</button>
+ <button class="btn ghost" id="boards">Boards up! 3-2-1</button>
+ <button class="btn" id="show">Show me ▶</button>
+ <button class="btn ghost" id="next">Next question ▶</button>
+ <span class="hint">Keys: → next step, ← back</span>
+</div>
+</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“I add up all the numbers and divide by ___.”</span></div>
+<script>// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector('.t'), arc=el.querySelector('circle.a');
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle('done',left<=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left<=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener('click',e=>{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();left=total;run=false;draw()});
+  el.title='Click: start / pause. Right-click: reset to '+(total/60)+' minutes.';
+  draw();
+})();
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.classList.add('show'),(delay||700)*i)) }
+</script><script>
+const Q=[
+ {type:'avg',data:[3,9,6],q:'Calculate the average of 3, 9 and 6.',
+  steps:['average = (3 + 9 + 6) : 3','average = 18 : 3','average = 6'],say:'“I add up all the numbers and divide by ___.”'},
+ {type:'avg',data:[2,5,5,8],q:'Calculate the average of 2, 5, 5 and 8.',
+  steps:['average = (2 + 5 + 5 + 8) : 4','average = 20 : 4','average = 5'],say:'“The total is ___. There are ___ numbers.”'},
+ {type:'avgf',data:[6,6,7,7,7,8],table:[[6,2],[7,3],[8,1]],q:'Six students got these marks. Calculate the average mark. Round to the nearest tenth.',
+  steps:['average = (6 · 2 + 7 · 3 + 8 · 1) : 6','average = (12 + 21 + 8) : 6','average = 41 : 6','average = 6.833…','average ≈ 6.8'],say:'“The total frequency is ___. The average is about ___.”'},
+ {type:'rnd',num:'4.27',place:-1,q:'Round 4.27 to the nearest tenth.',say:'“The next digit is ___, so I round ___.”'},
+ {type:'rnd',num:'13.648',place:-2,q:'Round 13.648 to the nearest hundredth.',say:'“The next digit is ___, so I round ___.”'},
+ {type:'rnd',num:'2351',place:2,q:'Round 2 351 to the nearest hundred.',say:'“___ is approximately ___.”'},
+ {type:'rnd',num:'9.96',place:-1,q:'Round 9.96 to the nearest tenth.',say:'“The next digit is ___, so I round ___.”'},
+ {type:'rnd',num:'0.749',place:-2,q:'Round 0.749 to the nearest hundredth.',say:'“___ is approximately ___.”'}
+];
+let qi=0, stage=0;
+const dots=$('#dots'); Q.forEach((_,i)=>{const d=document.createElement('i');d.onclick=()=>go(i);dots.appendChild(d)});
+function fmt(x,dec){let s=x.toFixed(Math.max(0,dec));let [a,b]=s.split('.');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return b!==undefined?a+'.'+b:a}
+function go(i){qi=Math.max(0,Math.min(Q.length-1,i));stage=0;render()}
+function render(){
+  const q=Q[qi];$$('#dots i').forEach((d,i)=>d.className=i==qi?'on':(i<qi?'done':''));
+  $('#qtext').innerHTML='<span class="qnum">'+(qi+1)+'</span>'+q.q; $('#say').innerHTML=q.say;
+  $('#steps').innerHTML='';$('#extra').innerHTML='';
+  if(q.type!=='rnd'){
+    if(q.table){$('#extra').innerHTML='<table class="nt"><tr><th>mark</th>'+q.table.map(r=>'<td>'+r[0]+'</td>').join('')+'</tr><tr><th>frequency</th>'+q.table.map(r=>'<td>'+r[1]+'</td>').join('')+'</tr></table>'}
+    drawTowers(q.data,false);
+  } else drawRound(q,0);
+}
+function show(){
+  const q=Q[qi]; if(stage>0) return; stage=1;
+  if(q.type!=='rnd'){
+    drawTowers(q.data,true);
+    $('#steps').innerHTML=q.steps.map(s=>'<div>'+s+'</div>').join('');setTimeout(()=>revealSteps($('#steps'),900),900);
+  } else {
+    drawRound(q,1);
+  }
+}
+// ---------- averages: towers of blocks that level out ----------
+function drawTowers(data,level){
+  const n=data.length, max=10, W=560,H=420, bw=Math.min(90,420/n), gap=(W-80-n*bw)/(n+1), u=34, base=380;
+  const mean=data.reduce((a,b)=>a+b,0)/n;
+  let s=`<svg viewBox="0 0 ${W} ${H}">`;
+  for(let k=0;k<=max;k++){s+=`<line x1="40" x2="${W-20}" y1="${base-k*u}" y2="${base-k*u}" stroke="#e4e3f0"/>`; s+=`<text x="30" y="${base-k*u+7}" font-size="20" text-anchor="end" fill="#6B6E96">${k}</text>`}
+  s+=`<line x1="40" x2="${W-20}" y1="${base}" y2="${base}" stroke="#26285E" stroke-width="3"/>`;
+  data.forEach((v,i)=>{const x=40+gap+i*(bw+gap);
+    for(let b=0;b<v;b++){s+=`<rect class="blk" data-i="${i}" data-b="${b}" x="${x}" y="${base-(b+1)*u+2}" width="${bw}" height="${u-4}" rx="5" fill="${b<Math.floor(mean)?'#3C4090':'#8f93d6'}"/>`}
+    s+=`<text x="${x+bw/2}" y="${base+30}" font-size="24" text-anchor="middle" font-weight="700" fill="#26285E">${v}</text>`});
+  s+=`<g id="meanline" style="opacity:0;transition:opacity .6s"><line x1="40" x2="${W-20}" y1="${base-mean*u}" y2="${base-mean*u}" stroke="#D62828" stroke-width="4" stroke-dasharray="12 8"/><text x="46" y="${base-mean*u-12}" text-anchor="start" font-size="26" font-weight="700" fill="#D62828">average ${(+mean.toFixed(3)).toString()}${Number.isInteger(mean)?'':'…'}</text></g></svg>`;
+  $('#viz').innerHTML=s;
+  if(level && !Number.isInteger(mean)){
+    $$('#viz .blk').forEach(b=>{b.style.transition='opacity .8s';b.style.opacity=.25});
+    let g='';data.forEach((v,i)=>{const x=40+gap+i*(bw+gap);g+=`<rect class="lev" x="${x}" y="${base}" width="${bw}" height="0" rx="6" fill="#E39B12" opacity=".85"/>`});
+    $('#viz svg').insertAdjacentHTML('beforeend',g);
+    const lev=$$('#viz .lev');
+    setTimeout(()=>lev.forEach(r=>{r.style.transition='all 1.4s ease-out';r.setAttribute('y',base-mean*u);r.setAttribute('height',mean*u)}),500);
+    setTimeout(()=>{const ml=$('#meanline');ml.parentNode.appendChild(ml);ml.style.opacity=1},2100);
+    return;
+  }
+  if(level){
+    // move blocks above the mean of tall towers into the gaps of short towers (animated)
+    const blocks=$$('#viz .blk'); const extra=[], holes=[];
+    data.forEach((v,i)=>{for(let b=Math.ceil(mean);b<v;b++) extra.push({i,b});});
+    const m=Math.floor(mean);
+    data.forEach((v,i)=>{for(let b=v;b<m;b++) holes.push({i,b});});
+    const pos=(i,b)=>({x:40+gap+i*(bw+gap),y:base-(b+1)*u+2});
+    extra.slice(0,holes.length).forEach((e,k)=>{const el=blocks.find(r=>r.dataset.i==e.i&&r.dataset.b==e.b),h=holes[k],p=pos(h.i,h.b);
+      setTimeout(()=>{el.style.transition='all .8s cubic-bezier(.5,-0.3,.4,1.3)';el.setAttribute('x',p.x);el.setAttribute('y',p.y);el.setAttribute('fill','#E39B12')},300+k*450)});
+    setTimeout(()=>{$('#meanline').style.opacity=1},300+Math.min(extra.length,holes.length)*450+300);
+  }
+}
+// ---------- rounding: zoom in on the number line ----------
+function drawRound(q,phase){
+  const str=q.num, x=parseFloat(str), p=q.place, step=Math.pow(10,p);
+  const lo=Math.floor(x/step+1e-9)*step, hi=lo+step, dec=Math.max(0,-p);
+  const ans=(x-lo>=step/2-1e-9)?hi:lo, up=ans===hi;
+  // digits display
+  const disp=fmt(x,(str.split('.')[1]||'').length); let idx=0, html='';
+  // find positions: rounding digit = place p; next digit = p-1
+  const intLen=str.split('.')[0].length;
+  for(const ch of disp){ if(ch===' '){html+='<span>&nbsp;</span>';continue}
+    if(ch==='.'){html+='<span>.</span>';continue}
+    // place value of this digit
+    const pv = idx<intLen ? intLen-1-idx : -(idx-intLen+1); idx++;
+    const c = pv===p?'rd':(pv===p-1?'nx':'');
+    html+=`<span class="${phase?c:''}">${ch}</span>`;}
+  $('#extra').innerHTML='<div class="card digits">'+html+'</div>';
+  const nd=Math.floor(Math.round(Math.abs(x)/Math.pow(10,p-1)*1e6)/1e6)%10;
+  const W=600,H=420,L=50,R=550,Y=230;
+  const scale=v=>L+(v-lo)/(hi-lo)*(R-L);
+  let s=`<svg viewBox="0 0 ${W} ${H}"><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D62828"/></marker></defs>`;
+  s+=`<line x1="${L-30}" x2="${R+30}" y1="${Y}" y2="${Y}" stroke="#26285E" stroke-width="4"/>`;
+  for(let k=0;k<=10;k++){const xx=L+k*(R-L)/10, big=(k==0||k==10), mid=k==5;
+    s+=`<line x1="${xx}" x2="${xx}" y1="${Y-(big?28:mid?20:12)}" y2="${Y+(big?28:mid?20:12)}" stroke="${mid?'#6B6E96':'#26285E'}" stroke-width="${big?4:2}" ${mid?'stroke-dasharray="4 4"':''}/>`}
+  s+=`<text x="${L}" y="${Y+72}" font-size="38" text-anchor="middle" font-weight="700" fill="#26285E">${fmt(lo,dec)}</text>`;
+  s+=`<text x="${R}" y="${Y+72}" font-size="38" text-anchor="middle" font-weight="700" fill="#26285E">${fmt(hi,dec)}</text>`;
+  s+=`<text x="${(L+R)/2}" y="${Y+62}" font-size="22" text-anchor="middle" fill="#6B6E96">halfway</text>`;
+  const px=scale(x);
+  s+=`<g id="pt" style="transition:all 1s"><circle cx="${px}" cy="${Y}" r="13" fill="#E39B12" stroke="#fff" stroke-width="3"/><text x="${px}" y="${Y-44}" font-size="34" text-anchor="middle" font-weight="700" fill="#9a5b00">${fmt(x,(str.split('.')[1]||'').length)}</text></g>`;
+  if(phase){const ax=scale(ans);
+    s+=`<path id="arr" d="M${px},${Y-14} Q${(px+ax)/2},${Y-120} ${ax},${Y-34}" fill="none" stroke="#D62828" stroke-width="5" marker-end="url(#ar)" stroke-dasharray="400" stroke-dashoffset="400" style="transition:stroke-dashoffset 1.2s .9s"/>`;
+    s+=`<rect x="${ax-90}" y="${Y+96}" width="180" height="58" rx="12" fill="#3C4090" opacity="0" id="ansbox" style="transition:opacity .5s 2s"/><text id="anstx" x="${ax}" y="${Y+136}" font-size="34" font-weight="700" text-anchor="middle" fill="#fff" opacity="0" style="transition:opacity .5s 2s">≈ ${fmt(ans,dec)}</text>`;
+  }
+  s+='</svg>'; $('#viz').innerHTML=s;
+  if(phase){
+    // zoom-in effect
+    const svg=$('#viz svg'); svg.style.transition='transform .8s'; svg.style.transform='scale(.55)'; requestAnimationFrame(()=>requestAnimationFrame(()=>svg.style.transform='scale(1)'));
+    setTimeout(()=>{$('#arr').style.strokeDashoffset=0;$('#ansbox').setAttribute('opacity',1);$('#anstx').setAttribute('opacity',1)},50);
+    const placeName={'-1':'tenths','-2':'hundredths','-3':'thousandths','0':'ones','1':'tens','2':'hundreds','3':'thousands'}[p];
+    $('#steps').innerHTML=[`The ${placeName} digit is boxed.`,`The next digit is ${nd}.`,`${nd} means round ${up?'up':'down'}.`,`${fmt(x,(str.split('.')[1]||'').length)} ≈ ${fmt(ans,dec)}`].map(s=>'<div>'+s+'</div>').join('');
+    revealSteps($('#steps'),800);
+  }
+}
+$('#show').onclick=show; $('#next').onclick=()=>go(qi+1); $('#prev').onclick=()=>go(qi-1);
+$('#boards').onclick=()=>{let n=3;const v=$('#viz'),keep=v.innerHTML;v.innerHTML='<div class="boards">3</div>';const iv=setInterval(()=>{n--; if(n>0)v.querySelector('.boards').textContent=n; else {clearInterval(iv);v.querySelector('.boards').textContent='Boards up!';setTimeout(()=>{v.innerHTML=keep;},1400)}},800)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stage?go(qi+1):show()} if(e.key==='ArrowLeft'||e.key==='PageUp')go(qi-1)});
+render();
+</script></body></html>

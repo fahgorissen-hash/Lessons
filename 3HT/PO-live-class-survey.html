@@ -1,0 +1,341 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Class survey: from answers to a poster</title>
+<style>:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:18px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:18px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs .btn{font-size:21px;padding:9px 18px}
+.pane{display:none;flex:1;min-height:0;flex-direction:column;gap:14px}
+.pane.on{display:flex}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;flex:1;min-height:0}
+label.f{font-size:18px;color:var(--muted);display:block;margin-bottom:2px}
+input.t{font:inherit;font-size:24px;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 12px;width:100%;background:#fff}
+input.num{font:inherit;font-size:40px;font-weight:700;width:190px;text-align:center;border:3px solid var(--navy);border-radius:14px;padding:4px 8px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;overflow:auto;max-height:46vh}
+.chip{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:4px 10px 4px 8px;font-size:24px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.chip small{font-size:14px;color:var(--muted);font-weight:400}
+.chip.out{border-color:#bbb;color:#aaa;text-decoration:line-through}
+.chip .x{font-size:16px;color:var(--muted);padding:0 2px}
+.prog{height:22px;background:var(--line);border-radius:11px;overflow:hidden;flex:1}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.prog i.ok{background:var(--green)}
+.big2{font-size:34px;font-weight:700}
+.warn{color:var(--amber);font-weight:700;font-size:22px}
+.good{color:var(--green);font-weight:700;font-size:22px}
+.sorted{display:flex;flex-wrap:wrap;gap:18px 6px;padding-top:10px}
+.sorted span{min-width:52px;padding:4px 6px;text-align:center;border:2px solid var(--line);border-radius:8px;font-size:22px;font-weight:700;background:#fff;position:relative;transition:all .3s}
+.sorted span sup{position:absolute;top:-14px;left:2px;font-size:12px;color:var(--muted);font-weight:400}
+.sorted span.lo{background:#E8E7F6;border-color:#9da0cf}
+.sorted span.hi{background:#DDF1F0;border-color:#7cc9c7}
+.sorted span.mid{background:#FFD98A;border-color:var(--amber)}
+.sorted span.q{background:#B9E3C9;border-color:var(--green)}
+.sorted span.gone{opacity:.35}
+.ctl{display:flex;align-items:center;gap:10px;font-size:24px}
+.ctl .btn{padding:4px 16px;font-size:26px}
+.ctl b{min-width:70px;text-align:center;font-size:30px}
+table.nt td.l{text-align:left}
+table.nt td.calc{font-size:22px;color:var(--ink);text-align:left;min-width:280px}
+table.nt tr.tot td{font-weight:700;background:var(--card)}
+.calc .h{visibility:hidden}
+.stat{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:24px;align-items:baseline}
+.stat dt{color:var(--muted)}
+.stat dd{margin:0;font-weight:700}
+.stat dd span.w{font-weight:400;color:var(--ink)}
+svg text{font-family:Calibri,Carlito,Arial,sans-serif}
+.legend{display:grid;grid-template-columns:22px auto auto;gap:4px 10px;font-size:20px;align-items:center}
+.legend i{width:20px;height:20px;border-radius:4px;display:block}
+.bigq{font-size:28px;font-weight:700;color:var(--navy)}
+</style></head><body><header class="top"><h1>Class survey: from answers to a poster</h1><span class="cls">3HT · PO statistics</span>
+<div class="timer" data-min="15"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">15:00</span></div>
+<button class="hbtn" data-fs>⛶ Full screen</button></header>
+<main>
+<div class="row" style="justify-content:space-between">
+ <div class="tabs" id="tabs">
+  <button class="btn" data-t="1">1 Collect</button>
+  <button class="btn ghost" data-t="2">2 Classes</button>
+  <button class="btn ghost" data-t="3">3 Frequency table</button>
+  <button class="btn ghost" data-t="4">4 Pie chart + histogram</button>
+  <button class="btn ghost" data-t="5">5 Centre + spread</button>
+ </div>
+ <div class="hint">The answers are saved in this browser, so you can use them again next lesson.</div>
+</div>
+<div class="bigq" id="qline"></div>
+
+<!-- 1 COLLECT -->
+<section class="pane on" id="p1">
+ <div class="grid2">
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+   <div><label class="f">Research question</label><input class="t" id="q"></div>
+   <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Unit</label><input class="t" id="u"></div></div>
+   <div><label class="f">Measuring rule: so everybody means exactly the same</label><input class="t" id="m"></div>
+   <div class="row" style="margin-top:6px">
+    <input class="num" id="v" inputmode="decimal" placeholder="answer">
+    <button class="btn" id="add">Add ⏎</button>
+    <button class="btn ghost" id="undo">Undo last</button>
+   </div>
+   <div class="hint">Type an answer and press Enter. Click an answer to cross it out (unusable) or to bring it back. Use a decimal point: 4.5</div>
+   <div class="row" style="margin-top:auto">
+    <button class="btn ghost" id="demo">Load example data (25 answers)</button>
+    <button class="btn ghost" id="clr">Clear all answers</button>
+   </div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+   <div class="row"><span class="big2" id="ncount">n = 0</span><div class="prog"><i id="pbar"></i></div><span id="goal" class="hint">goal: at least 25 usable answers</span></div>
+   <div class="chips" id="chips"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 CLASSES -->
+<section class="pane" id="p2">
+ <div class="grid2">
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+   <p class="sub">Step 1. Put the answers in order and look at the smallest and the largest value.</p>
+   <div class="sorted" id="sorted2"></div>
+   <div class="stat" id="mm"></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+   <p class="sub">Step 2. Choose the first class and the class width. Aim for 4 to 6 classes.</p>
+   <div class="ctl">first class starts at <button class="btn ghost" id="sMinus">−</button><b id="sv">0</b><button class="btn ghost" id="sPlus">+</button></div>
+   <div class="ctl">class width <button class="btn ghost" id="wMinus">−</button><b id="wv">10</b><button class="btn ghost" id="wPlus">+</button></div>
+   <div id="classcheck"></div>
+   <div id="classlist" style="font-size:26px;line-height:1.5"></div>
+   <div class="hint">0 –&lt; 30 means: from 0 up to 30, but 30 itself is not in this class. 30 goes in the next class.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 TABLE -->
+<section class="pane" id="p3">
+ <div class="row"><button class="btn" id="calcbtn">Show the next calculation</button><button class="btn ghost" id="calcall">Show all</button><button class="btn ghost" id="calchide">Hide all</button></div>
+ <div class="card" style="flex:1;display:flex;justify-content:center;align-items:flex-start;overflow:auto"><table class="nt" id="ftab"></table></div>
+</section>
+
+<!-- 4 CHARTS -->
+<section class="pane" id="p4">
+ <div class="grid2">
+  <div class="card" style="display:flex;flex-direction:column;gap:8px">
+   <div class="row"><b style="font-size:24px">Pie chart</b><button class="btn ghost" id="angbtn" style="font-size:18px;padding:6px 12px">Show the sector angles</button></div>
+   <div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:14px">
+    <svg id="pie" viewBox="0 0 300 300" style="width:300px;flex:none"></svg>
+    <div class="legend" id="leg"></div>
+   </div>
+   <div id="angcalc" style="font-size:20px;line-height:1.45"></div>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:8px">
+   <b style="font-size:24px">Histogram</b>
+   <svg id="hist" viewBox="0 0 560 380" style="width:100%"></svg>
+   <div class="hint">In a histogram the bars touch: the classes join up without gaps.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 CENTRE AND SPREAD -->
+<section class="pane" id="p5">
+ <div class="card" style="display:flex;flex-direction:column;gap:10px">
+  <div class="row"><b style="font-size:22px">The answers in order</b>
+   <button class="btn" id="stepbtn" style="font-size:20px;padding:6px 16px">Next step</button>
+   <button class="btn ghost" id="stepall" style="font-size:20px;padding:6px 16px">Show all</button>
+   <button class="btn ghost" id="stepreset" style="font-size:20px;padding:6px 16px">Start again</button>
+   <span class="hint" id="stephint"></span></div>
+  <div class="sorted" id="sorted5" style="margin-top:8px"></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><dl class="stat" id="stats"></dl></div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:center"><b style="font-size:22px">Boxplot</b><svg id="box" viewBox="0 0 600 170" style="width:100%"></svg></div>
+ </div>
+</section>
+</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“Our question is ___. We measure it in ___.” · “The answer ___ is not usable because ___.”</span></div>
+<script>// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector('.t'), arc=el.querySelector('circle.a');
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle('done',left<=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left<=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener('click',e=>{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();left=total;run=false;draw()});
+  el.title='Click: start / pause. Right-click: reset to '+(total/60)+' minutes.';
+  draw();
+})();
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.classList.add('show'),(delay||700)*i)) }
+</script><script>
+const KEY='po3ht_survey_v1';
+const DEMO={q:'How many minutes did you read a book last week?',u:'minutes',m:'Only reading books (no phone, no homework). Round to whole minutes. Did not read = 0.',
+ v:[45,0,60,140,30,85,105,10,65,45,90,40,120,55,75,15,60,35,110,50,80,25,45,95,70]};
+let S=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v)return s}catch(e){}return {q:DEMO.q,u:DEMO.u,m:DEMO.m,v:[],x:[],start:0,width:30}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+const fmt=x=>{if(!isFinite(x))return '–';const r=Math.round(x*10)/10;return String(r)};
+const cm=x=>fmt(x);
+function usable(){return S.v.filter((_,i)=>!S.x.includes(i))}
+function sorted(){return usable().slice().sort((a,b)=>a-b)}
+
+// ---------- tabs
+let tab=1;
+$$('#tabs .btn').forEach(b=>b.onclick=()=>show(+b.dataset.t));
+function show(t){tab=t;$$('#tabs .btn').forEach(b=>b.classList.toggle('ghost',+b.dataset.t!==t));$$('.pane').forEach((p,i)=>p.classList.toggle('on',i+1===t));render()}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key>='1'&&e.key<='5')show(+e.key);if(e.key===' '){e.preventDefault();if(tab===3)$('#calcbtn').click();if(tab===5)$('#stepbtn').click()}});
+
+// ---------- 1 collect
+['q','u','m'].forEach(k=>{const el=$('#'+k);el.value=S[k]||'';el.oninput=()=>{S[k]=el.value;save();qline()}});
+function qline(){$('#qline').textContent=tab===1?'':(S.q||'')+(S.u?'  ('+S.u+')':'')}
+function addVal(){const raw=$('#v').value.trim().replace(',','.');if(raw==='')return;const x=Number(raw);if(!isFinite(x)){$('#v').select();return}S.v.push(x);save();$('#v').value='';$('#v').focus();render()}
+$('#add').onclick=addVal;$('#v').addEventListener('keydown',e=>{if(e.key==='Enter')addVal()});
+$('#undo').onclick=()=>{if(!S.v.length)return;const i=S.v.length-1;S.v.pop();S.x=S.x.filter(k=>k!==i);save();render()};
+$('#demo').onclick=()=>{S={q:DEMO.q,u:DEMO.u,m:DEMO.m,v:DEMO.v.slice(),x:[],start:0,width:30};['q','u','m'].forEach(k=>$('#'+k).value=S[k]);save();render()};
+let clrArm=0;$('#clr').onclick=()=>{if(!clrArm){clrArm=1;$('#clr').textContent='Sure? Click again to clear';setTimeout(()=>{clrArm=0;$('#clr').textContent='Clear all answers'},3000);return}clrArm=0;$('#clr').textContent='Clear all answers';S.v=[];S.x=[];save();render()};
+function r1(){const n=usable().length,crossed=S.x.length;
+ $('#ncount').textContent='n = '+n;
+ $('#goal').textContent=crossed?`${crossed} crossed out · goal: at least 25 usable answers`:'goal: at least 25 usable answers';
+ const pb=$('#pbar');pb.style.width=Math.min(100,n/25*100)+'%';pb.classList.toggle('ok',n>=25);
+ $('#chips').innerHTML=S.v.map((x,i)=>`<span class="chip${S.x.includes(i)?' out':''}" data-i="${i}"><small>${i+1}</small>${cm(x)}</span>`).join('');
+ $$('#chips .chip').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;S.x=S.x.includes(i)?S.x.filter(k=>k!==i):S.x.concat(i);save();render()});
+}
+
+// ---------- 2 classes
+function classes(){const d=sorted();if(!d.length)return [];const w=S.width,st=S.start;const out=[];let a=st;let guard=0;
+ while((a<=d[d.length-1]||out.length===0)&&guard<40){out.push([a,a+w]);a+=w;guard++}
+ return out.map(([a,b])=>({a,b,n:d.filter(x=>x>=a&&x<b).length}))}
+function niceW(){const d=sorted();if(d.length<2)return 10;const r=d[d.length-1]-d[0];const raw=r/5;const nice=[1,2,5,10,15,20,25,30,40,50,60,75,100,150,200,250,500,1000];return nice.find(x=>x>=raw)||raw}
+$("#sMinus").onclick=()=>{S.start-=step();save();render()};$("#sPlus").onclick=()=>{S.start+=step();save();render()};
+$("#wMinus").onclick=()=>{S.width=Math.max(step(),S.width-step());save();render()};$("#wPlus").onclick=()=>{S.width+=step();save();render()};
+function step(){return S.width>=20?5:(S.width>=5?1:0.5)}
+function sortedHTML(d,cls){return d.map((x,i)=>`<span id="${cls}${i}"><sup>${i+1}</sup>${cm(x)}</span>`).join('')}
+function r2(){const d=sorted();$('#sorted2').innerHTML=sortedHTML(d,'a');
+ if(!d.length){$('#mm').innerHTML='<dt>No answers yet.</dt><dd></dd>';$('#classlist').innerHTML='';$('#classcheck').innerHTML='';return}
+ const mn=d[0],mx=d[d.length-1];
+ $('#mm').innerHTML=`<dt>smallest value</dt><dd>${cm(mn)}</dd><dt>largest value</dt><dd>${cm(mx)}</dd><dt>range</dt><dd>${cm(mx)} − ${cm(mn)} = ${cm(mx-mn)}</dd><dt>tip</dt><dd><span class="w">${cm(mx-mn)} : 5 = ${fmt((mx-mn)/5)}, so a class width of about ${niceW()} works well.</span></dd>`;
+ $('#sv').textContent=cm(S.start);$('#wv').textContent=cm(S.width);
+ const C=classes();const k=C.length;const first=d[0]<S.start;
+ let msg='';if(first)msg=`<span class="warn">The smallest value ${cm(d[0])} is not in any class. Start lower.</span>`;
+ else if(k<4)msg=`<span class="warn">${k} classes: that is too few. Make the class width smaller.</span>`;
+ else if(k>6)msg=`<span class="warn">${k} classes: that is too many. Make the class width bigger.</span>`;
+ else msg=`<span class="good">${k} classes. Good: 4 to 6 classes.</span>`;
+ $('#classcheck').innerHTML=msg;
+ $('#classlist').innerHTML=C.map(c=>`<div>${cm(c.a)} –&lt; ${cm(c.b)} &nbsp;<span class="hint">(${c.n} answers)</span></div>`).join('');
+}
+
+// ---------- 3 table
+let shown=0;
+$('#calcbtn').onclick=()=>{shown++;r3()};$('#calcall').onclick=()=>{shown=99;r3()};$('#calchide').onclick=()=>{shown=0;r3()};
+function tallyHTML(n){let s='';const g=Math.floor(n/5),r=n%5;for(let i=0;i<g;i++)s+='<span style="text-decoration:line-through;letter-spacing:1px">||||</span> ';s+='|'.repeat(r);return s}
+function r3(){const C=classes(),n=usable().length;let h=`<tr><th>${S.u?'class ('+S.u+')':'class'}</th><th>tally</th><th>absolute frequency</th><th>relative frequency</th><th>calculation</th></tr>`;
+ let tp=0;C.forEach((c,i)=>{const p=n?c.n/n*100:0;tp+=Math.round(p*10)/10;const vis=i<shown;
+  h+=`<tr><td>${cm(c.a)} –&lt; ${cm(c.b)}</td><td class="l" style="font-size:22px">${tallyHTML(c.n)}</td><td>${c.n}</td><td>${vis?fmt(p)+'%':''}</td><td class="calc">${vis?`${c.n} : ${n} × 100% ${Math.abs(p-Math.round(p*10)/10)>1e-9?'≈':'='} ${fmt(p)}%`:''}</td></tr>`});
+ const all=shown>=C.length;
+ h+=`<tr class="tot"><td>total</td><td></td><td>${n}</td><td>${all?fmt(tp)+'%':''}</td><td class="calc">${all?(Math.abs(tp-100)<0.05?'Check: the total is 100%.':'The total is '+fmt(tp)+'% because of rounding. That is fine.'):''}</td></tr>`;
+ $('#ftab').innerHTML=h}
+
+// ---------- 4 charts
+const PAL=['#3C4090','#13A3A0','#E39B12','#A63D95','#1E9E5A','#8A8DC9','#7A5230','#555'];
+let angShown=false;$('#angbtn').onclick=()=>{angShown=!angShown;$('#angbtn').textContent=angShown?'Hide the sector angles':'Show the sector angles';r4()};
+function r4(){const C=classes(),n=usable().length;const pie=$('#pie');let s='';let a0=-90;
+ if(n){C.forEach((c,i)=>{const ang=c.n/n*360;if(c.n===0)return;const a1=a0+ang;const r=140,cx=150,cy=150;
+   if(ang>=359.999){s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${PAL[i%8]}" stroke="#fff" stroke-width="2"/>`}
+   else{const p=(a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const [x0,y0]=p(a0),[x1,y1]=p(a1);
+   s+=`<path d="M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${ang>180?1:0} 1 ${x1},${y1} Z" fill="${PAL[i%8]}" stroke="#fff" stroke-width="2"/>`}
+   if(ang>=22){const mid=(a0+a1)/2,[tx,ty]=[cx+92*Math.cos(mid*Math.PI/180),cy+92*Math.sin(mid*Math.PI/180)];s+=`<text x="${tx}" y="${ty+7}" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">${fmt(c.n/n*100)}%</text>`}
+   a0=a1})}
+ pie.innerHTML=s;
+ $('#leg').innerHTML=C.map((c,i)=>`<i style="background:${PAL[i%8]}"></i><span>${cm(c.a)} –&lt; ${cm(c.b)}</span><span class="hint">${n?fmt(c.n/n*100):0}%</span>`).join('');
+ $('#angcalc').innerHTML=angShown&&n?C.map((c,i)=>{const g=c.n/n*360;return `<div><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${PAL[i%8]}"></i> ${c.n} : ${n} × 360° ${Math.abs(g-Math.round(g*10)/10)>1e-9?'≈':'='} ${fmt(g)}°</div>`}).join(''):'';
+ // histogram
+ const W=560,H=380,L=70,B=310,T=30,R=20;const mx=Math.max(1,...C.map(c=>c.n));const top=Math.ceil(mx/ (mx>10?2:1))*(mx>10?2:1);
+ const k=C.length||1;const bw=(W-L-R)/k;let h='';
+ const tick=top>10?2:1;
+ for(let y=0;y<=top;y+=tick){const yy=B-(B-T)*y/top;h+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" stroke="#E4E3F0"/><text x="${L-10}" y="${yy+6}" text-anchor="end" font-size="18" fill="#26285E">${y}</text>`}
+ C.forEach((c,i)=>{const x=L+i*bw,hh=(B-T)*c.n/top;h+=`<rect x="${x}" y="${B-hh}" width="${bw}" height="${hh}" fill="${PAL[0]}" stroke="#fff" stroke-width="1.5"/>`;
+   h+=`<text x="${x}" y="${B+24}" text-anchor="middle" font-size="18" fill="#26285E">${cm(c.a)}</text>`});
+ if(C.length)h+=`<text x="${L+k*bw}" y="${B+24}" text-anchor="middle" font-size="18" fill="#26285E">${cm(C[C.length-1].b)}</text>`;
+ h+=`<line x1="${L}" y1="${B}" x2="${W-R}" y2="${B}" stroke="#26285E" stroke-width="2"/><line x1="${L}" y1="${T-10}" x2="${L}" y2="${B}" stroke="#26285E" stroke-width="2"/>`;
+ h+=`<text x="${(L+W-R)/2}" y="${B+56}" text-anchor="middle" font-size="20" fill="#26285E">${S.u||'value'}</text><text transform="translate(20 ${(T+B)/2}) rotate(-90)" text-anchor="middle" font-size="20" fill="#26285E">absolute frequency</text>`;
+ $('#hist').innerHTML=h}
+
+// ---------- 5 centre and spread (Kern: odd n -> median left out of the halves)
+function median(a){const n=a.length;if(!n)return NaN;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2}
+function medTxt(a,off){const n=a.length;if(!n)return '–';if(n%2){const k=(n+1)/2;return `value number ${k+off} = ${cm(a[k-1])}`}const k=n/2;return `(${cm(a[k-1])} + ${cm(a[k])}) : 2 = ${cm((a[k-1]+a[k])/2)}  (values ${k+off} and ${k+1+off})`}
+let st5=0;const STEPS=['median','Q1','Q3','mean','mode','spread'];
+$('#stepbtn').onclick=()=>{st5=Math.min(STEPS.length,st5+1);r5()};$('#stepall').onclick=()=>{st5=STEPS.length;r5()};$('#stepreset').onclick=()=>{st5=0;r5()};
+function r5(){const d=sorted(),n=d.length;$('#sorted5').innerHTML=sortedHTML(d,'b');
+ if(!n){$('#stats').innerHTML='<dt>No answers yet.</dt><dd></dd>';$('#box').innerHTML='';return}
+ const odd=n%2===1,h=Math.floor(n/2);const lo=d.slice(0,h),hi=d.slice(odd?h+1:h);
+ const med=median(d),q1=median(lo),q3=median(hi);const sum=d.reduce((a,b)=>a+b,0);
+ const cnt={};d.forEach(x=>cnt[x]=(cnt[x]||0)+1);const mxc=Math.max(...Object.values(cnt));const modes=Object.keys(cnt).filter(k=>cnt[k]===mxc).map(Number).sort((a,b)=>a-b);
+ const C=classes();const mc=Math.max(...C.map(c=>c.n));const mcl=C.filter(c=>c.n===mc);
+ const sp=(i)=>$('#b'+i);
+ // highlights
+ if(st5>=1){if(odd)sp(h).classList.add('mid');else{sp(h-1).classList.add('mid');sp(h).classList.add('mid')}}
+ if(st5>=2){lo.forEach((_,i)=>sp(i).classList.add('lo'));const l=lo.length;if(l%2)sp((l-1)/2).classList.replace('lo','q');else{sp(l/2-1).classList.replace('lo','q');sp(l/2).classList.replace('lo','q')}}
+ if(st5>=3){const o=odd?h+1:h;hi.forEach((_,i)=>sp(o+i).classList.add('hi'));const l=hi.length;if(l%2)sp(o+(l-1)/2).classList.replace('hi','q');else{sp(o+l/2-1).classList.replace('hi','q');sp(o+l/2).classList.replace('hi','q')}}
+ if(st5>=1&&st5<4&&odd&&st5>=2)sp(h).classList.add('mid');
+ $('#stephint').textContent=['Click “Next step” to find the median.', odd?`n = ${n} is odd, so the median is the middle value.`:`n = ${n} is even, so the median is between the two middle values.`, odd?'The median is left out. Q1 is the median of the left half.':'Q1 is the median of the left half.','Q3 is the median of the right half.','','',''][st5]||'';
+ let s='';
+ s+=`<dt>n</dt><dd>${n}</dd>`;
+ if(st5>=1)s+=`<dt>median</dt><dd>${medTxt(d,0)}</dd>`;
+ if(st5>=2)s+=`<dt>first quartile Q1</dt><dd>${medTxt(lo,0)}</dd>`;
+ if(st5>=3)s+=`<dt>third quartile Q3</dt><dd>${medTxt(hi,odd?h+1:h)}</dd>`;
+ if(st5>=4)s+=`<dt>mean</dt><dd>${cm(sum)} : ${n} ${Math.abs(sum/n-Math.round(sum/n*10)/10)>1e-9?'≈':'='} ${fmt(sum/n)}</dd>`;
+ if(st5>=5)s+=`<dt>mode</dt><dd>${mxc===1?'<span class="w">no mode: every value occurs once. Use the modal class.</span>':modes.map(cm).join(' and ')+` <span class="w">(occurs ${mxc} times)</span>`}</dd><dt>modal class</dt><dd>${mcl.map(c=>cm(c.a)+' –&lt; '+cm(c.b)).join(' and ')}</dd>`;
+ if(st5>=6)s+=`<dt>range</dt><dd>${cm(d[n-1])} − ${cm(d[0])} = ${cm(d[n-1]-d[0])}</dd><dt>interquartile range</dt><dd>${cm(q3)} − ${cm(q1)} = ${cm(q3-q1)}</dd>`;
+ $('#stats').innerHTML=s;
+ // boxplot
+ const W=600,L=40,R=30,y0=40,bh=50;const mn=d[0],mx=d[n-1];const step=niceStep(mx-mn);const a=Math.floor(mn/step)*step,b=Math.ceil(mx/step)*step||step;
+ const X=v=>L+(W-L-R)*(v-a)/((b-a)||1);let g='';
+ if(st5>=6){g+=`<line x1="${X(mn)}" y1="${y0+bh/2}" x2="${X(q1)}" y2="${y0+bh/2}" stroke="#26285E" stroke-width="3"/><line x1="${X(q3)}" y1="${y0+bh/2}" x2="${X(mx)}" y2="${y0+bh/2}" stroke="#26285E" stroke-width="3"/>`;
+  g+=`<rect x="${X(q1)}" y="${y0}" width="${X(q3)-X(q1)}" height="${bh}" fill="#DDF1F0" stroke="#26285E" stroke-width="3"/>`;
+  [mn,med,mx].forEach(v=>g+=`<line x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y0+bh}" stroke="#26285E" stroke-width="3"/>`);
+  const lab=[[mn,'min'],[q1,'Q1'],[med,'median'],[q3,'Q3'],[mx,'max']];lab.forEach(([v,t],i)=>g+=`<text x="${X(v)}" y="${y0-10-(i%2)*0}" text-anchor="middle" font-size="16" fill="#6B6E96">${t}</text>`)}
+ g+=`<line x1="${L}" y1="125" x2="${W-R}" y2="125" stroke="#26285E" stroke-width="2"/>`;
+ for(let v=a;v<=b+1e-9;v+=step)g+=`<line x1="${X(v)}" y1="120" x2="${X(v)}" y2="130" stroke="#26285E" stroke-width="2"/><text x="${X(v)}" y="152" text-anchor="middle" font-size="17" fill="#26285E">${cm(v)}</text>`;
+ g+=`<text x="${W-R}" y="168" text-anchor="end" font-size="15" fill="#6B6E96">${S.u||''}</text>`;
+ $('#box').innerHTML=g}
+function niceStep(r){const c=[1,2,5,10,20,25,50,100,200,250,500,1000];return c.find(x=>r/x<=10)||1000}
+
+function render(){qline();if(tab===1)r1();if(tab===2)r2();if(tab===3)r3();if(tab===4)r4();if(tab===5)r5()}
+render();$('#v').focus();
+</script></body></html>
