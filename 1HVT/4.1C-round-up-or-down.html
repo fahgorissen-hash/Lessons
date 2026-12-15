@@ -47,6 +47,7 @@ table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;back
 #viz{background:var(--card);border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px;min-height:420px;position:relative}
 .box{border:3px solid var(--navy);border-radius:16px;background:#fff;padding:8px 8px 4px;display:flex;flex-direction:column;align-items:center;transition:all .5s}
 .box .slots{display:grid;gap:4px}
+.box.hid{visibility:hidden}
 .slot{width:40px;height:40px;border-radius:50%;border:2px dashed #c9c8df;display:flex;align-items:center;justify-content:center;font-size:24px}
 .slot.full{border:2px solid transparent;background:#E7E6F6;animation:pop .35s}
 @keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
@@ -123,7 +124,7 @@ function render(){
   $('#qtext').innerHTML='<span class="qnum">'+(qi+1)+'</span>'+q.q; $('#steps').innerHTML='';
   $('#vUp').className='';$('#vDown').className='';
   const nb=Math.ceil(q.n/q.c), cols=q.c<=3?q.c:(q.c==4?2:3);
-  let h='';for(let b=0;b<nb;b++){h+=`<div class="box" id="b${b}"><div class="slots" style="grid-template-columns:repeat(${cols},40px)">`;
+  let h='';for(let b=0;b<nb;b++){h+=`<div class="box hid" id="b${b}"><div class="slots" style="grid-template-columns:repeat(${cols},40px)">`;
     for(let s=0;s<q.c;s++)h+=`<div class="slot" id="s${b*q.c+s}"></div>`;h+=`</div><div class="lab">${q.box} ${b+1}</div></div>`}
   h+=`<div class="tag" id="tag"></div>`;
   $('#viz').innerHTML=h;
@@ -131,7 +132,7 @@ function render(){
 }
 function show(){
   if(stage)return; stage=1; const q=Q[qi], nb=Math.ceil(q.n/q.c), dt=Math.max(60,1800/q.n);
-  for(let k=0;k<q.n;k++) timers.push(setTimeout(()=>{const s=$('#s'+k);s.classList.add('full');s.textContent=q.icon},k*dt));
+  for(let k=0;k<q.n;k++) timers.push(setTimeout(()=>{const s=$('#s'+k);$('#b'+Math.floor(k/q.c)).classList.remove('hid');s.classList.add('full');s.textContent=q.icon},k*dt));
   const T=q.n*dt+400;
   timers.push(setTimeout(()=>{
     const last=$('#b'+(nb-1)); if(q.n%q.c){last.classList.add('part'); last.classList.add(q.up?'need':'cross')}

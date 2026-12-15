@@ -134,7 +134,7 @@ function draw(grow){
  // leaf outcomes
  let ends='';P.forEach((p,k)=>{ends+=`<text class="end" id="e${k}" x="${W-10}" y="${y(k)+8}" text-anchor="end" font-size="22" fill="#6B6E96" style="opacity:0;transition:opacity .3s">${k+1}. ${c.short?p.join(''):p.join(', ')}</text>`});
  s+=lines+labels+ends+'</svg>';$('#tree').innerHTML=s;
- if(!grow){$$('#tree .br').forEach(l=>l.style.opacity=.12);$$('#tree .lb').forEach(l=>l.style.opacity=0);return}
+ if(!grow){$$('#tree .br').forEach(l=>l.style.opacity=0);$$('#tree .lb').forEach(l=>l.style.opacity=0);return}
  let t=200;for(let L=0;L<depth;L++){tm.push(setTimeout(()=>{$$('#tree .br.L'+L).forEach(l=>l.style.strokeDashoffset=0)},t));tm.push(setTimeout(()=>{$$('#tree .lb.L'+L).forEach(l=>l.style.opacity=1)},t+500));t+=1100}
  P.forEach((p,k)=>tm.push(setTimeout(()=>{$('#e'+k).style.opacity=1;$('#count').textContent=(k+1)+' ends'},t+k*280)));
  t+=N*280+300;tm.push(setTimeout(()=>{setPhase(3);$('#steps').innerHTML=c.steps.map(x=>'<div>'+x+'</div>').join('');revealSteps($('#steps'),800);
