@@ -32,8 +32,9 @@ def emb(m):
     p = os.path.join(ROOT, m.group(1))
     return 'srcdoc="' + html.escape(open(p, encoding='utf-8').read(), quote=True) + '"'
 body = re.sub(r'data-src="([^"]+)"', emb, body)
+LOGO = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'img', 'logo.png'), 'rb').read()).decode()
 foot = f'<div class="foot">St. Nicolaas Lyceum · {meta["class"]} · {meta.get("foot", meta["name"])}</div>'
-body = re.sub(r'(<section class="slide[^>]*>)', r'\1<div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div>' + foot.replace('\\', '\\\\'), body)
+body = re.sub(r'(<section class="slide[^>]*>)', r'\1<div class="bar"></div><div class="school"><img src="' + LOGO + '" alt="St. Nicolaas Lyceum"></div>' + foot.replace('\\', '\\\\'), body)
 depth = meta['out'].count('/')
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
