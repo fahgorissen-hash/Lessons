@@ -27,7 +27,7 @@ function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
 // bar
 const bar=document.createElement('div');bar.id='bar';
 bar.innerHTML=`<a id="bhome" href="${window.LESSON_HOME||'../index.html'}" title="All lessons">⌂ All lessons</a><button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
-<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="timer" title="Click: start/pause · right-click: set minutes">15:00</button><button id="bfs">Full screen</button>`;
+<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="tminus" title="One minute less">−</button><button id="timer" title="Click: start / pause">10:00</button><button id="tplus" title="One minute more">+</button><button id="treset" title="Reset the timer">R</button><button id="bfs">Full screen</button>`;
 document.body.appendChild(bar);
 const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);
 const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
@@ -38,12 +38,17 @@ function overview(){ov.innerHTML=`<h2>${document.title} · <a href="${window.LES
   ov.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{jump(+t.dataset.i);ov.classList.remove('on');});}
 document.getElementById('bov').onclick=()=>{overview();ov.classList.toggle('on');};
 // timer
-let tLeft=15*60,tRun=null;const tb=document.getElementById('timer');
+let tLeft=10*60,tRun=null;const tb=document.getElementById('timer');
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function tShow(){tb.textContent=fmt(tLeft);tb.classList.toggle('low',tLeft<=60);tb.classList.toggle('on',!!tRun);}
 tb.onclick=()=>{if(tRun){clearInterval(tRun);tRun=null;}else{tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);if(!tLeft){clearInterval(tRun);tRun=null;}tShow();},1000);}tShow();};
 tb.oncontextmenu=e=>{e.preventDefault();const m=prompt('Minutes?',String(Math.round(tLeft/60)||15));if(m&&+m>0){clearInterval(tRun);tRun=null;tLeft=Math.round(+m*60);tShow();}};
 function setTimer(min){clearInterval(tRun);tRun=null;tLeft=min*60;tShow();}
+// TIMER RULE (Frank 15 Dec): 6 minutes on slide 1, 10 minutes on every other slide; − / + one minute, R = reset to the slide's default
+const tDefault=()=>S===0?6:10;
+document.getElementById('tminus').onclick=()=>{tLeft=Math.max(0,tLeft-60);tShow();};
+document.getElementById('tplus').onclick=()=>{tLeft+=60;tShow();};
+document.getElementById('treset').onclick=()=>setTimer(tDefault());
 // pen
 const pen=document.createElement('canvas');pen.id='pen';document.body.appendChild(pen);
 const pt=document.createElement('div');pt.id='pentools';
@@ -72,7 +77,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
 stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
 
 // slides may set a timer: data-timer="15"
-const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
+const obs=()=>{if(!tRun)setTimer(tDefault());};
 addEventListener('resize',fit);fit();
 const h=parseInt(location.hash.slice(1));if(h)S=Math.min(slides.length,h)-1;
 render();obs();
