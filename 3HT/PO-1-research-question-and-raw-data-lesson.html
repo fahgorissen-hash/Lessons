@@ -3,7 +3,7 @@
 <title>3HT · PO 1 research question and raw data</title><style>:root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#1c1d33;font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;color:var(--ink);overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
+#stage{position:absolute;left:50%;top:calc(50% - 29px);width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
 section.slide{position:absolute;inset:0;display:none;padding:96px 56px 70px}
 section.slide.on{display:block}
 section.slide>.bar{position:absolute;left:0;top:0;right:0;height:72px;background:var(--accent)}
@@ -47,8 +47,6 @@ ul.goals{font-size:26px;line-height:1.6}
 iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff}
 /* control bar */
 #bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:6px 8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;font-size:14px;transition:opacity .3s}
-#bar.dim{opacity:0}
-#bar.dim:hover{opacity:1}
 section.slide .notes{display:none}
 #bar button,#bar a{white-space:nowrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
 #bar button.on{background:var(--navy);color:#fff}
@@ -81,15 +79,22 @@ table.t.words td{text-align:left}
 .nc .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
 section.tight .mc{margin:6px 0}
 section.tight .mc .q{font-size:21px}
-section.tight .mc .opts{font-size:19px}
+section.tight .mc .opts{font-size:20px}
 section.tight h1{font-size:32px}
-section.tight .sub{margin-bottom:8px;font-size:21px}
-.side{color:var(--muted);font-size:19px;margin-left:14px}
+section.tight .sub{margin-bottom:8px;font-size:22px}
+.side{color:var(--muted);font-size:20px;margin-left:14px}
 .check{font-size:24px;line-height:1.7}
 .check .box{display:inline-block;width:24px;height:24px;border:2px solid var(--navy);border-radius:4px;margin-right:12px;vertical-align:-4px}
 .cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
 td.hl{background:#fff3b0}
 .lit{background:#fff3b0!important}
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:8px 28px;align-items:baseline;line-height:1.35}
+.rows .m{white-space:nowrap;font-weight:600}
+.rows .e{color:#4a4d7a;font-size:.9em}
+.arr{position:relative;display:inline-block;margin:0 12px;line-height:1}
+.arr small{position:absolute;left:50%;transform:translateX(-50%);bottom:.95em;font-size:17px;color:var(--muted);white-space:nowrap}
+.arr b{font-weight:400}
+.rows .m:has(.arr),.why:has(.arr){padding-top:14px}
 :root{--accent:#3c4090}</style></head>
 <body><div id="stage">
 <section class="slide" data-title="Welcome"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 1</div>
@@ -112,7 +117,7 @@ td.hl{background:#fff3b0}
 <path d="M84 150 A66 66 0 0 1 216 150" stroke="#1e88e5"/><path d="M100 150 A50 50 0 0 1 200 150" stroke="#8e24aa"/></g></svg></div>
     <div class="col">
       <h1>Words!</h1>
-      <table class="t words" style="font-size:21px"><tr><th>word</th><th>what it means</th></tr><tr><td><b>research question</b></td><td>the one question your group investigates</td></tr><tr><td><b>data</b></td><td>all the answers you collect</td></tr><tr><td><b>quantitative</b></td><td>the answer is a number, for example 45 minutes</td></tr><tr><td><b>unit</b></td><td>what you measure in, for example minutes or cm</td></tr><tr><td><b>measuring rule</b></td><td>exactly how you measure, so every answer means the same</td></tr><tr><td><b>raw data</b></td><td>the answers as you collected them, before sorting</td></tr><tr><td><b>usable answer</b></td><td>an answer that follows the measuring rule</td></tr></table>
+      <table class="t words" style="font-size:21px"><tr><th>word</th><th>what it means</th></tr><tr><td><b>research question</b></td><td>This is the one question your group investigates.</td></tr><tr><td><b>data</b></td><td>The data are all the answers you collect.</td></tr><tr><td><b>quantitative</b></td><td>Quantitative data are numbers, for example 45 minutes.</td></tr><tr><td><b>unit</b></td><td>The unit is what you measure in, for example minutes or cm.</td></tr><tr><td><b>measuring rule</b></td><td>The measuring rule says exactly how you measure, so every answer means the same.</td></tr><tr><td><b>raw data</b></td><td>Raw data are the answers as you collected them, before sorting.</td></tr><tr><td><b>usable answer</b></td><td>A usable answer follows the measuring rule.</td></tr></table>
     </div>
   </div>
   <div class="notes">WORDS before the entry ticket. Say each word, the class repeats it.</div>
@@ -142,19 +147,19 @@ td.hl{background:#fff3b0}
 <section class="slide " data-title="Choose one research question (1–5 of 15)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 1</div>
   <h1>Choose one research question (1–5 of 15)</h1>
   <p class="sub">Chosen = gone: every question can be chosen by one group only.</p>
-  <table class="t" style="font-size:19px;text-align:left"><tr><th style="width:50px;">#</th><th style="width:430px;">Research question</th><th style="width:;">How to measure it</th></tr><tr><td style="text-align:left">1</td><td style="text-align:left">How many minutes does your normal journey from home to school take?</td><td style="text-align:left">Ask for the usual travel time from your front door to school, in whole minutes. Do not write down an address.</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">How many kilometres is your normal route from home to school?</td><td style="text-align:left">Use the distance you know or a route planner. Round to 0.1 km. Do not write down an address.</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">How many minutes did you sleep last night?</td><td style="text-align:left">Use the time you went to bed and the time you woke up. Change the sleeping time into minutes.</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">How many minutes do you spend on homework on a normal school day?</td><td style="text-align:left">Think of a normal school day, not a test week. Give a realistic estimate in minutes.</td></tr><tr><td style="text-align:left">5</td><td style="text-align:left">How many minutes are there between getting up and leaving the house on a normal school day?</td><td style="text-align:left">Ask for the normal time of getting up and the normal time of leaving. Subtract the two times.</td></tr></table>
+  <table class="t" style="font-size:20px;text-align:left"><tr><th style="width:50px;">#</th><th style="width:430px;">Research question</th><th style="width:;">How to measure it</th></tr><tr><td style="text-align:left">1</td><td style="text-align:left">How many minutes does your normal journey from home to school take?</td><td style="text-align:left">Ask for the usual travel time from your front door to school, in whole minutes. Do not write down an address.</td></tr><tr><td style="text-align:left">2</td><td style="text-align:left">How many kilometres is your normal route from home to school?</td><td style="text-align:left">Use the distance you know or a route planner. Round to 0.1 km. Do not write down an address.</td></tr><tr><td style="text-align:left">3</td><td style="text-align:left">How many minutes did you sleep last night?</td><td style="text-align:left">Use the time you went to bed and the time you woke up. Change the sleeping time into minutes.</td></tr><tr><td style="text-align:left">4</td><td style="text-align:left">How many minutes do you spend on homework on a normal school day?</td><td style="text-align:left">Think of a normal school day, not a test week. Give a realistic estimate in minutes.</td></tr><tr><td style="text-align:left">5</td><td style="text-align:left">How many minutes are there between getting up and leaving the house on a normal school day?</td><td style="text-align:left">Ask for the normal time of getting up and the normal time of leaving. Subtract the two times.</td></tr></table>
   <div class="notes">The colleagues’ question 9 (number of steps yesterday) is left out because it needs phones. The questions are renumbered 1-15. Write the chosen numbers on the board: first come, first served.</div>
 </section>
 <section class="slide " data-title="Choose one research question (6–10 of 15)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 1</div>
   <h1>Choose one research question (6–10 of 15)</h1>
   <p class="sub">Chosen = gone: every question can be chosen by one group only.</p>
-  <table class="t" style="font-size:19px;text-align:left"><tr><th style="width:50px;">#</th><th style="width:430px;">Research question</th><th style="width:;">How to measure it</th></tr><tr><td style="text-align:left">6</td><td style="text-align:left">How many minutes do you do sport or exercise in a normal week, outside PE lessons?</td><td style="text-align:left">Add up the regular training sessions and other regular exercise of one normal week.</td></tr><tr><td style="text-align:left">7</td><td style="text-align:left">How tall are you in centimetres?</td><td style="text-align:left">Use a recent height that you know. If someone does not know, ask someone else.</td></tr><tr><td style="text-align:left">8</td><td style="text-align:left">What is your EU shoe size?</td><td style="text-align:left">Write down the normal European shoe size. Half sizes are allowed.</td></tr><tr><td style="text-align:left">9</td><td style="text-align:left">How many minutes does a normal shower take you?</td><td style="text-align:left">Ask for the usual time from start to finish, rounded to whole minutes.</td></tr><tr><td style="text-align:left">10</td><td style="text-align:left">How many minutes do you usually snooze on a school morning?</td><td style="text-align:left">The minutes between the first alarm and really getting up. No snoozing = 0.</td></tr></table>
+  <table class="t" style="font-size:20px;text-align:left"><tr><th style="width:50px;">#</th><th style="width:430px;">Research question</th><th style="width:;">How to measure it</th></tr><tr><td style="text-align:left">6</td><td style="text-align:left">How many minutes do you do sport or exercise in a normal week, outside PE lessons?</td><td style="text-align:left">Add up the regular training sessions and other regular exercise of one normal week.</td></tr><tr><td style="text-align:left">7</td><td style="text-align:left">How tall are you in centimetres?</td><td style="text-align:left">Use a recent height that you know. If someone does not know, ask someone else.</td></tr><tr><td style="text-align:left">8</td><td style="text-align:left">What is your EU shoe size?</td><td style="text-align:left">Write down the normal European shoe size. Half sizes are allowed.</td></tr><tr><td style="text-align:left">9</td><td style="text-align:left">How many minutes does a normal shower take you?</td><td style="text-align:left">Ask for the usual time from start to finish, rounded to whole minutes.</td></tr><tr><td style="text-align:left">10</td><td style="text-align:left">How many minutes do you usually snooze on a school morning?</td><td style="text-align:left">The minutes between the first alarm and really getting up. No snoozing = 0.</td></tr></table>
   <div class="notes">The colleagues’ question 9 (number of steps yesterday) is left out because it needs phones. The questions are renumbered 1-15. Write the chosen numbers on the board: first come, first served.</div>
 </section>
 <section class="slide " data-title="Choose one research question (11–15 of 15)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 1</div>
   <h1>Choose one research question (11–15 of 15)</h1>
   <p class="sub">Chosen = gone: every question can be chosen by one group only.</p>
-  <table class="t" style="font-size:19px;text-align:left"><tr><th style="width:50px;">#</th><th style="width:430px;">Research question</th><th style="width:;">How to measure it</th></tr><tr><td style="text-align:left">11</td><td style="text-align:left">How many minutes do you game on a normal school day?</td><td style="text-align:left">Add up gaming on a phone, a computer and a console. No gaming = 0.</td></tr><tr><td style="text-align:left">12</td><td style="text-align:left">How many minutes do you listen to music on a normal day?</td><td style="text-align:left">Give an estimate for one normal day. Round to 5 minutes.</td></tr><tr><td style="text-align:left">13</td><td style="text-align:left">How many minutes after 20:00 do you go to bed on a normal school night?</td><td style="text-align:left">Change the bedtime into minutes after 20:00. Example: 22:30 is 150 minutes.</td></tr><tr><td style="text-align:left">14</td><td style="text-align:left">How many minutes before your first lesson are you usually at school?</td><td style="text-align:left">The difference between your normal arrival time and the start of the first lesson, in minutes.</td></tr><tr><td style="text-align:left">15</td><td style="text-align:left">How many minutes does a normal evening meal take at your home?</td><td style="text-align:left">Think of a normal evening. From starting to eat until everybody has finished, in minutes.</td></tr></table>
+  <table class="t" style="font-size:20px;text-align:left"><tr><th style="width:50px;">#</th><th style="width:430px;">Research question</th><th style="width:;">How to measure it</th></tr><tr><td style="text-align:left">11</td><td style="text-align:left">How many minutes do you game on a normal school day?</td><td style="text-align:left">Add up gaming on a phone, a computer and a console. No gaming = 0.</td></tr><tr><td style="text-align:left">12</td><td style="text-align:left">How many minutes do you listen to music on a normal day?</td><td style="text-align:left">Give an estimate for one normal day. Round to 5 minutes.</td></tr><tr><td style="text-align:left">13</td><td style="text-align:left">How many minutes after 20:00 do you go to bed on a normal school night?</td><td style="text-align:left">Change the bedtime into minutes after 20:00. Example: 22:30 is 150 minutes.</td></tr><tr><td style="text-align:left">14</td><td style="text-align:left">How many minutes before your first lesson are you usually at school?</td><td style="text-align:left">The difference between your normal arrival time and the start of the first lesson, in minutes.</td></tr><tr><td style="text-align:left">15</td><td style="text-align:left">How many minutes does a normal evening meal take at your home?</td><td style="text-align:left">Think of a normal evening. From starting to eat until everybody has finished, in minutes.</td></tr></table>
   <div class="notes">The colleagues’ question 9 (number of steps yesterday) is left out because it needs phones. The questions are renumbered 1-15. Write the chosen numbers on the board: first come, first served.</div>
 </section>
 <section class="slide " data-title="Example: why you need a measuring rule"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 1</div>
@@ -565,7 +570,7 @@ const slides=[...stage.querySelectorAll('section.slide')];
 let S=0,K=0;
 const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
 function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
-function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function fit(){const sc=Math.min(innerWidth/1280,(innerHeight-58)/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
 function render(){
   slides.forEach((s,i)=>s.classList.toggle('on',i===S));
   const g=groups(slides[S]);
@@ -629,7 +634,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
   else if(e.key==='p')document.getElementById('bpen').click();
   else if(e.key==='Escape'){ov.classList.remove('on');}});
 stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
-let hideT;addEventListener('mousemove',()=>{bar.classList.remove('dim');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.add('dim'),3000);});
+
 // slides may set a timer: data-timer="15"
 const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
 addEventListener('resize',fit);fit();

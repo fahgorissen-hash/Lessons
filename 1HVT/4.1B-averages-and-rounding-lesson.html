@@ -3,7 +3,7 @@
 <title>1HVT · 4.1 B averages and rounding (10)</title><style>:root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#1c1d33;font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;color:var(--ink);overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
+#stage{position:absolute;left:50%;top:calc(50% - 29px);width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
 section.slide{position:absolute;inset:0;display:none;padding:96px 56px 70px}
 section.slide.on{display:block}
 section.slide>.bar{position:absolute;left:0;top:0;right:0;height:72px;background:var(--accent)}
@@ -47,8 +47,6 @@ ul.goals{font-size:26px;line-height:1.6}
 iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff}
 /* control bar */
 #bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:6px 8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;font-size:14px;transition:opacity .3s}
-#bar.dim{opacity:0}
-#bar.dim:hover{opacity:1}
 section.slide .notes{display:none}
 #bar button,#bar a{white-space:nowrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
 #bar button.on{background:var(--navy);color:#fff}
@@ -81,15 +79,22 @@ table.t.words td{text-align:left}
 .nc .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
 section.tight .mc{margin:6px 0}
 section.tight .mc .q{font-size:21px}
-section.tight .mc .opts{font-size:19px}
+section.tight .mc .opts{font-size:20px}
 section.tight h1{font-size:32px}
-section.tight .sub{margin-bottom:8px;font-size:21px}
-.side{color:var(--muted);font-size:19px;margin-left:14px}
+section.tight .sub{margin-bottom:8px;font-size:22px}
+.side{color:var(--muted);font-size:20px;margin-left:14px}
 .check{font-size:24px;line-height:1.7}
 .check .box{display:inline-block;width:24px;height:24px;border:2px solid var(--navy);border-radius:4px;margin-right:12px;vertical-align:-4px}
 .cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
 td.hl{background:#fff3b0}
 .lit{background:#fff3b0!important}
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:8px 28px;align-items:baseline;line-height:1.35}
+.rows .m{white-space:nowrap;font-weight:600}
+.rows .e{color:#4a4d7a;font-size:.9em}
+.arr{position:relative;display:inline-block;margin:0 12px;line-height:1}
+.arr small{position:absolute;left:50%;transform:translateX(-50%);bottom:.95em;font-size:17px;color:var(--muted);white-space:nowrap}
+.arr b{font-weight:400}
+.rows .m:has(.arr),.why:has(.arr){padding-top:14px}
 </style></head>
 <body><div id="stage">
 <section class="slide" data-title="Welcome"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
@@ -121,7 +126,7 @@ td.hl{background:#fff3b0}
         <tr><td>round down</td><td>4.23 ≈ 4.2</td></tr>
         <tr><td>tenth</td><td>0.1 (the first digit after the point)</td></tr>
         <tr><td>hundredth</td><td>0.01 (the second digit after the point)</td></tr>
-        <tr><td>≈</td><td>“is approximately”</td></tr>
+        <tr><td>≈</td><td>4.27 ≈ 4.3 means “4.27 is approximately 4.3”.</td></tr>
       </table>
     </div>
   </div>
@@ -159,12 +164,11 @@ td.hl{background:#fff3b0}
     <tr><td class="hd">number of pets</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td class="hd">total</td></tr>
     <tr><td class="hd">frequency</td><td>5</td><td>8</td><td>4</td><td>2</td><td>1</td><td class="hd">20</td></tr>
   </table>
-  <div class="lines" style="margin-top:18px">
-    <div class="step">average = (5 · 0 + 8 · 1 + 4 · 2 + 2 · 3 + 1 · 4) : 20</div>
-    <div class="step">average = (0 + 8 + 8 + 6 + 4) : 20</div>
-    <div class="step">average = 26 : 20</div>
-    <div class="step">average = 1.3</div>
-    <div class="step" style="font-size:22px;color:var(--muted)">Nobody has 1.3 pets, but the average can be a decimal number.</div>
+  <div class="rows" style="margin-top:18px;font-size:23px">
+    <div class="m step" data-s="1">average = (5 · 0 + 8 · 1 + 4 · 2 + 2 · 3 + 1 · 4) : 20</div><div class="e step" data-s="1">Multiply every number of pets by its frequency and divide by the total frequency.</div>
+    <div class="m step" data-s="2">average = (0 + 8 + 8 + 6 + 4) : 20</div><div class="e step" data-s="2">Work out the multiplications.</div>
+    <div class="m step" data-s="3">average = 26 : 20</div><div class="e step" data-s="3">Add the numbers.</div>
+    <div class="m step" data-s="4">average = 1.3</div><div class="e step" data-s="4">Divide. Nobody has 1.3 pets, but an average can be a decimal number.</div>
   </div>
   <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The total frequency is ___.”<br>“The average number of pets is ___.”</span></div>
   <div class="notes">MAIN COURSE. Ask first: how many students? (20, the total frequency). Frequency times number for every column, then divide by the total frequency (not by 5 columns!). Links to exercise 11.</div>
@@ -175,12 +179,12 @@ td.hl{background:#fff3b0}
   <p class="sub">Look at the next digit: 0 to 4 → round down, 5 to 9 → round up.</p>
   <table class="t" style="width:880px">
     <tr><th>number</th><th>round to the nearest …</th><th>look at</th><th>answer</th></tr>
-    <tr><td>4.2867</td><td>hundredth</td><td class="step" data-s="1">7 → up</td><td class="step" data-s="2">≈ 4.29</td></tr>
-    <tr><td>12.749</td><td>tenth</td><td class="step" data-s="3">4 → down</td><td class="step" data-s="4">≈ 12.7</td></tr>
-    <tr><td>8.5</td><td>integer</td><td class="step" data-s="5">5 → up</td><td class="step" data-s="6">≈ 9</td></tr>
-    <tr><td>347</td><td>ten</td><td class="step" data-s="7">7 → up</td><td class="step" data-s="8">≈ 350</td></tr>
-    <tr><td>2 961</td><td>hundred</td><td class="step" data-s="9">6 → up</td><td class="step" data-s="10">≈ 3 000</td></tr>
-    <tr><td>64 499</td><td>thousand</td><td class="step" data-s="11">4 → down</td><td class="step" data-s="12">≈ 64 000</td></tr>
+    <tr><td>4.2867</td><td>hundredth</td><td class="step" data-s="1">7, so round up</td><td class="step" data-s="2">≈ 4.29</td></tr>
+    <tr><td>12.749</td><td>tenth</td><td class="step" data-s="3">4, so round down</td><td class="step" data-s="4">≈ 12.7</td></tr>
+    <tr><td>8.5</td><td>integer</td><td class="step" data-s="5">5, so round up</td><td class="step" data-s="6">≈ 9</td></tr>
+    <tr><td>347</td><td>ten</td><td class="step" data-s="7">7, so round up</td><td class="step" data-s="8">≈ 350</td></tr>
+    <tr><td>2 961</td><td>hundred</td><td class="step" data-s="9">6, so round up</td><td class="step" data-s="10">≈ 3 000</td></tr>
+    <tr><td>64 499</td><td>thousand</td><td class="step" data-s="11">4, so round down</td><td class="step" data-s="12">≈ 64 000</td></tr>
   </table>
   <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The next digit is ___, so I round ___.”<br>“___ is approximately ___.”</span></div>
   <div class="notes">MAIN COURSE. Let students predict each cell on whiteboards before you press →. The sign ≈ means "is approximately equal to". Point out 2 961 → 3 000: the hundreds go from 9 to 10.</div>
@@ -305,11 +309,12 @@ function render(){
   $(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;$(&#x27;#extra&#x27;).innerHTML=&#x27;&#x27;;
   if(q.type!==&#x27;rnd&#x27;){
     if(q.table){$(&#x27;#extra&#x27;).innerHTML=&#x27;&lt;table class=&quot;nt&quot;&gt;&lt;tr&gt;&lt;th&gt;mark&lt;/th&gt;&#x27;+q.table.map(r=&gt;&#x27;&lt;td&gt;&#x27;+r[0]+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;frequency&lt;/th&gt;&#x27;+q.table.map(r=&gt;&#x27;&lt;td&gt;&#x27;+r[1]+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&lt;/table&gt;&#x27;}
-    drawTowers(q.data,false);
+    $(&#x27;#viz&#x27;).innerHTML=&#x27;&#x27;;
   } else drawRound(q,0);
 }
 function show(){
-  const q=Q[qi]; if(stage&gt;0) return; stage=1;
+  const q=Q[qi]; if(stage&gt;1) return; stage++;
+  if(stage===1){ if(q.type!==&#x27;rnd&#x27;) drawTowers(q.data,false); else drawRound(q,0.5); return; }
   if(q.type!==&#x27;rnd&#x27;){
     drawTowers(q.data,true);
     $(&#x27;#steps&#x27;).innerHTML=q.steps.map(s=&gt;&#x27;&lt;div&gt;&#x27;+s+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);setTimeout(()=&gt;revealSteps($(&#x27;#steps&#x27;),900),900);
@@ -364,7 +369,7 @@ function drawRound(q,phase){
     // place value of this digit
     const pv = idx&lt;intLen ? intLen-1-idx : -(idx-intLen+1); idx++;
     const c = pv===p?&#x27;rd&#x27;:(pv===p-1?&#x27;nx&#x27;:&#x27;&#x27;);
-    html+=`&lt;span class=&quot;${phase?c:&#x27;&#x27;}&quot;&gt;${ch}&lt;/span&gt;`;}
+    html+=`&lt;span class=&quot;${phase===1?c:&#x27;&#x27;}&quot;&gt;${ch}&lt;/span&gt;`;}
   $(&#x27;#extra&#x27;).innerHTML=&#x27;&lt;div class=&quot;card digits&quot;&gt;&#x27;+html+&#x27;&lt;/div&gt;&#x27;;
   if(!phase){$(&#x27;#viz&#x27;).innerHTML=&#x27;&#x27;;return;}
   const nd=Math.floor(Math.round(Math.abs(x)/Math.pow(10,p-1)*1e6)/1e6)%10;
@@ -379,12 +384,12 @@ function drawRound(q,phase){
   s+=`&lt;text x=&quot;${(L+R)/2}&quot; y=&quot;${Y+62}&quot; font-size=&quot;22&quot; text-anchor=&quot;middle&quot; fill=&quot;#6B6E96&quot;&gt;halfway&lt;/text&gt;`;
   const px=scale(x);
   s+=`&lt;g id=&quot;pt&quot; style=&quot;transition:all 1s&quot;&gt;&lt;circle cx=&quot;${px}&quot; cy=&quot;${Y}&quot; r=&quot;13&quot; fill=&quot;#E39B12&quot; stroke=&quot;#fff&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;${px}&quot; y=&quot;${Y-44}&quot; font-size=&quot;34&quot; text-anchor=&quot;middle&quot; font-weight=&quot;700&quot; fill=&quot;#9a5b00&quot;&gt;${fmt(x,(str.split(&#x27;.&#x27;)[1]||&#x27;&#x27;).length)}&lt;/text&gt;&lt;/g&gt;`;
-  if(phase){const ax=scale(ans);
+  if(phase===1){const ax=scale(ans);
     s+=`&lt;path id=&quot;arr&quot; d=&quot;M${px},${Y-14} Q${(px+ax)/2},${Y-120} ${ax},${Y-34}&quot; fill=&quot;none&quot; stroke=&quot;#D62828&quot; stroke-width=&quot;5&quot; marker-end=&quot;url(#ar)&quot; stroke-dasharray=&quot;400&quot; stroke-dashoffset=&quot;400&quot; style=&quot;transition:stroke-dashoffset 1.2s .9s&quot;/&gt;`;
     s+=`&lt;rect x=&quot;${ax-90}&quot; y=&quot;${Y+96}&quot; width=&quot;180&quot; height=&quot;58&quot; rx=&quot;12&quot; fill=&quot;#3C4090&quot; opacity=&quot;0&quot; id=&quot;ansbox&quot; style=&quot;transition:opacity .5s 2s&quot;/&gt;&lt;text id=&quot;anstx&quot; x=&quot;${ax}&quot; y=&quot;${Y+136}&quot; font-size=&quot;34&quot; font-weight=&quot;700&quot; text-anchor=&quot;middle&quot; fill=&quot;#fff&quot; opacity=&quot;0&quot; style=&quot;transition:opacity .5s 2s&quot;&gt;≈ ${fmt(ans,dec)}&lt;/text&gt;`;
   }
   s+=&#x27;&lt;/svg&gt;&#x27;; $(&#x27;#viz&#x27;).innerHTML=s;
-  if(phase){
+  if(phase===1){
     // zoom-in effect
     const svg=$(&#x27;#viz svg&#x27;); svg.style.transition=&#x27;transform .8s&#x27;; svg.style.transform=&#x27;scale(.55)&#x27;; requestAnimationFrame(()=&gt;requestAnimationFrame(()=&gt;svg.style.transform=&#x27;scale(1)&#x27;));
     setTimeout(()=&gt;{$(&#x27;#arr&#x27;).style.strokeDashoffset=0;$(&#x27;#ansbox&#x27;).setAttribute(&#x27;opacity&#x27;,1);$(&#x27;#anstx&#x27;).setAttribute(&#x27;opacity&#x27;,1)},50);
@@ -395,7 +400,7 @@ function drawRound(q,phase){
 }
 $(&#x27;#show&#x27;).onclick=show; $(&#x27;#next&#x27;).onclick=()=&gt;go(qi+1); $(&#x27;#prev&#x27;).onclick=()=&gt;go(qi-1);
 $(&#x27;#boards&#x27;).onclick=()=&gt;{let n=3;const v=$(&#x27;#viz&#x27;),keep=v.innerHTML;v.innerHTML=&#x27;&lt;div class=&quot;boards&quot;&gt;3&lt;/div&gt;&#x27;;const iv=setInterval(()=&gt;{n--; if(n&gt;0)v.querySelector(&#x27;.boards&#x27;).textContent=n; else {clearInterval(iv);v.querySelector(&#x27;.boards&#x27;).textContent=&#x27;Boards up!&#x27;;setTimeout(()=&gt;{v.innerHTML=keep;},1400)}},800)};
-document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;||e.key===&#x27; &#x27;||e.key===&#x27;PageDown&#x27;){e.preventDefault();stage?go(qi+1):show()} if(e.key===&#x27;ArrowLeft&#x27;||e.key===&#x27;PageUp&#x27;)go(qi-1)});
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;||e.key===&#x27; &#x27;||e.key===&#x27;PageDown&#x27;){e.preventDefault();stage&gt;1?go(qi+1):show()} if(e.key===&#x27;ArrowLeft&#x27;||e.key===&#x27;PageUp&#x27;)go(qi-1)});
 render();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Show me: averages and rounding"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (timer in the bar is set to 15:00, click it to start). 1. Read the question out loud. 2. Everyone writes the answer on the whiteboard. 3. Press "Boards up! 3-2-1". 4. Press → inside the activity to see the answer step by step. 5. Wrong? Fix it in green. When done, click ▶ in the bar below to go on (arrow keys work inside the activity while you are in it).</div>
@@ -449,7 +454,7 @@ const slides=[...stage.querySelectorAll('section.slide')];
 let S=0,K=0;
 const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
 function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
-function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function fit(){const sc=Math.min(innerWidth/1280,(innerHeight-58)/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
 function render(){
   slides.forEach((s,i)=>s.classList.toggle('on',i===S));
   const g=groups(slides[S]);
@@ -513,7 +518,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
   else if(e.key==='p')document.getElementById('bpen').click();
   else if(e.key==='Escape'){ov.classList.remove('on');}});
 stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
-let hideT;addEventListener('mousemove',()=>{bar.classList.remove('dim');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.add('dim'),3000);});
+
 // slides may set a timer: data-timer="15"
 const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
 addEventListener('resize',fit);fit();
