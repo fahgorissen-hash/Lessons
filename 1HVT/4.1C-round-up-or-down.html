@@ -5,13 +5,13 @@ html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sa
 body{display:flex;flex-direction:column;min-height:100vh}
 header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
 header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
-header.top .cls{font-size:18px;opacity:.8}
+header.top .cls{font-size:24px;opacity:.8}
 .timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
 .timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
 .timer svg{width:40px;height:40px}
 .timer.done{background:var(--red);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
-.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
 .hbtn:hover{background:rgba(255,255,255,.28)}
 main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .sub{font-size:24px;color:var(--muted);margin:0}
@@ -23,7 +23,7 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .btn:disabled{opacity:.35;cursor:default}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
-.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
 .say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
 .dots{display:flex;gap:8px;align-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
@@ -38,7 +38,7 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 table.nt{border-collapse:collapse;font-size:26px}
 table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
 table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
-.hint{font-size:18px;color:var(--muted)}
+.hint{font-size:24px;color:var(--muted)}
 .fade{transition:opacity .4s}
 
 
@@ -51,7 +51,7 @@ table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;back
 .slot{width:40px;height:40px;border-radius:50%;border:2px dashed #c9c8df;display:flex;align-items:center;justify-content:center;font-size:24px}
 .slot.full{border:2px solid transparent;background:#E7E6F6;animation:pop .35s}
 @keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
-.box .lab{font-size:18px;color:var(--muted);margin-top:2px}
+.box .lab{font-size:24px;color:var(--muted);margin-top:2px}
 .box.part{border-style:dashed}
 .box.need{border-color:var(--green);box-shadow:0 0 0 5px rgba(30,158,90,.25)}
 .box.cross{opacity:.45;border-color:var(--red);position:relative}
@@ -81,7 +81,7 @@ table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;back
  <button class="btn ghost" id="next">Next question ▶</button>
  <span class="hint">Keys: → next step, ← back</span>
 </div>
-</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“I have to round up, because otherwise ___.”</span></div>
+</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“___ : ___ = ___, so with ___ I only have ___.” · “I round ___, so the answer is ___.”<br>“I have to round up, because otherwise ___.” · “I have to round down, because ___.”</span></div>
 <script>// shared: 15-minute timer, fullscreen, keyboard helper
 (function(){
   const el=document.querySelector('.timer'); if(!el) return;
@@ -128,7 +128,7 @@ function render(){
     for(let s=0;s<q.c;s++)h+=`<div class="slot" id="s${b*q.c+s}"></div>`;h+=`</div><div class="lab">${q.box} ${b+1}</div></div>`}
   h+=`<div class="tag" id="tag"></div>`;
   $('#viz').innerHTML=h;
-  $('#say').innerHTML=q.up?'“I have to round up, because otherwise ___.”':'“I have to round down, because ___.”';
+  void q.up?'“I have to round up, because otherwise ___.”':'“I have to round down, because ___.”';
 }
 function show(){
   if(stage)return; stage=1; const q=Q[qi], nb=Math.ceil(q.n/q.c), dt=Math.max(60,1800/q.n);
@@ -145,11 +145,22 @@ function show(){
 $('#show').onclick=show;$('#next').onclick=()=>go(qi+1);$('#prev').onclick=()=>go(qi-1);
 document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();stage?go(qi+1):show()}if(['ArrowLeft','PageUp'].includes(e.key))go(qi-1)});
 render();
-</script><script>/* fit: never scroll, scale the whole activity to the window */
-(function(){var b=document.body,busy=0;document.documentElement.style.overflow='hidden';
-function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
-var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z<1?(Math.floor(z*1000)/1000):'';requestAnimationFrame(function(){busy=0;});}
-var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
-addEventListener('resize',later);addEventListener('load',fit);new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!(m[i].target===b&&m[i].attributeName==='style')){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+</script><style>/* ACTIVITY TYPE SCALE (Frank 15 Dec): fixed 1280x720 page, same fonts as the lesson slides, scaled as a whole */
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.say b{font-size:24px}
+header.top{min-height:56px!important;padding-top:6px!important;padding-bottom:6px!important}
+main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
+.say{margin-bottom:10px!important}
+.say{flex:none!important}
+main{min-height:0}
+header.top{flex:none}
+</style>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
 </script>
+
 </body></html>

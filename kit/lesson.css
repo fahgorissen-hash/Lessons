@@ -86,10 +86,30 @@ section.tight .sub{margin-bottom:8px;font-size:22px}
 .cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
 td.hl{background:#fff3b0}
 .lit{background:#fff3b0!important}
-.rows{display:grid;grid-template-columns:max-content 1fr;gap:8px 28px;align-items:baseline;line-height:1.35}
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px;align-items:baseline;line-height:1.35}
 .rows .m{white-space:nowrap;font-weight:600}
 .rows .e{color:#4a4d7a;font-size:.9em}
 .arr{position:relative;display:inline-block;margin:0 12px;line-height:1}
 .arr small{position:absolute;left:50%;transform:translateX(-50%);bottom:.95em;font-size:17px;color:var(--muted);white-space:nowrap}
 .arr b{font-weight:400}
 .rows .m:has(.arr),.why:has(.arr){padding-top:14px}
+/* ===== TYPE SCALE (Frank 15 Dec): one fixed scale on every slide; never shrink per slide, cut content instead =====
+   heading 40 · body 28 · secondary 26 · minimum 24 (stage px, 1280x720) */
+section.slide{font-size:28px}
+h1,section.tight h1{font-size:40px}
+.sub,section.tight .sub{font-size:26px}
+table.t,.lines,.rows,.check,.card,.nc,.mc .q,section.tight .mc .q,.big{font-size:28px}
+ul.goals{font-size:30px}
+.mc .opts,section.tight .mc .opts,.why,.side,.cp{font-size:26px}
+.rows .e{font-size:1em}
+.say span{font-size:26px;line-height:1.2}
+.say b{font-size:24px}
+.say{height:84px}
+.mc .n{font-size:24px}
+.arr small{font-size:24px}
+table.words td{padding:4px 14px}
+.say{height:auto;min-height:84px}
+.say span{padding:8px 22px}
+.pif{display:flex;align-items:center;gap:24px;margin-bottom:14px}
+.pif svg{width:150px;height:auto}
+table.words{width:100%}
