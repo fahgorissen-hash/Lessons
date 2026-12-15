@@ -24,7 +24,7 @@ def _scale(body):
 def img(m):
     p = m.group(1)
     p = p if os.path.isabs(p) else os.path.join(ROOT, p)
-    ext = os.path.splitext(p)[1][1:].lower().replace('jpg', 'jpeg')
+    ext = os.path.splitext(p)[1][1:].lower().replace('jpg', 'jpeg').replace('svg', 'svg+xml')
     return 'src="data:image/%s;base64,%s"' % (ext, base64.b64encode(open(p, 'rb').read()).decode())
 body = _scale(body)
 body = re.sub(r'src="((?!data:|http)[^"]+\.(?:png|jpe?g|svg))"', img, body)
