@@ -5,7 +5,7 @@ const slides=[...stage.querySelectorAll('section.slide')];
 let S=0,K=0;
 const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
 function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
-function fit(){const sc=Math.min(innerWidth/1280,(innerHeight-58)/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function fit(){const sc=Math.min(innerWidth/1280,(innerHeight-82)/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
 function render(){
   slides.forEach((s,i)=>s.classList.toggle('on',i===S));
   const g=groups(slides[S]);
@@ -38,16 +38,18 @@ function overview(){ov.innerHTML=`<h2>${document.title} · <a href="${window.LES
   ov.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{jump(+t.dataset.i);ov.classList.remove('on');});}
 document.getElementById('bov').onclick=()=>{overview();ov.classList.toggle('on');};
 // timer
-let tLeft=10*60,tRun=null;const tb=document.getElementById('timer');
+let tLeft=10*60,tTotal=10*60,tRun=null;const tb=document.getElementById('timer');
+tb.innerHTML='<svg viewBox="0 0 40 40"><circle class="tbg" cx="20" cy="20" r="16"/><circle class="tfg" cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="tt">10:00</span>';
+const tfg=tb.querySelector('.tfg'),ttx=tb.querySelector('.tt');
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-function tShow(){tb.textContent=fmt(tLeft);tb.classList.toggle('low',tLeft<=60);tb.classList.toggle('on',!!tRun);}
+function tShow(){ttx.textContent=fmt(tLeft);tfg.style.strokeDashoffset=String(100-100*(tTotal?tLeft/tTotal:0));tb.classList.toggle('low',tLeft<=60);tb.classList.toggle('on',!!tRun);}
 tb.onclick=()=>{if(tRun){clearInterval(tRun);tRun=null;}else{tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);if(!tLeft){clearInterval(tRun);tRun=null;}tShow();},1000);}tShow();};
-tb.oncontextmenu=e=>{e.preventDefault();const m=prompt('Minutes?',String(Math.round(tLeft/60)||15));if(m&&+m>0){clearInterval(tRun);tRun=null;tLeft=Math.round(+m*60);tShow();}};
-function setTimer(min){clearInterval(tRun);tRun=null;tLeft=min*60;tShow();}
+tb.oncontextmenu=e=>{e.preventDefault();const m=prompt('Minutes?',String(Math.round(tLeft/60)||15));if(m&&+m>0){clearInterval(tRun);tRun=null;tLeft=tTotal=Math.round(+m*60);tShow();}};
+function setTimer(min){clearInterval(tRun);tRun=null;tLeft=tTotal=min*60;tShow();}
 // TIMER RULE (Frank 15 Dec): 6 minutes on slide 1, 10 minutes on every other slide; − / + one minute, R = reset to the slide's default
 const tDefault=()=>S===0?6:10;
-document.getElementById('tminus').onclick=()=>{tLeft=Math.max(0,tLeft-60);tShow();};
-document.getElementById('tplus').onclick=()=>{tLeft+=60;tShow();};
+document.getElementById('tminus').onclick=()=>{tLeft=Math.max(0,tLeft-60);if(!tRun)tTotal=tLeft;tShow();};
+document.getElementById('tplus').onclick=()=>{tLeft+=60;tTotal=tRun?Math.max(tTotal,tLeft):tLeft;tShow();};
 document.getElementById('treset').onclick=()=>setTimer(tDefault());
 // pen
 const pen=document.createElement('canvas');pen.id='pen';document.body.appendChild(pen);
