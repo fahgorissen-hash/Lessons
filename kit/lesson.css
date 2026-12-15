@@ -1,7 +1,7 @@
 :root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#1c1d33;font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;color:var(--ink);overflow:hidden}
-#stage{position:absolute;left:50%;top:calc(50% - 29px);width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
+#stage{position:absolute;left:50%;top:calc(50% - 41px);width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
 section.slide{position:absolute;inset:0;display:none;padding:96px 56px 70px}
 section.slide.on{display:block}
 section.slide>.bar{position:absolute;left:0;top:0;right:0;height:72px;background:var(--accent)}
@@ -49,8 +49,16 @@ section.slide .notes{display:none}
 #bar button,#bar a{white-space:nowrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
 #bar button.on{background:var(--navy);color:#fff}
 #pos{color:var(--muted);padding:0 8px;min-width:150px;text-align:center}
-#timer{font-variant-numeric:tabular-nums;min-width:70px}
-#timer.low{background:#ffe1e1}
+#timer{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:8px;padding:2px 14px 2px 6px!important;font-size:34px!important;font-weight:700;color:var(--navy)!important}
+#timer svg{width:46px;height:46px}
+#timer .tbg{fill:none;stroke:#e3e7ef;stroke-width:6}
+#timer .tfg{fill:none;stroke:var(--navy);stroke-width:6;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s}
+#timer .tt{min-width:92px;text-align:center}
+#timer.on{background:#eef2fa!important}
+#timer.low .tfg{stroke:#d62828}
+#timer.low .tt{color:#d62828}
+#tminus,#tplus,#treset{font-size:20px!important;font-weight:700;min-width:40px}
+#timer.low{background:#ffe1e1!important}
 #pen{position:fixed;inset:0;z-index:40;display:none;cursor:crosshair}
 #pen.on{display:block}
 #pentools{position:fixed;right:12px;top:12px;z-index:51;display:none;gap:6px;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line)}
