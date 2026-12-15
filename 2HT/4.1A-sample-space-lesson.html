@@ -215,9 +215,12 @@ table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;back
 #race .f{font-size:24px;color:var(--muted)}
 #race .bar.top{background:var(--amber)}
 table.ss{border-collapse:collapse;font-size:30px;margin:auto}
-table.ss th{background:var(--navy);color:#fff;width:62px;height:48px}
+table.ss th{background:var(--navy);color:#fff;width:62px;height:48px;border:2px solid var(--navy)}
 table.ss th.c{background:var(--teal)}
-table.ss th.corner{background:#fff;color:var(--muted);font-size:24px;font-weight:400}
+table.ss th.corner{background:var(--navy);color:#fff}
+.sswrap{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:4px 8px}
+.sswrap .d2{grid-column:2;text-align:center;font-size:24px;color:var(--muted);font-weight:700}
+.sswrap .d1{writing-mode:vertical-rl;font-size:24px;color:var(--muted);font-weight:700}
 table.ss td{border:2px solid var(--navy);width:62px;height:48px;text-align:center;background:#fff;transition:background .3s,transform .2s;font-weight:700}
 table.ss td.hl{background:#FFD98A}
 table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
@@ -248,7 +251,7 @@ table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;justify-content:center;gap:10px&quot;&gt;
   &lt;button class=&quot;btn ghost&quot; id=&quot;ssShow&quot; style=&quot;align-self:center&quot;&gt;Show the sample space diagram ▶&lt;/button&gt;
   &lt;div id=&quot;ssWrap&quot; style=&quot;display:none&quot;&gt;&lt;p class=&quot;sub&quot; style=&quot;text-align:center&quot;&gt;Sample space diagram: two dice, add the pips&lt;/p&gt;
-  &lt;table class=&quot;ss&quot; id=&quot;ss&quot;&gt;&lt;/table&gt;&lt;/div&gt;
+  &lt;div class=&quot;sswrap&quot;&gt;&lt;div class=&quot;d2&quot;&gt;die 2 →&lt;/div&gt;&lt;div class=&quot;d1&quot;&gt;die 1 →&lt;/div&gt;&lt;table class=&quot;ss&quot; id=&quot;ss&quot;&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;
  &lt;/div&gt;
 &lt;/div&gt;
 &lt;/main&gt;&lt;div class=&quot;say&quot;&gt;&lt;b&gt;SAY IT&lt;br&gt;LIKE THIS&lt;/b&gt;&lt;span id=&quot;say&quot;&gt;“There are ___ outcomes, because 6 · 6 = 36.” · “I predict ___, because ___.”&lt;br&gt;“The sum ___ is most probable, because it has ___ cells.”&lt;/span&gt;&lt;/div&gt;
@@ -274,7 +277,7 @@ function revealSteps(box,delay){ $$(&#x27;div&#x27;,box).forEach((d,i)=&gt;setTi
 const P=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
 function face(el,n){el.innerHTML=&#x27;&#x27;;for(let k=0;k&lt;9;k++){const i=document.createElement(&#x27;i&#x27;);if(P[n].includes(k))i.className=&#x27;on&#x27;;el.appendChild(i)}}
 // table
-let h=&#x27;&lt;tr&gt;&lt;th class=&quot;corner&quot;&gt;die 1 ↓&lt;br&gt;die 2 →&lt;/th&gt;&#x27;+[1,2,3,4,5,6].map(c=&gt;&#x27;&lt;th class=&quot;c&quot;&gt;&#x27;+c+&#x27;&lt;/th&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;;
+let h=&#x27;&lt;tr&gt;&lt;th class=&quot;corner&quot;&gt;+&lt;/th&gt;&#x27;+[1,2,3,4,5,6].map(c=&gt;&#x27;&lt;th&gt;&#x27;+c+&#x27;&lt;/th&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&#x27;;
 for(let r=1;r&lt;=6;r++){h+=&#x27;&lt;tr&gt;&lt;th&gt;&#x27;+r+&#x27;&lt;/th&gt;&#x27;;for(let c=1;c&lt;=6;c++)h+=`&lt;td id=&quot;c${r}${c}&quot;&gt;${r+c}&lt;/td&gt;`;h+=&#x27;&lt;/tr&gt;&#x27;}
 $(&#x27;#ss&#x27;).innerHTML=h;
 // race
