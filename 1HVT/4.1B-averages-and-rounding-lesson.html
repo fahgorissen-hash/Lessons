@@ -88,13 +88,33 @@ section.tight .sub{margin-bottom:8px;font-size:22px}
 .cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
 td.hl{background:#fff3b0}
 .lit{background:#fff3b0!important}
-.rows{display:grid;grid-template-columns:max-content 1fr;gap:8px 28px;align-items:baseline;line-height:1.35}
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px;align-items:baseline;line-height:1.35}
 .rows .m{white-space:nowrap;font-weight:600}
 .rows .e{color:#4a4d7a;font-size:.9em}
 .arr{position:relative;display:inline-block;margin:0 12px;line-height:1}
 .arr small{position:absolute;left:50%;transform:translateX(-50%);bottom:.95em;font-size:17px;color:var(--muted);white-space:nowrap}
 .arr b{font-weight:400}
 .rows .m:has(.arr),.why:has(.arr){padding-top:14px}
+/* ===== TYPE SCALE (Frank 15 Dec): one fixed scale on every slide; never shrink per slide, cut content instead =====
+   heading 40 · body 28 · secondary 26 · minimum 24 (stage px, 1280x720) */
+section.slide{font-size:28px}
+h1,section.tight h1{font-size:40px}
+.sub,section.tight .sub{font-size:26px}
+table.t,.lines,.rows,.check,.card,.nc,.mc .q,section.tight .mc .q,.big{font-size:28px}
+ul.goals{font-size:30px}
+.mc .opts,section.tight .mc .opts,.why,.side,.cp{font-size:26px}
+.rows .e{font-size:1em}
+.say span{font-size:26px;line-height:1.2}
+.say b{font-size:24px}
+.say{height:84px}
+.mc .n{font-size:24px}
+.arr small{font-size:24px}
+table.words td{padding:4px 14px}
+.say{height:auto;min-height:84px}
+.say span{padding:8px 22px}
+.pif{display:flex;align-items:center;gap:24px;margin-bottom:14px}
+.pif svg{width:150px;height:auto}
+table.words{width:100%}
 </style></head>
 <body><div id="stage">
 <section class="slide" data-title="Welcome"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
@@ -103,24 +123,18 @@ td.hl{background:#fff3b0}
     <div class="col plan" style="flex:1.6"><img src="" alt="Seating plan"></div>
     <div class="col" style="flex:.75">
       <div class="card big">Books out, 5 minutes of reading please!</div>
-      <div class="card" style="margin-top:22px;background:#26285e;color:#fff;text-align:center;font-size:32px;font-weight:bold;line-height:1.2;padding:24px">NO DUTCH ZONE<br><span style="font-size:24px;color:#ffd54a">SPEAK ENGLISH</span></div>
+      <div class="card" style="margin-top:22px;background:#26285e;color:#fff;text-align:center;font-size:32px;font-weight:bold;line-height:1.2;padding:24px">NO DUTCH ZONE<br><span style="color:#ffd54a">SPEAK ENGLISH</span></div>
     </div>
   </div>
   <div class="notes">Reading time: 5 minutes.</div>
 </section>
 
 <section class="slide" data-title="Pif-time! Words"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
-  <div class="title-box" style="margin:0 0 26px 0">Pif-time!</div>
-  <div class="row">
-    <div class="col">
-      <svg viewBox="0 0 300 160" width="380"><g fill="none" stroke-width="16">
+  <div class="pif"><div class="title-box">Pif-time!</div><svg viewBox="0 0 300 160" width="300"><g fill="none" stroke-width="16">
         <path d="M20 150 A130 130 0 0 1 280 150" stroke="#e53935"/><path d="M36 150 A114 114 0 0 1 264 150" stroke="#fb8c00"/>
         <path d="M52 150 A98 98 0 0 1 248 150" stroke="#fdd835"/><path d="M68 150 A82 82 0 0 1 232 150" stroke="#43a047"/>
-        <path d="M84 150 A66 66 0 0 1 216 150" stroke="#1e88e5"/><path d="M100 150 A50 50 0 0 1 200 150" stroke="#8e24aa"/></g></svg>
-    </div>
-    <div class="col">
-      <h1>Words!</h1>
-      <table class="t words" style="font-size:23px">
+        <path d="M84 150 A66 66 0 0 1 216 150" stroke="#1e88e5"/><path d="M100 150 A50 50 0 0 1 200 150" stroke="#8e24aa"/></g></svg></div>
+  <table class="t words">
         <tr><th>word</th><th>example</th></tr>
         <tr><td>round up</td><td>4.27 ≈ 4.3</td></tr>
         <tr><td>round down</td><td>4.23 ≈ 4.2</td></tr>
@@ -128,8 +142,6 @@ td.hl{background:#fff3b0}
         <tr><td>hundredth</td><td>0.01 (the second digit after the point)</td></tr>
         <tr><td>≈</td><td>4.27 ≈ 4.3 means “4.27 is approximately 4.3”.</td></tr>
       </table>
-    </div>
-  </div>
   <div class="notes">WORDS before the entry ticket (Frank's rule). Say each word, class repeats.</div>
 </section>
 
@@ -157,21 +169,30 @@ td.hl{background:#fff3b0}
   </ul>
 </section>
 
+<section class="slide" data-title="What does the frequency table tell us?"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>What does the frequency table tell us?</h1>
+  <p class="sub">We asked the 20 students in a class: how many pets do you have?</p>
+  <table class="t"><tr><td class="hd">number of pets</td><td data-hl-on="1">0</td><td data-hl-on="2">1</td><td data-hl-on="3">2</td><td data-hl-on="4">3</td><td data-hl-on="5">4</td><td class="hd">total</td></tr><tr><td class="hd">frequency</td><td data-hl-on="1">5</td><td data-hl-on="2">8</td><td data-hl-on="3">4</td><td data-hl-on="4">2</td><td data-hl-on="5">1</td><td class="hd" data-hl-on="6">20</td></tr></table>
+  <div class="rows" style="margin-top:16px"><div class="m step" data-s="1">0 pets: frequency 5</div><div class="e step" data-s="1">5 students have 0 pets.</div><div class="m step" data-s="2">1 pet: frequency 8</div><div class="e step" data-s="2">8 students have 1 pet.</div><div class="m step" data-s="3">2 pets: frequency 4</div><div class="e step" data-s="3">4 students have 2 pets.</div><div class="m step" data-s="4">3 pets: frequency 2</div><div class="e step" data-s="4">2 students have 3 pets.</div><div class="m step" data-s="5">4 pets: frequency 1</div><div class="e step" data-s="5">1 student has 4 pets.</div><div class="m step" data-s="6">5 + 8 + 4 + 2 + 1 = 20</div><div class="e step" data-s="6">The total frequency is 20: there are 20 students in the class.</div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“___ students have ___ pets.”<br>“The total frequency is ___, so there are ___ students.”</span></div>
+  <div class="notes">MAIN COURSE, year 1: first make sure everybody understands what the numbers mean. Point at each column. Ask: how many students have 2 pets? What does the frequency 1 mean?</div>
+</section>
+
+<section class="slide" data-title="How many pets are there in total?"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>How many pets are there in total?</h1>
+  <p class="sub">The 20 students put all their pets together.</p>
+  <table class="t"><tr><td class="hd">number of pets</td><td data-hl-on="1">0</td><td data-hl-on="2">1</td><td data-hl-on="3">2</td><td data-hl-on="4">3</td><td data-hl-on="5">4</td><td class="hd">total</td></tr><tr><td class="hd">frequency</td><td data-hl-on="1">5</td><td data-hl-on="2">8</td><td data-hl-on="3">4</td><td data-hl-on="4">2</td><td data-hl-on="5">1</td><td class="hd">20</td></tr></table>
+  <div class="rows" style="margin-top:16px"><div class="m step" data-s="1">5 · 0 = 0</div><div class="e step" data-s="1">5 students with 0 pets have 0 pets together.</div><div class="m step" data-s="2">8 · 1 = 8</div><div class="e step" data-s="2">8 students with 1 pet each have 8 pets together.</div><div class="m step" data-s="3">4 · 2 = 8</div><div class="e step" data-s="3">4 students with 2 pets each have 8 pets together.</div><div class="m step" data-s="4">2 · 3 = 6</div><div class="e step" data-s="4">2 students with 3 pets each have 6 pets together.</div><div class="m step" data-s="5">1 · 4 = 4</div><div class="e step" data-s="5">1 student with 4 pets has 4 pets.</div><div class="m step" data-s="6">0 + 8 + 8 + 6 + 4 = 26</div><div class="e step" data-s="6">Add everything: the 20 students have 26 pets together.</div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“___ students with ___ pets have ___ pets together.”<br>“All the students have ___ pets together.”</span></div>
+  <div class="notes">Year 1: say every multiplication in words ("8 students, 1 pet each, that is 8 pets"). Common mistake: adding the frequencies again (20) instead of the pets (26).</div>
+</section>
+
 <section class="slide" data-title="The average with a frequency table"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
-  <h1>The average with a frequency table</h1>
-  <p class="sub">How many pets do the 20 students in a class have?</p>
-  <table class="t">
-    <tr><td class="hd">number of pets</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td class="hd">total</td></tr>
-    <tr><td class="hd">frequency</td><td>5</td><td>8</td><td>4</td><td>2</td><td>1</td><td class="hd">20</td></tr>
-  </table>
-  <div class="rows" style="margin-top:18px;font-size:23px">
-    <div class="m step" data-s="1">average = (5 · 0 + 8 · 1 + 4 · 2 + 2 · 3 + 1 · 4) : 20</div><div class="e step" data-s="1">Multiply every number of pets by its frequency and divide by the total frequency.</div>
-    <div class="m step" data-s="2">average = (0 + 8 + 8 + 6 + 4) : 20</div><div class="e step" data-s="2">Work out the multiplications.</div>
-    <div class="m step" data-s="3">average = 26 : 20</div><div class="e step" data-s="3">Add the numbers.</div>
-    <div class="m step" data-s="4">average = 1.3</div><div class="e step" data-s="4">Divide. Nobody has 1.3 pets, but an average can be a decimal number.</div>
-  </div>
+  <h1>The average number of pets</h1>
+  <p class="sub">26 pets and 20 students: we share the pets out equally.</p>
+  <div class="rows" style="margin-top:16px"><div class="m step" data-s="1">average = total number of pets : number of students</div><div class="e step" data-s="1">The average is what every student gets if we share all the pets out equally.</div><div class="m step" data-s="2">average = (5 · 0 + 8 · 1 + 4 · 2 + 2 · 3 + 1 · 4) : 20</div><div class="e step" data-s="2">These are the multiplications from the last slide, divided by the total frequency.</div><div class="m step" data-s="3">average = (0 + 8 + 8 + 6 + 4) : 20</div><div class="e step" data-s="3">Work out the multiplications.</div><div class="m step" data-s="4">average = 26 : 20</div><div class="e step" data-s="4">Add the numbers: 26 pets.</div><div class="m step" data-s="5">average = 1.3</div><div class="e step" data-s="5">Divide. Nobody has 1.3 pets, but an average can be a decimal number.</div></div>
   <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The total frequency is ___.”<br>“The average number of pets is ___.”</span></div>
-  <div class="notes">MAIN COURSE. Ask first: how many students? (20, the total frequency). Frequency times number for every column, then divide by the total frequency (not by 5 columns!). Links to exercise 11.</div>
+  <div class="notes">Divide by the number of students (20, the total frequency), NOT by the 5 columns. Links to exercise 11.</div>
 </section>
 
 <section class="slide" data-title="Rounding"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
@@ -198,13 +219,13 @@ html,body{margin:0;height:100%;font-family:Calibri,&quot;Carlito&quot;,&quot;Seg
 body{display:flex;flex-direction:column;min-height:100vh}
 header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
 header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
-header.top .cls{font-size:18px;opacity:.8}
+header.top .cls{font-size:24px;opacity:.8}
 .timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
 .timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
 .timer svg{width:40px;height:40px}
 .timer.done{background:var(--red);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
-.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
 .hbtn:hover{background:rgba(255,255,255,.28)}
 main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .sub{font-size:24px;color:var(--muted);margin:0}
@@ -216,7 +237,7 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .btn:disabled{opacity:.35;cursor:default}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
-.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
 .say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
 .dots{display:flex;gap:8px;align-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
@@ -231,7 +252,7 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 table.nt{border-collapse:collapse;font-size:26px}
 table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
 table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
-.hint{font-size:18px;color:var(--muted)}
+.hint{font-size:24px;color:var(--muted)}
 .fade{transition:opacity .4s}
 
 
@@ -266,7 +287,7 @@ table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;back
  &lt;button class=&quot;btn ghost&quot; id=&quot;next&quot;&gt;Next question ▶&lt;/button&gt;
  &lt;span class=&quot;hint&quot;&gt;Keys: → next step, ← back&lt;/span&gt;
 &lt;/div&gt;
-&lt;/main&gt;&lt;div class=&quot;say&quot;&gt;&lt;b&gt;SAY IT&lt;br&gt;LIKE THIS&lt;/b&gt;&lt;span id=&quot;say&quot;&gt;“I add up all the numbers and divide by ___.”&lt;/span&gt;&lt;/div&gt;
+&lt;/main&gt;&lt;div class=&quot;say&quot;&gt;&lt;b&gt;SAY IT&lt;br&gt;LIKE THIS&lt;/b&gt;&lt;span id=&quot;say&quot;&gt;“The average is ___, because the total is ___ and there are ___ numbers.”&lt;br&gt;“The next digit is ___, so I round ___.” · “___ is approximately ___.”&lt;/span&gt;&lt;/div&gt;
 &lt;script&gt;// shared: 15-minute timer, fullscreen, keyboard helper
 (function(){
   const el=document.querySelector(&#x27;.timer&#x27;); if(!el) return;
@@ -305,7 +326,7 @@ function fmt(x,dec){let s=x.toFixed(Math.max(0,dec));let [a,b]=s.split(&#x27;.&#
 function go(i){qi=Math.max(0,Math.min(Q.length-1,i));stage=0;render()}
 function render(){
   const q=Q[qi];$$(&#x27;#dots i&#x27;).forEach((d,i)=&gt;d.className=i==qi?&#x27;on&#x27;:(i&lt;qi?&#x27;done&#x27;:&#x27;&#x27;));
-  $(&#x27;#qtext&#x27;).innerHTML=&#x27;&lt;span class=&quot;qnum&quot;&gt;&#x27;+(qi+1)+&#x27;&lt;/span&gt;&#x27;+q.q; $(&#x27;#say&#x27;).innerHTML=q.say;
+  $(&#x27;#qtext&#x27;).innerHTML=&#x27;&lt;span class=&quot;qnum&quot;&gt;&#x27;+(qi+1)+&#x27;&lt;/span&gt;&#x27;+q.q; void q.say;
   $(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;$(&#x27;#extra&#x27;).innerHTML=&#x27;&#x27;;
   if(q.type!==&#x27;rnd&#x27;){
     if(q.table){$(&#x27;#extra&#x27;).innerHTML=&#x27;&lt;table class=&quot;nt&quot;&gt;&lt;tr&gt;&lt;th&gt;mark&lt;/th&gt;&#x27;+q.table.map(r=&gt;&#x27;&lt;td&gt;&#x27;+r[0]+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;frequency&lt;/th&gt;&#x27;+q.table.map(r=&gt;&#x27;&lt;td&gt;&#x27;+r[1]+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&lt;/table&gt;&#x27;}
@@ -402,20 +423,31 @@ $(&#x27;#show&#x27;).onclick=show; $(&#x27;#next&#x27;).onclick=()=&gt;go(qi+1);
 $(&#x27;#boards&#x27;).onclick=()=&gt;{let n=3;const v=$(&#x27;#viz&#x27;),keep=v.innerHTML;v.innerHTML=&#x27;&lt;div class=&quot;boards&quot;&gt;3&lt;/div&gt;&#x27;;const iv=setInterval(()=&gt;{n--; if(n&gt;0)v.querySelector(&#x27;.boards&#x27;).textContent=n; else {clearInterval(iv);v.querySelector(&#x27;.boards&#x27;).textContent=&#x27;Boards up!&#x27;;setTimeout(()=&gt;{v.innerHTML=keep;},1400)}},800)};
 document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;||e.key===&#x27; &#x27;||e.key===&#x27;PageDown&#x27;){e.preventDefault();stage&gt;1?go(qi+1):show()} if(e.key===&#x27;ArrowLeft&#x27;||e.key===&#x27;PageUp&#x27;)go(qi-1)});
 render();
-&lt;/script&gt;&lt;script&gt;/* fit: never scroll, scale the whole activity to the window */
-(function(){var b=document.body,busy=0;document.documentElement.style.overflow=&#x27;hidden&#x27;;
-function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
-var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z&lt;1?(Math.floor(z*1000)/1000):&#x27;&#x27;;requestAnimationFrame(function(){busy=0;});}
-var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
-addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit);new MutationObserver(function(m){for(var i=0;i&lt;m.length;i++){if(!(m[i].target===b&amp;&amp;m[i].attributeName===&#x27;style&#x27;)){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+&lt;/script&gt;&lt;style&gt;/* ACTIVITY TYPE SCALE (Frank 15 Dec): fixed 1280x720 page, same fonts as the lesson slides, scaled as a whole */
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.say b{font-size:24px}
+header.top{min-height:56px!important;padding-top:6px!important;padding-bottom:6px!important}
+main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
+.say{margin-bottom:10px!important}
+.say{flex:none!important}
+main{min-height:0}
+header.top{flex:none}
+&lt;/style&gt;
+&lt;script&gt;/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+&#x27;px&#x27;;b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+&#x27;px&#x27;;}
+addEventListener(&#x27;resize&#x27;,fit);addEventListener(&#x27;load&#x27;,fit);fit();})();
 &lt;/script&gt;
+
 &lt;/body&gt;&lt;/html&gt;" title="Show me: averages and rounding"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (timer in the bar is set to 15:00, click it to start). 1. Read the question out loud. 2. Everyone writes the answer on the whiteboard. 3. Press "Boards up! 3-2-1". 4. Press → inside the activity to see the answer step by step. 5. Wrong? Fix it in green. When done, click ▶ in the bar below to go on (arrow keys work inside the activity while you are in it).</div>
 </section>
 
 <section class="slide" data-title="Let's begin! Homework"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
   <div class="title-box" style="margin:0 0 26px 0">Let's begin!</div>
-  <ul class="goals" style="font-size:25px">
+  <ul class="goals" style="">
     <li>The homework for next class is assignments <span class="u">10</span>, 11, 12, 13, 14.<br>Write this in your Plenda now.</li>
     <li>Read the theory of 4.1 again.</li>
     <li>Get started on the homework.</li>
@@ -440,17 +472,18 @@ addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit
   <div class="notes">EXIT TICKET. Press → to show the answers. The last question is the confidence check (no right answer), always last.</div>
 </section>
 
-<section class="slide navy" data-title="Asking for help"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
-  <h1>Asking for help</h1>
-  <div class="row" style="font-size:17.5px;line-height:1.35">
-    <div class="col"><b>1. Starting the request</b><br>“Excuse me, can I ask for help with my math homework?”<br>“Hey, could you help me understand this math problem?”<br><br>
-      <b>2. Specify the problem</b><br>“I'm having trouble with … . Could you explain it to me?”<br>“I don't get how to … . Can you show me?”<br><br>
-      <b>3. Be specific</b><br>“I'm stuck on question number … . Could you give me a hint?”<br>“I don't understand how to find the … . Could you go through it step by step?”<br><br>
-      <b>4. Request for clarification</b><br>“Could you clarify what ‘…’ means?”<br>“I'm not sure about the steps in … . Can you break it down for me?”</div>
-    <div class="col"><b>5. Expressing confusion</b><br>“I'm a bit confused about the concept of … . Can you help me out?”<br>“I tried solving the problem, but it's still confusing. What am I missing?”<br><br>
-      <b>6. Seeking guidance</b><br>“What's the best way to approach this type of math problem?”<br>“Do you have any tips for remembering the formulas?”<br><br>
-      <b>7. Asking for examples</b><br>“Could you show me an example of how to solve a similar problem?”<br>“I learn better with examples. Can you provide one for this concept?”<br><br>
-      <b>8. Expressing appreciation</b><br>“Thanks for taking the time to help me!”<br>“I really appreciate your assistance. It makes things clearer.”</div>
+<section class="slide navy" data-title="Asking for help (1)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>Asking for help (1/2)</h1>
+  <div class="row" style="line-height:1.35">
+    <div class="col"><b>1. Starting the request</b><br>“Excuse me, can I ask for help with my math homework?”<br>“Hey, could you help me understand this math problem?”<br><br><b>2. Specify the problem</b><br>“I'm having trouble with … . Could you explain it to me?”<br>“I don't get how to … . Can you show me?”</div>
+    <div class="col"><b>3. Be specific</b><br>“I'm stuck on question number … . Could you give me a hint?”<br>“I don't understand how to find the … . Could you go through it step by step?”<br><br><b>4. Request for clarification</b><br>“Could you clarify what ‘…’ means?”<br>“I'm not sure about the steps in … . Can you break it down for me?”</div>
+  </div>
+</section>
+<section class="slide navy" data-title="Asking for help (2)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>Asking for help (2/2)</h1>
+  <div class="row" style="line-height:1.35">
+    <div class="col"><b>5. Expressing confusion</b><br>“I'm a bit confused about the concept of … . Can you help me out?”<br>“I tried solving the problem, but it's still confusing. What am I missing?”<br><br><b>6. Seeking guidance</b><br>“What's the best way to approach this type of math problem?”<br>“Do you have any tips for remembering the formulas?”</div>
+    <div class="col"><b>7. Asking for examples</b><br>“Could you show me an example of how to solve a similar problem?”<br>“I learn better with examples. Can you provide one for this concept?”<br><br><b>8. Expressing appreciation</b><br>“Thanks for taking the time to help me!”<br>“I really appreciate your assistance. It makes things clearer.”</div>
   </div>
 </section>
 </div>
@@ -468,6 +501,7 @@ function render(){
   g.forEach((grp,i)=>grp.forEach(e=>{e.classList.toggle('shown',i<K);e.classList.toggle('now',false);}));
   slides[S].querySelectorAll('.opt.right').forEach(o=>{const w=o.closest('.mc')&&o.closest('.mc').querySelector('.why.step');o.classList.toggle('shown',w?w.classList.contains('shown'):true);});
   slides[S].querySelectorAll('[data-hl-at]').forEach(el=>el.classList.toggle('lit',K>=+el.dataset.hlAt));
+  slides[S].querySelectorAll('[data-hl-on]').forEach(el=>el.classList.toggle('lit',el.dataset.hlOn.split(',').includes(String(K))));
   document.getElementById('pos').textContent=`slide ${S+1}/${slides.length}`+(g.length?` · step ${K}/${g.length}`:'');
   const n=slides[S].querySelector('.notes');
   document.getElementById('notestext').innerHTML=n?n.innerHTML:'<i>No notes for this slide.</i>';

@@ -5,13 +5,13 @@ html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sa
 body{display:flex;flex-direction:column;min-height:100vh}
 header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
 header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
-header.top .cls{font-size:18px;opacity:.8}
+header.top .cls{font-size:24px;opacity:.8}
 .timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
 .timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
 .timer svg{width:40px;height:40px}
 .timer.done{background:var(--red);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
-.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
 .hbtn:hover{background:rgba(255,255,255,.28)}
 main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .sub{font-size:24px;color:var(--muted);margin:0}
@@ -23,7 +23,7 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .btn:disabled{opacity:.35;cursor:default}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
-.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
 .say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
 .dots{display:flex;gap:8px;align-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
@@ -38,27 +38,30 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 table.nt{border-collapse:collapse;font-size:26px}
 table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
 table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
-.hint{font-size:18px;color:var(--muted)}
+.hint{font-size:24px;color:var(--muted)}
 .fade{transition:opacity .4s}
 
 
 .stage{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;flex:1;min-height:0}
-.q{font-size:30px;font-weight:700;line-height:1.3}
+.q{font-size:28px;font-weight:700;line-height:1.25}
 #tree{background:var(--card);border-radius:18px;display:flex;align-items:center;justify-content:center}
-#tree svg{width:100%;height:100%;max-height:600px}
+#tree svg{width:100%;height:100%;max-height:100%}
+#tree{min-height:0;overflow:hidden}
+.stage{min-height:0}
+.left{min-height:0}
 .phase{display:flex;gap:8px}
-.phase span{flex:1;text-align:center;padding:10px;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:22px;font-weight:700;color:var(--muted)}
+.phase span{flex:none;text-align:center;padding:6px 14px;border-radius:12px;background:#fff;border:2px solid var(--line);font-size:24px;font-weight:700;color:var(--muted)}
 .phase span.on{border-color:var(--navy);color:#fff;background:var(--navy)}
-.count{font-size:44px;font-weight:800;color:var(--navy);min-height:56px}
-.left{display:flex;flex-direction:column;gap:14px}
+.count{font-size:40px;font-weight:800;color:var(--navy);min-height:48px}
+.left{display:flex;flex-direction:column;gap:10px}
 .cards{display:flex;gap:8px}
-.cards button{font:inherit;font-size:22px;font-weight:700;padding:8px 14px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.cards button{font:inherit;font-size:24px;font-weight:700;padding:8px 14px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
 .cards button.on{background:var(--navy);color:#fff}
 </style></head><body><header class="top"><h1>Predict, observe, explain: tree diagrams</h1><span class="cls">2HT · 4.1 B</span>
 <div class="timer" data-min="15"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">15:00</span></div>
 <button class="hbtn" data-fs>⛶ Full screen</button></header>
 <main>
-<div class="row" style="justify-content:space-between"><div class="cards" id="cards"></div><div class="phase" style="width:560px"><span id="ph1">1 PREDICT</span><span id="ph2">2 OBSERVE</span><span id="ph3">3 EXPLAIN</span></div></div>
+<div class="row" style="justify-content:space-between"><div class="cards" id="cards"></div><div class="phase"><span id="ph1">1 PREDICT</span><span id="ph2">2 OBSERVE</span><span id="ph3">3 EXPLAIN</span></div></div>
 <div class="stage">
  <div class="left">
   <div class="card q" id="qtext"></div>
@@ -69,7 +72,7 @@ table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;back
  </div>
  <div id="tree"></div>
 </div>
-</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">x</span></div>
+</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“There are ___ · ___ = ___ outcomes.” · “I predicted ___, because ___.”<br>“My prediction was right / wrong, because ___.”</span></div>
 <script>// shared: 15-minute timer, fullscreen, keyboard helper
 (function(){
   const el=document.querySelector('.timer'); if(!el) return;
@@ -105,7 +108,7 @@ function paths(c){ if(c.levels==='perm'){const out=[];const P=c.people;for(const
   let out=[[]];for(const L of c.levels){const n=[];for(const p of out)for(const x of L)n.push([...p,x]);out=n}return out}
 function setPhase(n){phase=n;['ph1','ph2','ph3'].forEach((id,i)=>$('#'+id).className=i<n?'on':'');
  $('#instr').textContent=n==1?'PREDICT without drawing: how many outcomes? Write it on your whiteboard and hold it up.':n==2?'OBSERVE: watch the tree grow and count the ends.':'EXPLAIN: was your prediction right? Explain it with the multiplying rule.';
- $('#say').innerHTML=n==1?'“I predict ___ outcomes, because ___.”':n==2?'“Every choice gets its own branches.”':'“My prediction was right / wrong, because ___.”'}
+ void n==1?'“I predict ___ outcomes, because ___.”':n==2?'“Every choice gets its own branches.”':'“My prediction was right / wrong, because ___.”'}
 function pick(i){tm.forEach(clearTimeout);tm=[];ci=i;$$('#cards button').forEach((b,k)=>b.className=k==i?'on':'');
  const c=C[i];$('#qtext').innerHTML='<span class="qnum">'+(i+1)+'</span>'+c.q;$('#steps').innerHTML='';$('#count').textContent='';
  $('#go').disabled=false;$('#go').textContent='Grow the tree ▶';$('#extra').style.display='none';setPhase(1);draw(false)}
@@ -145,11 +148,22 @@ $('#extra').onclick=()=>{const c=C[ci],P=paths(c);P.forEach((p,k)=>{const e=$('#
  $('#steps').innerHTML=c.extra.steps.map(x=>'<div>'+x+'</div>').join('');revealSteps($('#steps'),800)};
 document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();phase<2?$('#go').click():pick(Math.min(C.length-1,ci+1))}if(['ArrowLeft','PageUp'].includes(e.key))pick(Math.max(0,ci-1))});
 pick(0);
-</script><script>/* fit: never scroll, scale the whole activity to the window */
-(function(){var b=document.body,busy=0;document.documentElement.style.overflow='hidden';
-function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
-var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z<1?(Math.floor(z*1000)/1000):'';requestAnimationFrame(function(){busy=0;});}
-var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
-addEventListener('resize',later);addEventListener('load',fit);new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!(m[i].target===b&&m[i].attributeName==='style')){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+</script><style>/* ACTIVITY TYPE SCALE (Frank 15 Dec): fixed 1280x720 page, same fonts as the lesson slides, scaled as a whole */
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.say b{font-size:24px}
+header.top{min-height:56px!important;padding-top:6px!important;padding-bottom:6px!important}
+main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
+.say{margin-bottom:10px!important}
+.say{flex:none!important}
+main{min-height:0}
+header.top{flex:none}
+</style>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
 </script>
+
 </body></html>

@@ -88,13 +88,33 @@ section.tight .sub{margin-bottom:8px;font-size:22px}
 .cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
 td.hl{background:#fff3b0}
 .lit{background:#fff3b0!important}
-.rows{display:grid;grid-template-columns:max-content 1fr;gap:8px 28px;align-items:baseline;line-height:1.35}
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px;align-items:baseline;line-height:1.35}
 .rows .m{white-space:nowrap;font-weight:600}
 .rows .e{color:#4a4d7a;font-size:.9em}
 .arr{position:relative;display:inline-block;margin:0 12px;line-height:1}
 .arr small{position:absolute;left:50%;transform:translateX(-50%);bottom:.95em;font-size:17px;color:var(--muted);white-space:nowrap}
 .arr b{font-weight:400}
 .rows .m:has(.arr),.why:has(.arr){padding-top:14px}
+/* ===== TYPE SCALE (Frank 15 Dec): one fixed scale on every slide; never shrink per slide, cut content instead =====
+   heading 40 · body 28 · secondary 26 · minimum 24 (stage px, 1280x720) */
+section.slide{font-size:28px}
+h1,section.tight h1{font-size:40px}
+.sub,section.tight .sub{font-size:26px}
+table.t,.lines,.rows,.check,.card,.nc,.mc .q,section.tight .mc .q,.big{font-size:28px}
+ul.goals{font-size:30px}
+.mc .opts,section.tight .mc .opts,.why,.side,.cp{font-size:26px}
+.rows .e{font-size:1em}
+.say span{font-size:26px;line-height:1.2}
+.say b{font-size:24px}
+.say{height:84px}
+.mc .n{font-size:24px}
+.arr small{font-size:24px}
+table.words td{padding:4px 14px}
+.say{height:auto;min-height:84px}
+.say span{padding:8px 22px}
+.pif{display:flex;align-items:center;gap:24px;margin-bottom:14px}
+.pif svg{width:150px;height:auto}
+table.words{width:100%}
 </style></head>
 <body><div id="stage">
 <section class="slide" data-title="Welcome"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
@@ -103,28 +123,21 @@ td.hl{background:#fff3b0}
     <div class="col plan" style="flex:1.6"><img src="" alt="Seating plan"></div>
     <div class="col" style="flex:.75">
       <div class="card big">PIF, and books out, 5 minutes of reading please!</div>
-      <div class="card" style="margin-top:22px;background:#26285e;color:#fff;text-align:center;font-size:32px;font-weight:bold;line-height:1.2;padding:24px">NO DUTCH ZONE<br><span style="font-size:24px;color:#ffd54a">SPEAK ENGLISH</span></div>
+      <div class="card" style="margin-top:22px;background:#26285e;color:#fff;text-align:center;font-size:32px;font-weight:bold;line-height:1.2;padding:24px">NO DUTCH ZONE<br><span style="color:#ffd54a">SPEAK ENGLISH</span></div>
     </div>
   </div>
   <div class="notes">Reading time: 5 minutes.</div>
 </section>
 <section class="slide" data-title="Pif-time! Words"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
-  <div class="title-box" style="margin:0 0 22px 0">Pif-time!</div>
-  <div class="row">
-    <div class="col" style="flex:.6"><svg viewBox="0 0 300 160" width="330"><g fill="none" stroke-width="16">
+  <div class="pif"><div class="title-box">Pif-time!</div><svg viewBox="0 0 300 160" width="330"><g fill="none" stroke-width="16">
 <path d="M20 150 A130 130 0 0 1 280 150" stroke="#e53935"/><path d="M36 150 A114 114 0 0 1 264 150" stroke="#fb8c00"/>
 <path d="M52 150 A98 98 0 0 1 248 150" stroke="#fdd835"/><path d="M68 150 A82 82 0 0 1 232 150" stroke="#43a047"/>
 <path d="M84 150 A66 66 0 0 1 216 150" stroke="#1e88e5"/><path d="M100 150 A50 50 0 0 1 200 150" stroke="#8e24aa"/></g></svg></div>
-    <div class="col">
-      <h1>Words!</h1>
-      <table class="t words" style="font-size:21px"><tr><th>word</th><th>what it means</th></tr><tr><td><b>combine</b></td><td>You combine transformations when you do two of them one after the other.</td></tr><tr><td><b>order</b></td><td>The order tells you which transformation you do first.</td></tr><tr><td><b>factor</b></td><td>The factor is the number you multiply by, for example 2.</td></tr><tr><td><b>image</b></td><td>The image is the graph you get after the transformation.</td></tr></table>
-    </div>
-  </div>
+  <table class="t words"><tr><th>word</th><th>what it means</th></tr><tr><td><b>combine</b></td><td style="text-align:left">You combine transformations when you do two of them one after the other.</td></tr><tr><td><b>order</b></td><td style="text-align:left">The order tells you which transformation you do first.</td></tr><tr><td><b>factor</b></td><td style="text-align:left">The factor is the number you multiply by, for example 2.</td></tr><tr><td><b>image</b></td><td style="text-align:left">The image is the graph you get after the transformation.</td></tr></table>
   <div class="notes">WORDS before the entry ticket. Say each word, the class repeats it.</div>
 </section>
 <section class="slide teal" data-title="Last lesson's exit ticket"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
   <h1>Last lesson's exit ticket: show me with your fingers</h1>
-  <p class="sub">Hold up 1–5 fingers for each question.</p>
   <div class="mc"><div class="n">1</div><div><div class="q">f(x) = x³ − 2. &nbsp;g(x) = f(x) − 5 = …</div><div class="opts"><span class="opt right">1) x³ − 7</span><span class="opt">2) x³ + 3</span><span class="opt">3) x³ − 10</span><span class="opt">4) x³ − 2</span><span class="opt">5) 5x³ − 2</span></div><div class="why step" data-s="1">Answer 1: g(x) = x³ − 2 − 5 = x³ − 7</div></div></div><div class="mc"><div class="n">2</div><div><div class="q">(4, −3) multiplied by 2 with respect to the x-axis becomes …</div><div class="opts"><span class="opt right">1) (4, −6)</span><span class="opt">2) (8, −3)</span><span class="opt">3) (4, −1.5)</span><span class="opt">4) (8, −6)</span><span class="opt">5) (4, −5)</span></div><div class="why step" data-s="2">Answer 1: only the y-coordinate is multiplied: −3 · 2 = −6, so (4, −6)</div></div></div><div class="mc"><div class="n">3</div><div><div class="q">How confident do you feel about translating and multiplying graphs?</div><div class="opts">1 = Not yet &nbsp; 2 = A little &nbsp; 3 = Getting there &nbsp; 4 = Confident &nbsp; 5 = I could teach it!</div></div></div>
   <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I chose ___ because …” · “Can you explain why ___ is right?”</span></div>
   <div class="notes">LAST LESSON'S EXIT TICKET (entry ticket). Press → to show the answers one by one. The last question is the confidence check (no right answer), always last.</div>
@@ -133,11 +146,17 @@ td.hl{background:#fff3b0}
   <div class="title-box" style="margin:0 0 26px 0">Today</div>
   <ul class="goals"><li>You can combine transformations in the right order.</li><li>You can find the transformation from two formulas or two points.</li><li>Words: combine, order, factor, image</li></ul>
 </section>
-<section class="slide " data-title="f(x) = x² + 1: does the order matter?"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
-  <h1>f(x) = x² + 1: does the order matter?</h1>
-  
-  <div class="rows" style="font-size:21px"><div class="m step" data-s="1">g(x) = x² + 1 + 3 = x² + 4</div><div class="e step" data-s="1">First the graph of f is translated 3 units up: add 3 to the function.</div><div class="m step" data-s="2">h(x) = 2(x² + 4) = 2x² + 8</div><div class="e step" data-s="2">Then the graph is multiplied by 2 with respect to the x-axis: multiply the whole function.</div><div class="m step" data-s="3">f(x) = x² + 1 <span class="arr"><small>3↑</small><b>⟶</b></span> g(x) = x² + 4 <span class="arr"><small>×2</small><b>⟶</b></span> h(x) = 2x² + 8</div><div class="e step" data-s="3">This is the arrow notation for these two steps.</div><div class="m step" data-s="4">g(x) = 2(x² + 1) = 2x² + 2</div><div class="e step" data-s="4">Now the graph of f is first multiplied by 2 with respect to the x-axis.</div><div class="m step" data-s="5">h(x) = 2x² + 2 + 3 = 2x² + 5</div><div class="e step" data-s="5">Then the graph is translated 3 units up: add 3 at the end.</div><div class="m step" data-s="6">f(x) = x² + 1 <span class="arr"><small>×2</small><b>⟶</b></span> g(x) = 2x² + 2 <span class="arr"><small>3↑</small><b>⟶</b></span> h(x) = 2x² + 5</div><div class="e step" data-s="6">This is the arrow notation for the other order.</div><div class="m step" data-s="7">2x² + 8 ≠ 2x² + 5</div><div class="e step" data-s="7"><b>The order matters!</b> The vertex is (0, 8) or (0, 5).</div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“First ___, then ___. The order matters because ___.”</span></div>
-  <div class="notes">MAIN COURSE. Words: combine, order, image, factor.</div>
+<section class="slide " data-title="f(x) = x² + 1: first translate, then multiply"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
+  <h1>f(x) = x² + 1: first translate, then multiply</h1>
+  <p class="sub">Does the order of two transformations matter? Order 1.</p>
+  <div class="rows" style=""><div class="m step" data-s="1">g(x) = x² + 1 + 3 = x² + 4</div><div class="e step" data-s="1">First the graph of f is translated 3 units up: add 3 to the function.</div><div class="m step" data-s="2">h(x) = 2(x² + 4) = 2x² + 8</div><div class="e step" data-s="2">Then the graph is multiplied by 2 with respect to the x-axis: multiply the whole function.</div><div class="m step" data-s="3">f(x) = x² + 1 <span class="arr"><small>3↑</small><b>⟶</b></span> g(x) = x² + 4 <span class="arr"><small>×2</small><b>⟶</b></span> h(x) = 2x² + 8</div><div class="e step" data-s="3">This is the arrow notation.</div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“First ___, then ___. The order matters because ___.”<br>“The graph of f is translated ___ units up, then multiplied by ___ with respect to the x-axis.”</span></div>
+  <div class="notes">MAIN COURSE. Words: combine, order, image, factor. One row per click.</div>
+</section>
+<section class="slide " data-title="f(x) = x² + 1: first multiply, then translate"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
+  <h1>f(x) = x² + 1: first multiply, then translate</h1>
+  <p class="sub">Order 2: the same two transformations the other way round.</p>
+  <div class="rows" style=""><div class="m step" data-s="1">g(x) = 2(x² + 1) = 2x² + 2</div><div class="e step" data-s="1">Now the graph of f is first multiplied by 2 with respect to the x-axis.</div><div class="m step" data-s="2">h(x) = 2x² + 2 + 3 = 2x² + 5</div><div class="e step" data-s="2">Then the graph is translated 3 units up: add 3 at the end.</div><div class="m step" data-s="3">f(x) = x² + 1 <span class="arr"><small>×2</small><b>⟶</b></span> g(x) = 2x² + 2 <span class="arr"><small>3↑</small><b>⟶</b></span> h(x) = 2x² + 5</div><div class="e step" data-s="3">This is the arrow notation.</div><div class="m step" data-s="4">2x² + 8 ≠ 2x² + 5</div><div class="e step" data-s="4"><b>The order matters!</b> The vertex is (0, 8) in order 1 and (0, 5) in order 2.</div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“First ___, then ___. The order matters because ___.”<br>“The order matters, because ___.”</span></div>
+  <div class="notes">MAIN COURSE. Compare with the previous slide: same steps, different order, different function.</div>
 </section>
 <section class="slide" data-title="The transformation machine (activity)" data-timer="15" style="padding:0"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
   <iframe class="activity" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;The transformation machine&lt;/title&gt;
@@ -147,13 +166,13 @@ html,body{margin:0;height:100%;font-family:Calibri,&quot;Carlito&quot;,&quot;Seg
 body{display:flex;flex-direction:column;min-height:100vh}
 header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
 header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
-header.top .cls{font-size:18px;opacity:.8}
+header.top .cls{font-size:24px;opacity:.8}
 .timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
 .timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
 .timer svg{width:40px;height:40px}
 .timer.done{background:var(--red);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
-.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
 .hbtn:hover{background:rgba(255,255,255,.28)}
 main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .sub{font-size:24px;color:var(--muted);margin:0}
@@ -165,7 +184,7 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .btn:disabled{opacity:.35;cursor:default}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
-.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
 .say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
 .dots{display:flex;gap:8px;align-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
@@ -180,32 +199,40 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 table.nt{border-collapse:collapse;font-size:26px}
 table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
 table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
-.hint{font-size:18px;color:var(--muted)}
+.hint{font-size:24px;color:var(--muted)}
 .fade{transition:opacity .4s}
 
 
-.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;flex:1;min-height:0}
+.stage{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;flex:1;min-height:0}
 #gwrap{background:#fff;border:2px solid var(--line);border-radius:18px;display:flex;flex-direction:column;padding:8px 12px}
-#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:22px;font-weight:700;min-height:34px}
-#graph{flex:1;min-height:400px;display:flex}
+#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:24px;font-weight:700;min-height:34px}
+#graph{flex:1;min-height:0;display:flex}
 #msg{font-size:28px}
 #graph svg{width:100%;height:100%}
-.chain{font-size:28px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;min-height:70px}
+.chain{font-size:28px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;min-height:60px}
 .chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px}
-.chain .arr small{font-size:22px;font-weight:700;color:var(--navy)}
+.chain .arr small{font-size:24px;font-weight:700;color:var(--navy)}
 .chain .arr span{font-size:38px;color:var(--navy)}
 .chain .g{color:#E39B12;font-weight:700}.chain .h{color:var(--navy);font-weight:700}.chain .f{color:#7d7f99}
 .mach{display:flex;gap:12px;align-items:stretch}
-.tcard{flex:1;border-radius:16px;border:3px solid var(--navy);background:#fff;padding:12px 14px;font-size:22px;display:flex;flex-direction:column;gap:8px;transition:transform .5s}
-.tcard b{font-size:20px;color:var(--muted)}
+.tcard{flex:1;border-radius:16px;border:3px solid var(--navy);background:#fff;padding:8px 14px;font-size:24px;display:flex;flex-direction:column;gap:4px;transition:transform .5s}
+.tcard b{font-size:24px;color:var(--muted)}
 .tcard .lbl{font-size:24px;font-weight:700}
 .tcard input[type=range]{width:100%;accent-color:var(--navy)}
 .swap{align-self:center;font-size:30px;padding:10px 16px}
 .tabs{display:flex;gap:10px;flex-wrap:wrap}
 select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2px solid var(--navy);color:var(--ink)}
-.left{display:flex;flex-direction:column;gap:12px}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0}
+.left .card{padding:10px 16px}
 .ok{color:var(--green);font-weight:800}
 .steps{font-size:26px}
+#chain:empty{display:none}
+.tcard{display:block!important}
+.tcard b{display:inline}
+.tcard b::after{content:&#x27; · &#x27;}
+.tcard .lbl{display:inline}
+.tcard input[type=range]{display:block;margin-top:6px}
+.steps .show{line-height:1.2}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header class=&quot;top&quot;&gt;&lt;h1&gt;The transformation machine&lt;/h1&gt;&lt;span class=&quot;cls&quot;&gt;3VT · 3.4 B&lt;/span&gt;
 &lt;div class=&quot;timer&quot; data-min=&quot;15&quot;&gt;&lt;svg viewBox=&quot;0 0 40 40&quot;&gt;&lt;circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,.25)&quot; stroke-width=&quot;5&quot;/&gt;&lt;circle class=&quot;a&quot; cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(-90 20 20)&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;t&quot;&gt;15:00&lt;/span&gt;&lt;/div&gt;
 &lt;button class=&quot;hbtn&quot; data-fs&gt;⛶ Full screen&lt;/button&gt;&lt;/header&gt;
@@ -221,12 +248,12 @@ select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2p
    &lt;div class=&quot;tcard&quot; id=&quot;cB&quot;&gt;&lt;b id=&quot;nB&quot;&gt;STEP 2&lt;/b&gt;&lt;span class=&quot;lbl&quot; id=&quot;lB&quot;&gt;&lt;/span&gt;&lt;input type=&quot;range&quot; id=&quot;sB&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;div class=&quot;card chain&quot; id=&quot;chain&quot;&gt;&lt;/div&gt;
-  &lt;div class=&quot;card steps&quot; id=&quot;steps&quot; style=&quot;flex:1&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;card steps&quot; id=&quot;steps&quot; style=&quot;flex:1;min-height:0&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;row&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;run&quot;&gt;Run the machine ▶&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; id=&quot;both&quot;&gt;Show both orders&lt;/button&gt;&lt;span id=&quot;msg&quot; class=&quot;ok&quot;&gt;&lt;/span&gt;&lt;/div&gt;
  &lt;/div&gt;
  &lt;div id=&quot;gwrap&quot;&gt;&lt;div id=&quot;legend&quot;&gt;&lt;/div&gt;&lt;div id=&quot;graph&quot;&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
-&lt;/main&gt;&lt;div class=&quot;say&quot;&gt;&lt;b&gt;SAY IT&lt;br&gt;LIKE THIS&lt;/b&gt;&lt;span id=&quot;say&quot;&gt;x&lt;/span&gt;&lt;/div&gt;
+&lt;/main&gt;&lt;div class=&quot;say&quot;&gt;&lt;b&gt;SAY IT&lt;br&gt;LIKE THIS&lt;/b&gt;&lt;span id=&quot;say&quot;&gt;“The graph of f is translated ___ units up, then multiplied by ___ with respect to the x-axis.”&lt;br&gt;“The order matters, because ___.” · “g is f ___, because ___.”&lt;/span&gt;&lt;/div&gt;
 &lt;script&gt;// shared: 15-minute timer, fullscreen, keyboard helper
 (function(){
   const el=document.querySelector(&#x27;.timer&#x27;); if(!el) return;
@@ -331,7 +358,7 @@ function both(){const A=compute(order),B=compute([order[1],order[0]]);
  $(&#x27;#steps&#x27;).innerHTML=`&lt;div class=&quot;show chain&quot;&gt;${chainHTML(order,2)}&lt;/div&gt;&lt;div class=&quot;show chain&quot;&gt;${chainHTML([order[1],order[0]],2)}&lt;/div&gt;&lt;div class=&quot;show&quot;&gt;&lt;b&gt;${same?&#x27;Same graph: here the order does not matter.&#x27;:&#x27;Different graphs: the order matters!&#x27;}&lt;/b&gt;&lt;/div&gt;`;$(&#x27;#chain&#x27;).innerHTML=&#x27;&#x27;}
 function setMode(m){mode=m;$(&#x27;#m1&#x27;).className=m==1?&#x27;btn&#x27;:&#x27;btn ghost&#x27;;$(&#x27;#m2&#x27;).className=m==2?&#x27;btn&#x27;:&#x27;btn ghost&#x27;;$(&#x27;#both&#x27;).style.display=m==1?&#x27;&#x27;:&#x27;none&#x27;;
  if(m==2){loadCh(0)}else{$(&#x27;#run&#x27;).textContent=&#x27;Run the machine ▶&#x27;;$(&#x27;#fsel&#x27;).disabled=false;setupSliders();update()}
- $(&#x27;#say&#x27;).innerHTML=m==1?&#x27;“First ___, then ___. The order matters because ___.”&#x27;:&#x27;“g is f ___, because ___.”&#x27;}
+ void m==1?&#x27;“First ___, then ___. The order matters because ___.”&#x27;:&#x27;“g is f ___, because ___.”&#x27;}
 function loadCh(i){ch=i;fi=CH[i].f;$(&#x27;#fsel&#x27;).value=fi;$(&#x27;#fsel&#x27;).disabled=true;k=1;a=2;order=[&#x27;M&#x27;,&#x27;T&#x27;];setupSliders();$(&#x27;#task&#x27;).innerHTML=`&lt;span class=&quot;qnum&quot;&gt;${i+1}&lt;/span&gt;`+CH[i].task;
  $(&#x27;#run&#x27;).textContent=i&lt;CH.length-1?&#x27;Next challenge ▶&#x27;:&#x27;Back to challenge 1&#x27;;update()}
 $(&#x27;#run&#x27;).onclick=()=&gt;mode==1?run():loadCh((ch+1)%CH.length);
@@ -342,13 +369,24 @@ $(&#x27;#fsel&#x27;).onchange=()=&gt;{fi=+$(&#x27;#fsel&#x27;).value;update()};
 $(&#x27;#m1&#x27;).onclick=()=&gt;setMode(1);$(&#x27;#m2&#x27;).onclick=()=&gt;setMode(2);
 window.addEventListener(&#x27;resize&#x27;,()=&gt;update());
 setMode(1);
-&lt;/script&gt;&lt;script&gt;/* fit: never scroll, scale the whole activity to the window */
-(function(){var b=document.body,busy=0;document.documentElement.style.overflow=&#x27;hidden&#x27;;
-function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
-var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z&lt;1?(Math.floor(z*1000)/1000):&#x27;&#x27;;requestAnimationFrame(function(){busy=0;});}
-var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
-addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit);new MutationObserver(function(m){for(var i=0;i&lt;m.length;i++){if(!(m[i].target===b&amp;&amp;m[i].attributeName===&#x27;style&#x27;)){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+&lt;/script&gt;&lt;style&gt;/* ACTIVITY TYPE SCALE (Frank 15 Dec): fixed 1280x720 page, same fonts as the lesson slides, scaled as a whole */
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.say b{font-size:24px}
+header.top{min-height:56px!important;padding-top:6px!important;padding-bottom:6px!important}
+main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
+.say{margin-bottom:10px!important}
+.say{flex:none!important}
+main{min-height:0}
+header.top{flex:none}
+&lt;/style&gt;
+&lt;script&gt;/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+&#x27;px&#x27;;b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+&#x27;px&#x27;;}
+addEventListener(&#x27;resize&#x27;,fit);addEventListener(&#x27;load&#x27;,fit);fit();})();
 &lt;/script&gt;
+
 &lt;/body&gt;&lt;/html&gt;" title="The transformation machine"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (the timer in the bar is set to 15:00, click it to start). 1. Part 1: choose f and two steps. Everyone writes h(x) on a whiteboard first. 2. Press Run: the graph morphs f → g → h. Check the arrow chain. 3. Press ⇄ and “Show both orders”: same graph or not? 4. Part 2: set the sliders until your graph hits the red dashed target. 5. Write the transformations in full sentences. When you are done, click ▶ in the bar to go on (arrow keys work inside the activity while you are in it).</div>
 </section>
@@ -360,22 +398,22 @@ addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit
 </section>
 <section class="slide teal" data-title="Exit ticket"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
   <h1>Exit ticket: show me with your fingers</h1>
-  <p class="sub">Hold up 1–5 fingers for each question.</p>
   <div class="mc"><div class="n">1</div><div><div class="q">The graph of f(x) = x² is first translated 1 unit up and then multiplied by 2 with respect to the x-axis. g(x) = …</div><div class="opts"><span class="opt">1) 2x² + 1</span><span class="opt right">2) 2x² + 2</span><span class="opt">3) (2x)² + 1</span><span class="opt">4) x² + 3</span><span class="opt">5) 2x² + 3</span></div><div class="why step" data-s="1">Answer 2: f(x) = x² <span class="arr"><small>1↑</small><b>⟶</b></span> x² + 1 <span class="arr"><small>×2</small><b>⟶</b></span> g(x) = 2(x² + 1) = 2x² + 2</div></div></div><div class="mc"><div class="n">2</div><div><div class="q">The graph of f(x) = x² is first multiplied by 2 with respect to the x-axis and then translated 1 unit up. g(x) = …</div><div class="opts"><span class="opt right">1) 2x² + 1</span><span class="opt">2) 2x² + 2</span><span class="opt">3) (2x)² + 1</span><span class="opt">4) x² + 3</span><span class="opt">5) 2x² + 3</span></div><div class="why step" data-s="2">Answer 1: f(x) = x² <span class="arr"><small>×2</small><b>⟶</b></span> 2x² <span class="arr"><small>1↑</small><b>⟶</b></span> g(x) = 2x² + 1</div></div></div><div class="mc"><div class="n">3</div><div><div class="q">How confident do you feel about combining transformations?</div><div class="opts">1 = Not yet &nbsp; 2 = A little &nbsp; 3 = Getting there &nbsp; 4 = Confident &nbsp; 5 = I could teach it!</div></div></div>
   <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I chose ___ because …” · “Can you explain why ___ is right?”</span></div>
   <div class="notes">EXIT TICKET. Press → to show the answers one by one. The last question is the confidence check (no right answer), always last.</div>
 </section>
-<section class="slide navy" data-title="Asking for help"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
-  <h1>Asking for help</h1>
-  <div class="row" style="font-size:17.5px;line-height:1.35">
-    <div class="col"><b>1. Starting the request</b><br>“Excuse me, can I ask for help with my math homework?”<br>“Hey, could you help me understand this math problem?”<br><br>
-      <b>2. Specify the problem</b><br>“I'm having trouble with … . Could you explain it to me?”<br>“I don't get how to … . Can you show me?”<br><br>
-      <b>3. Be specific</b><br>“I'm stuck on question number … . Could you give me a hint?”<br>“I don't understand how to find the … . Could you go through it step by step?”<br><br>
-      <b>4. Request for clarification</b><br>“Could you clarify what ‘…’ means?”<br>“I'm not sure about the steps in … . Can you break it down for me?”</div>
-    <div class="col"><b>5. Expressing confusion</b><br>“I'm a bit confused about the concept of … . Can you help me out?”<br>“I tried solving the problem, but it's still confusing. What am I missing?”<br><br>
-      <b>6. Seeking guidance</b><br>“What's the best way to approach this type of math problem?”<br>“Do you have any tips for remembering the formulas?”<br><br>
-      <b>7. Asking for examples</b><br>“Could you show me an example of how to solve a similar problem?”<br>“I learn better with examples. Can you provide one for this concept?”<br><br>
-      <b>8. Expressing appreciation</b><br>“Thanks for taking the time to help me!”<br>“I really appreciate your assistance. It makes things clearer.”</div>
+<section class="slide navy" data-title="Asking for help (1)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
+  <h1>Asking for help (1/2)</h1>
+  <div class="row" style="line-height:1.35">
+    <div class="col"><b>1. Starting the request</b><br>“Excuse me, can I ask for help with my math homework?”<br>“Hey, could you help me understand this math problem?”<br><br><b>2. Specify the problem</b><br>“I'm having trouble with … . Could you explain it to me?”<br>“I don't get how to … . Can you show me?”</div>
+    <div class="col"><b>3. Be specific</b><br>“I'm stuck on question number … . Could you give me a hint?”<br>“I don't understand how to find the … . Could you go through it step by step?”<br><br><b>4. Request for clarification</b><br>“Could you clarify what ‘…’ means?”<br>“I'm not sure about the steps in … . Can you break it down for me?”</div>
+  </div>
+</section>
+<section class="slide navy" data-title="Asking for help (2)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
+  <h1>Asking for help (2/2)</h1>
+  <div class="row" style="line-height:1.35">
+    <div class="col"><b>5. Expressing confusion</b><br>“I'm a bit confused about the concept of … . Can you help me out?”<br>“I tried solving the problem, but it's still confusing. What am I missing?”<br><br><b>6. Seeking guidance</b><br>“What's the best way to approach this type of math problem?”<br>“Do you have any tips for remembering the formulas?”</div>
+    <div class="col"><b>7. Asking for examples</b><br>“Could you show me an example of how to solve a similar problem?”<br>“I learn better with examples. Can you provide one for this concept?”<br><br><b>8. Expressing appreciation</b><br>“Thanks for taking the time to help me!”<br>“I really appreciate your assistance. It makes things clearer.”</div>
   </div>
 </section>
 </div>
@@ -393,6 +431,7 @@ function render(){
   g.forEach((grp,i)=>grp.forEach(e=>{e.classList.toggle('shown',i<K);e.classList.toggle('now',false);}));
   slides[S].querySelectorAll('.opt.right').forEach(o=>{const w=o.closest('.mc')&&o.closest('.mc').querySelector('.why.step');o.classList.toggle('shown',w?w.classList.contains('shown'):true);});
   slides[S].querySelectorAll('[data-hl-at]').forEach(el=>el.classList.toggle('lit',K>=+el.dataset.hlAt));
+  slides[S].querySelectorAll('[data-hl-on]').forEach(el=>el.classList.toggle('lit',el.dataset.hlOn.split(',').includes(String(K))));
   document.getElementById('pos').textContent=`slide ${S+1}/${slides.length}`+(g.length?` · step ${K}/${g.length}`:'');
   const n=slides[S].querySelector('.notes');
   document.getElementById('notestext').innerHTML=n?n.innerHTML:'<i>No notes for this slide.</i>';

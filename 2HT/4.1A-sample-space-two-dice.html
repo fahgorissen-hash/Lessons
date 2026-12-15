@@ -5,25 +5,25 @@ html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sa
 body{display:flex;flex-direction:column;min-height:100vh}
 header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
 header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
-header.top .cls{font-size:18px;opacity:.8}
+header.top .cls{font-size:24px;opacity:.8}
 .timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
 .timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
 .timer svg{width:40px;height:40px}
 .timer.done{background:var(--red);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
-.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
 .hbtn:hover{background:rgba(255,255,255,.28)}
 main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .sub{font-size:24px;color:var(--muted);margin:0}
 .card{background:var(--card);border-radius:18px;padding:18px 22px}
-.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:8px 20px;cursor:pointer;transition:transform .1s,background .2s}
 .btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
 .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 .btn.ghost:hover{background:var(--card)}
 .btn:disabled{opacity:.35;cursor:default}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
-.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
 .say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
 .dots{display:flex;gap:8px;align-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
@@ -38,28 +38,30 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 table.nt{border-collapse:collapse;font-size:26px}
 table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
 table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
-.hint{font-size:18px;color:var(--muted)}
+.hint{font-size:24px;color:var(--muted)}
 .fade{transition:opacity .4s}
 
 
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;flex:1;min-height:0}
 .dice{display:flex;gap:22px;align-items:center}
-.die{width:110px;height:110px;border-radius:22px;background:#fff;border:4px solid var(--navy);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;box-shadow:0 6px 0 #c9c8e6}
+.die{width:84px;height:84px;border-radius:18px;background:#fff;border:4px solid var(--navy);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:8px;box-shadow:0 5px 0 #c9c8e6}
 .die.b{border-color:var(--teal);box-shadow:0 6px 0 #bfe6e5}
-.die i{width:20px;height:20px;border-radius:50%;background:var(--navy);margin:auto;visibility:hidden}
+.die i{width:16px;height:16px;border-radius:50%;background:var(--navy);margin:auto;visibility:hidden}
 .die.b i{background:var(--teal)}
 .die i.on{visibility:visible}
 .die.roll{animation:roll .5s}
 @keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(.8)}100%{transform:rotate(360deg) scale(1)}}
-.sum{font-size:56px;font-weight:800;min-width:150px}
-#race{display:grid;grid-template-columns:40px 1fr 50px;gap:4px 10px;align-items:center;font-size:22px}
-#race .bar{height:22px;background:var(--navy);border-radius:6px;width:0;transition:width .25s}
+.sum{font-size:48px;font-weight:800;min-width:110px}
+#race{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;align-items:end;font-size:24px;text-align:center}
+#race .col{display:flex;flex-direction:column;justify-content:flex-end;height:150px;border-bottom:2px solid var(--navy)}
+#race .bar{width:100%;background:var(--navy);border-radius:6px 6px 0 0;height:0;transition:height .25s}
+#race .f{font-size:24px;color:var(--muted)}
 #race .bar.top{background:var(--amber)}
 table.ss{border-collapse:collapse;font-size:30px;margin:auto}
-table.ss th{background:var(--navy);color:#fff;width:66px;height:54px}
+table.ss th{background:var(--navy);color:#fff;width:62px;height:48px}
 table.ss th.c{background:var(--teal)}
-table.ss th.corner{background:#fff;color:var(--muted);font-size:18px;font-weight:400}
-table.ss td{border:2px solid var(--navy);width:66px;height:54px;text-align:center;background:#fff;transition:background .3s,transform .2s;font-weight:700}
+table.ss th.corner{background:#fff;color:var(--muted);font-size:24px;font-weight:400}
+table.ss td{border:2px solid var(--navy);width:62px;height:48px;text-align:center;background:#fff;transition:background .3s,transform .2s;font-weight:700}
 table.ss td.hl{background:#FFD98A}
 table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
 .qbar{display:flex;gap:16px;align-items:center}
@@ -74,9 +76,9 @@ table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
 <div class="stage">
  <div class="card" style="display:flex;flex-direction:column;gap:14px">
   <div id="p1">
-   <p class="sub" style="margin-bottom:10px">PREDICT on your whiteboard: which sum wins the race? Then roll!</p>
+   <p class="sub" style="margin-bottom:10px">PREDICT: which sum wins the race? Then roll!</p>
    <div class="dice"><div class="die" id="d1"></div><div class="die b" id="d2"></div><div class="sum" id="sum"></div></div>
-   <div class="row" style="margin:14px 0"><button class="btn" id="r1">Roll once</button><button class="btn ghost" id="r10">Roll 10 times</button><button class="btn ghost" id="r100">Roll 100 times</button><button class="btn ghost" id="rst">Reset</button></div>
+   <div class="row" style="margin:12px 0 14px;flex-wrap:nowrap;gap:10px"><button class="btn" id="r1">Roll 1</button><button class="btn ghost" id="r10">Roll 10</button><button class="btn ghost" id="r100">Roll 100</button><button class="btn ghost" id="rst">Reset</button></div>
    <div id="race"></div>
   </div>
   <div id="p2" style="display:none">
@@ -92,7 +94,7 @@ table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
   <table class="ss" id="ss"></table></div>
  </div>
 </div>
-</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">x</span></div>
+</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“There are ___ outcomes, because 6 · 6 = 36.” · “I predict ___, because ___.”<br>“The sum ___ is most probable, because it has ___ cells.”</span></div>
 <script>// shared: 15-minute timer, fullscreen, keyboard helper
 (function(){
   const el=document.querySelector('.timer'); if(!el) return;
@@ -121,7 +123,7 @@ $('#ss').innerHTML=h;
 // race
 const freq={};let rolls=0;
 function drawRace(){let mx=Math.max(1,...Object.values(freq));let top=Math.max(...Object.values(freq));let s='';
- for(let k=2;k<=12;k++){const f=freq[k]||0;s+=`<b>${k}</b><div><div class="bar ${f&&f==top?'top':''}" style="width:${f/mx*100}%"></div></div><span>${f}</span>`}
+ for(let k=2;k<=12;k++){const f=freq[k]||0;s+=`<div><div class="f">${f}</div><div class="col"><div class="bar ${f&&f==top?'top':''}" style="height:${f/mx*100}%"></div></div><b>${k}</b></div>`}
  $('#race').innerHTML=s;$('#cnt').textContent=rolls?('Rolls: '+rolls):''}
 function roll(n){let i=0;const iv=setInterval(()=>{const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
   face($('#d1'),a);face($('#d2'),b);$('#sum').textContent='= '+(a+b);
@@ -149,14 +151,25 @@ function reveal(){showSS();const q=Q[qi];let k=0;for(let a=1;a<=6;a++)for(let b=
 $('#qs').onclick=reveal;$('#qx').onclick=()=>{qi=Math.min(Q.length-1,qi+1);showQ()};$('#qp').onclick=()=>{qi=Math.max(0,qi-1);showQ()};
 function tab(n){$('#p1').style.display=n==1?'':'none';$('#p2').style.display=n==2?'':'none';$('#tExp').className=n==1?'btn':'btn ghost';$('#tQ').className=n==2?'btn':'btn ghost';
  $$('#ss td').forEach(t=>t.classList.remove('hl'));hideSS();
- $('#say').innerHTML=n==1?'“I predict ___, because ___.”  ·  “The most probable outcome is ___.”':'“There are ___ ways to get ___, because ___.”'; if(n==2)showQ()}
+ void n==1?'“I predict ___, because ___.”  ·  “The most probable outcome is ___.”':'“There are ___ ways to get ___, because ___.”'; if(n==2)showQ()}
 $('#ssShow').onclick=showSS;$('#tExp').onclick=()=>tab(1);$('#tQ').onclick=()=>tab(2);
 tab(1);
-</script><script>/* fit: never scroll, scale the whole activity to the window */
-(function(){var b=document.body,busy=0;document.documentElement.style.overflow='hidden';
-function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
-var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z<1?(Math.floor(z*1000)/1000):'';requestAnimationFrame(function(){busy=0;});}
-var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
-addEventListener('resize',later);addEventListener('load',fit);new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!(m[i].target===b&&m[i].attributeName==='style')){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+</script><style>/* ACTIVITY TYPE SCALE (Frank 15 Dec): fixed 1280x720 page, same fonts as the lesson slides, scaled as a whole */
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.say b{font-size:24px}
+header.top{min-height:56px!important;padding-top:6px!important;padding-bottom:6px!important}
+main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
+.say{margin-bottom:10px!important}
+.say{flex:none!important}
+main{min-height:0}
+header.top{flex:none}
+</style>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
 </script>
+
 </body></html>

@@ -5,13 +5,13 @@ html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sa
 body{display:flex;flex-direction:column;min-height:100vh}
 header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
 header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
-header.top .cls{font-size:18px;opacity:.8}
+header.top .cls{font-size:24px;opacity:.8}
 .timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
 .timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
 .timer svg{width:40px;height:40px}
 .timer.done{background:var(--red);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
-.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
 .hbtn:hover{background:rgba(255,255,255,.28)}
 main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .sub{font-size:24px;color:var(--muted);margin:0}
@@ -23,7 +23,7 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 .btn:disabled{opacity:.35;cursor:default}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
-.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
 .say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
 .dots{display:flex;gap:8px;align-items:center}
 .dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
@@ -38,32 +38,32 @@ main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
 table.nt{border-collapse:collapse;font-size:26px}
 table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
 table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
-.hint{font-size:18px;color:var(--muted)}
+.hint{font-size:24px;color:var(--muted)}
 .fade{transition:opacity .4s}
 
 
 .tabs{display:flex;gap:10px;flex-wrap:wrap}
-.tabs .btn{font-size:21px;padding:9px 18px}
+.tabs .btn{font-size:24px;padding:9px 18px}
 .pane{display:none;flex:1;min-height:0;flex-direction:column;gap:14px}
 .pane.on{display:flex}
 .grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;flex:1;min-height:0}
-label.f{font-size:18px;color:var(--muted);display:block;margin-bottom:2px}
+label.f{font-size:24px;color:var(--muted);display:block;margin-bottom:2px}
 input.t{font:inherit;font-size:24px;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 12px;width:100%;background:#fff}
 input.num{font:inherit;font-size:40px;font-weight:700;width:190px;text-align:center;border:3px solid var(--navy);border-radius:14px;padding:4px 8px;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;overflow:auto;max-height:46vh}
 .chip{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:4px 10px 4px 8px;font-size:24px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
-.chip small{font-size:14px;color:var(--muted);font-weight:400}
+.chip small{font-size:24px;color:var(--muted);font-weight:400}
 .chip.out{border-color:#bbb;color:#aaa;text-decoration:line-through}
-.chip .x{font-size:16px;color:var(--muted);padding:0 2px}
+.chip .x{font-size:24px;color:var(--muted);padding:0 2px}
 .prog{height:22px;background:var(--line);border-radius:11px;overflow:hidden;flex:1}
 .prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
 .prog i.ok{background:var(--green)}
 .big2{font-size:34px;font-weight:700}
-.warn{color:var(--amber);font-weight:700;font-size:22px}
-.good{color:var(--green);font-weight:700;font-size:22px}
+.warn{color:var(--amber);font-weight:700;font-size:24px}
+.good{color:var(--green);font-weight:700;font-size:24px}
 .sorted{display:flex;flex-wrap:wrap;gap:18px 6px;padding-top:10px}
-.sorted span{min-width:52px;padding:4px 6px;text-align:center;border:2px solid var(--line);border-radius:8px;font-size:22px;font-weight:700;background:#fff;position:relative;transition:all .3s}
-.sorted span sup{position:absolute;top:-14px;left:2px;font-size:12px;color:var(--muted);font-weight:400}
+.sorted span{min-width:52px;padding:4px 6px;text-align:center;border:2px solid var(--line);border-radius:8px;font-size:24px;font-weight:700;background:#fff;position:relative;transition:all .3s}
+.sorted span sup{position:absolute;top:-14px;left:2px;font-size:24px;color:var(--muted);font-weight:400}
 .sorted span.lo{background:#E8E7F6;border-color:#9da0cf}
 .sorted span.hi{background:#DDF1F0;border-color:#7cc9c7}
 .sorted span.mid{background:#FFD98A;border-color:var(--amber)}
@@ -73,7 +73,7 @@ input.num{font:inherit;font-size:40px;font-weight:700;width:190px;text-align:cen
 .ctl .btn{padding:4px 16px;font-size:26px}
 .ctl b{min-width:70px;text-align:center;font-size:30px}
 table.nt td.l{text-align:left}
-table.nt td.calc{font-size:22px;color:var(--ink);text-align:left;min-width:280px}
+table.nt td.calc{font-size:24px;color:var(--ink);text-align:left;min-width:280px}
 table.nt tr.tot td{font-weight:700;background:var(--card)}
 .calc .h{visibility:hidden}
 .stat{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:24px;align-items:baseline}
@@ -81,9 +81,12 @@ table.nt tr.tot td{font-weight:700;background:var(--card)}
 .stat dd{margin:0;font-weight:700}
 .stat dd span.w{font-weight:400;color:var(--ink)}
 svg text{font-family:Calibri,Carlito,Arial,sans-serif}
-.legend{display:grid;grid-template-columns:22px auto auto;gap:4px 10px;font-size:20px;align-items:center}
+.legend{display:grid;grid-template-columns:22px auto auto;gap:4px 10px;font-size:24px;align-items:center}
 .legend i{width:20px;height:20px;border-radius:4px;display:block}
 .bigq{font-size:28px;font-weight:700;color:var(--navy)}
+#ftab td,#ftab th{padding:2px 14px!important;font-size:24px}
+#p2 .ctl .btn{padding:2px 14px}
+#p2 .card{gap:8px!important}
 </style></head><body><header class="top"><h1>Class survey: from answers to a poster</h1><span class="cls">3HT · PO statistics</span>
 <div class="timer" data-min="15"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">15:00</span></div>
 <button class="hbtn" data-fs>⛶ Full screen</button></header>
@@ -96,7 +99,7 @@ svg text{font-family:Calibri,Carlito,Arial,sans-serif}
   <button class="btn ghost" data-t="4">4 Pie chart + histogram</button>
   <button class="btn ghost" data-t="5">5 Centre + spread</button>
  </div>
- <div class="hint">The answers are saved in this browser, so you can use them again next lesson.</div>
+ <div class="hint" title="The answers are saved in this browser, so you can use them again next lesson.">Saved in this browser</div>
 </div>
 <div class="bigq" id="qline"></div>
 
@@ -105,17 +108,16 @@ svg text{font-family:Calibri,Carlito,Arial,sans-serif}
  <div class="grid2">
   <div class="card" style="display:flex;flex-direction:column;gap:10px">
    <div><label class="f">Research question</label><input class="t" id="q"></div>
-   <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label class="f">Unit</label><input class="t" id="u"></div></div>
-   <div><label class="f">Measuring rule: so everybody means exactly the same</label><input class="t" id="m"></div>
+   <div class="row" style="flex-wrap:nowrap;align-items:flex-end"><div style="width:170px"><label class="f">Unit</label><input class="t" id="u"></div><div style="flex:1"><label class="f">Measuring rule</label><input class="t" id="m"></div></div>
    <div class="row" style="margin-top:6px">
     <input class="num" id="v" inputmode="decimal" placeholder="answer">
     <button class="btn" id="add">Add ⏎</button>
     <button class="btn ghost" id="undo">Undo last</button>
    </div>
-   <div class="hint">Type an answer and press Enter. Click an answer to cross it out (unusable) or to bring it back. Use a decimal point: 4.5</div>
+   <div class="hint">Enter adds the answer. Click an answer to cross it out (not usable).</div>
    <div class="row" style="margin-top:auto">
-    <button class="btn ghost" id="demo">Load example data (25 answers)</button>
-    <button class="btn ghost" id="clr">Clear all answers</button>
+    <button class="btn ghost" id="demo">Example data</button>
+    <button class="btn ghost" id="clr">Clear all</button>
    </div>
   </div>
   <div class="card" style="display:flex;flex-direction:column;gap:12px">
@@ -129,17 +131,17 @@ svg text{font-family:Calibri,Carlito,Arial,sans-serif}
 <section class="pane" id="p2">
  <div class="grid2">
   <div class="card" style="display:flex;flex-direction:column;gap:12px">
-   <p class="sub">Step 1. Put the answers in order and look at the smallest and the largest value.</p>
+   <p class="sub">Step 1. The answers in order: smallest and largest value.</p>
    <div class="sorted" id="sorted2"></div>
    <div class="stat" id="mm"></div>
   </div>
   <div class="card" style="display:flex;flex-direction:column;gap:14px">
-   <p class="sub">Step 2. Choose the first class and the class width. Aim for 4 to 6 classes.</p>
+   <p class="sub">Step 2. First class and class width (4 to 6 classes).</p>
    <div class="ctl">first class starts at <button class="btn ghost" id="sMinus">−</button><b id="sv">0</b><button class="btn ghost" id="sPlus">+</button></div>
    <div class="ctl">class width <button class="btn ghost" id="wMinus">−</button><b id="wv">10</b><button class="btn ghost" id="wPlus">+</button></div>
    <div id="classcheck"></div>
-   <div id="classlist" style="font-size:26px;line-height:1.5"></div>
-   <div class="hint">0 –&lt; 30 means: from 0 up to 30, but 30 itself is not in this class. 30 goes in the next class.</div>
+   <div id="classlist" style="font-size:24px;line-height:1.3;columns:2"></div>
+   <div class="hint">30 –&lt; 60: from 30 up to 60. The value 60 goes in the next class.</div>
   </div>
  </div>
 </section>
@@ -147,23 +149,23 @@ svg text{font-family:Calibri,Carlito,Arial,sans-serif}
 <!-- 3 TABLE -->
 <section class="pane" id="p3">
  <div class="row"><button class="btn" id="calcbtn">Show the next calculation</button><button class="btn ghost" id="calcall">Show all</button><button class="btn ghost" id="calchide">Hide all</button></div>
- <div class="card" style="flex:1;display:flex;justify-content:center;align-items:flex-start;overflow:auto"><table class="nt" id="ftab"></table></div>
+ <div class="card" style="flex:1;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;min-height:0"><table class="nt" id="ftab"></table></div>
 </section>
 
 <!-- 4 CHARTS -->
 <section class="pane" id="p4">
  <div class="grid2">
   <div class="card" style="display:flex;flex-direction:column;gap:8px">
-   <div class="row"><b style="font-size:24px">Pie chart</b><button class="btn ghost" id="angbtn" style="font-size:18px;padding:6px 12px">Show the sector angles</button></div>
+   <div class="row"><b style="font-size:24px">Pie chart</b><button class="btn ghost" id="angbtn" style="font-size:24px;padding:6px 12px">Show the sector angles</button></div>
    <div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:14px">
-    <svg id="pie" viewBox="0 0 300 300" style="width:300px;flex:none"></svg>
+    <svg id="pie" viewBox="0 0 300 300" style="width:220px;flex:none"></svg>
     <div class="legend" id="leg"></div>
    </div>
-   <div id="angcalc" style="font-size:20px;line-height:1.45"></div>
+   <div id="angcalc" style="font-size:24px;line-height:1.3;columns:2"></div>
   </div>
   <div class="card" style="display:flex;flex-direction:column;gap:8px">
    <b style="font-size:24px">Histogram</b>
-   <svg id="hist" viewBox="0 0 560 380" style="width:100%"></svg>
+   <svg id="hist" viewBox="0 0 560 380" style="width:100%;max-height:290px"></svg>
    <div class="hint">In a histogram the bars touch: the classes join up without gaps.</div>
   </div>
  </div>
@@ -172,19 +174,19 @@ svg text{font-family:Calibri,Carlito,Arial,sans-serif}
 <!-- 5 CENTRE AND SPREAD -->
 <section class="pane" id="p5">
  <div class="card" style="display:flex;flex-direction:column;gap:10px">
-  <div class="row"><b style="font-size:22px">The answers in order</b>
-   <button class="btn" id="stepbtn" style="font-size:20px;padding:6px 16px">Next step</button>
-   <button class="btn ghost" id="stepall" style="font-size:20px;padding:6px 16px">Show all</button>
-   <button class="btn ghost" id="stepreset" style="font-size:20px;padding:6px 16px">Start again</button>
+  <div class="row"><b style="font-size:24px">The answers in order</b>
+   <button class="btn" id="stepbtn" style="font-size:24px;padding:6px 16px">Next step</button>
+   <button class="btn ghost" id="stepall" style="font-size:24px;padding:6px 16px">Show all</button>
+   <button class="btn ghost" id="stepreset" style="font-size:24px;padding:6px 16px">Start again</button>
    <span class="hint" id="stephint"></span></div>
   <div class="sorted" id="sorted5" style="margin-top:8px"></div>
  </div>
  <div class="grid2">
   <div class="card"><dl class="stat" id="stats"></dl></div>
-  <div class="card" style="display:flex;flex-direction:column;justify-content:center"><b style="font-size:22px">Boxplot</b><svg id="box" viewBox="0 0 600 170" style="width:100%"></svg></div>
+  <div class="card" style="display:flex;flex-direction:column;justify-content:center"><b style="font-size:24px">Boxplot</b><svg id="box" viewBox="0 0 600 170" style="width:100%"></svg></div>
  </div>
 </section>
-</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“Our question is ___. We measure it in ___.” · “The answer ___ is not usable because ___.”</span></div>
+</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">“My answer is ___ minutes.” · “That answer is not usable because ___.”<br>“I think ___ answers are in the class ___ because ___.”</span></div>
 <script>// shared: 15-minute timer, fullscreen, keyboard helper
 (function(){
   const el=document.querySelector('.timer'); if(!el) return;
@@ -266,7 +268,7 @@ $('#calcbtn').onclick=()=>{shown++;r3()};$('#calcall').onclick=()=>{shown=99;r3(
 function tallyHTML(n){let s='';const g=Math.floor(n/5),r=n%5;for(let i=0;i<g;i++)s+='<span style="text-decoration:line-through;letter-spacing:1px">||||</span> ';s+='|'.repeat(r);return s}
 function r3(){const C=classes(),n=usable().length;let h=`<tr><th>${S.u?'class ('+S.u+')':'class'}</th><th>tally</th><th>absolute frequency</th><th>relative frequency</th><th>calculation</th></tr>`;
  let tp=0;C.forEach((c,i)=>{const p=n?c.n/n*100:0;tp+=Math.round(p*10)/10;const vis=i<shown;
-  h+=`<tr><td>${cm(c.a)} –&lt; ${cm(c.b)}</td><td class="l" style="font-size:22px">${tallyHTML(c.n)}</td><td>${c.n}</td><td>${vis?fmt(p)+'%':''}</td><td class="calc">${vis?`${c.n} : ${n} × 100% ${Math.abs(p-Math.round(p*10)/10)>1e-9?'≈':'='} ${fmt(p)}%`:''}</td></tr>`});
+  h+=`<tr><td>${cm(c.a)} –&lt; ${cm(c.b)}</td><td class="l" style="font-size:24px">${tallyHTML(c.n)}</td><td>${c.n}</td><td>${vis?fmt(p)+'%':''}</td><td class="calc">${vis?`${c.n} : ${n} × 100% ${Math.abs(p-Math.round(p*10)/10)>1e-9?'≈':'='} ${fmt(p)}%`:''}</td></tr>`});
  const all=shown>=C.length;
  h+=`<tr class="tot"><td>total</td><td></td><td>${n}</td><td>${all?fmt(tp)+'%':''}</td><td class="calc">${all?(Math.abs(tp-100)<0.05?'Check: the total is 100%.':'The total is '+fmt(tp)+'% because of rounding. That is fine.'):''}</td></tr>`;
  $('#ftab').innerHTML=h}
@@ -338,11 +340,22 @@ function niceStep(r){const c=[1,2,5,10,20,25,50,100,200,250,500,1000];return c.f
 
 function render(){qline();if(tab===1)r1();if(tab===2)r2();if(tab===3)r3();if(tab===4)r4();if(tab===5)r5()}
 render();$('#v').focus();
-</script><script>/* fit: never scroll, scale the whole activity to the window */
-(function(){var b=document.body,busy=0;document.documentElement.style.overflow='hidden';
-function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
-var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z<1?(Math.floor(z*1000)/1000):'';requestAnimationFrame(function(){busy=0;});}
-var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
-addEventListener('resize',later);addEventListener('load',fit);new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!(m[i].target===b&&m[i].attributeName==='style')){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+</script><style>/* ACTIVITY TYPE SCALE (Frank 15 Dec): fixed 1280x720 page, same fonts as the lesson slides, scaled as a whole */
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.say b{font-size:24px}
+header.top{min-height:56px!important;padding-top:6px!important;padding-bottom:6px!important}
+main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
+.say{margin-bottom:10px!important}
+.say{flex:none!important}
+main{min-height:0}
+header.top{flex:none}
+</style>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
 </script>
+
 </body></html>
