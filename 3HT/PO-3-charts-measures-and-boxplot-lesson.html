@@ -333,7 +333,7 @@ svg text{font-family:Calibri,Carlito,Arial,sans-serif}
    &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;gap:12px&quot;&gt;
-   &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;big2&quot; id=&quot;ncount&quot;&gt;n = 0&lt;/span&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;pbar&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span id=&quot;goal&quot; class=&quot;hint&quot;&gt;goal: at least 25 usable answers&lt;/span&gt;&lt;/div&gt;
+   &lt;div class=&quot;row&quot;&gt;&lt;span class=&quot;big2&quot; id=&quot;ncount&quot;&gt;n = 0&lt;/span&gt;&lt;div class=&quot;prog&quot;&gt;&lt;i id=&quot;pbar&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span id=&quot;goal&quot; class=&quot;hint&quot;&gt;goal: at least 20 usable answers&lt;/span&gt;&lt;/div&gt;
    &lt;div class=&quot;chips&quot; id=&quot;chips&quot;&gt;&lt;/div&gt;
   &lt;/div&gt;
  &lt;/div&gt;
@@ -446,8 +446,8 @@ $(&#x27;#demo&#x27;).onclick=()=&gt;{S={q:DEMO.q,u:DEMO.u,m:DEMO.m,v:DEMO.v.slic
 let clrArm=0;$(&#x27;#clr&#x27;).onclick=()=&gt;{if(!clrArm){clrArm=1;$(&#x27;#clr&#x27;).textContent=&#x27;Sure? Click again to clear&#x27;;setTimeout(()=&gt;{clrArm=0;$(&#x27;#clr&#x27;).textContent=&#x27;Clear all answers&#x27;},3000);return}clrArm=0;$(&#x27;#clr&#x27;).textContent=&#x27;Clear all answers&#x27;;S.v=[];S.x=[];save();render()};
 function r1(){const n=usable().length,crossed=S.x.length;
  $(&#x27;#ncount&#x27;).textContent=&#x27;n = &#x27;+n;
- $(&#x27;#goal&#x27;).textContent=crossed?`${crossed} crossed out · goal: at least 25 usable answers`:&#x27;goal: at least 25 usable answers&#x27;;
- const pb=$(&#x27;#pbar&#x27;);pb.style.width=Math.min(100,n/25*100)+&#x27;%&#x27;;pb.classList.toggle(&#x27;ok&#x27;,n&gt;=25);
+ $(&#x27;#goal&#x27;).textContent=crossed?`${crossed} crossed out · goal: at least 20 usable answers`:&#x27;goal: at least 20 usable answers&#x27;;
+ const pb=$(&#x27;#pbar&#x27;);pb.style.width=Math.min(100,n/20*100)+&#x27;%&#x27;;pb.classList.toggle(&#x27;ok&#x27;,n&gt;=20);
  $(&#x27;#chips&#x27;).innerHTML=S.v.map((x,i)=&gt;`&lt;span class=&quot;chip${S.x.includes(i)?&#x27; out&#x27;:&#x27;&#x27;}&quot; data-i=&quot;${i}&quot;&gt;&lt;small&gt;${i+1}&lt;/small&gt;${cm(x)}&lt;/span&gt;`).join(&#x27;&#x27;);
  $$(&#x27;#chips .chip&#x27;).forEach(c=&gt;c.onclick=()=&gt;{const i=+c.dataset.i;S.x=S.x.includes(i)?S.x.filter(k=&gt;k!==i):S.x.concat(i);save();render()});
 }
