@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two dice: the sample space</title>
+<style>:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:18px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:18px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;flex:1;min-height:0}
+.dice{display:flex;gap:22px;align-items:center}
+.die{width:110px;height:110px;border-radius:22px;background:#fff;border:4px solid var(--navy);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12px;box-shadow:0 6px 0 #c9c8e6}
+.die.b{border-color:var(--teal);box-shadow:0 6px 0 #bfe6e5}
+.die i{width:20px;height:20px;border-radius:50%;background:var(--navy);margin:auto;visibility:hidden}
+.die.b i{background:var(--teal)}
+.die i.on{visibility:visible}
+.die.roll{animation:roll .5s}
+@keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(.8)}100%{transform:rotate(360deg) scale(1)}}
+.sum{font-size:56px;font-weight:800;min-width:150px}
+#race{display:grid;grid-template-columns:40px 1fr 50px;gap:4px 10px;align-items:center;font-size:22px}
+#race .bar{height:22px;background:var(--navy);border-radius:6px;width:0;transition:width .25s}
+#race .bar.top{background:var(--amber)}
+table.ss{border-collapse:collapse;font-size:30px;margin:auto}
+table.ss th{background:var(--navy);color:#fff;width:66px;height:54px}
+table.ss th.c{background:var(--teal)}
+table.ss th.corner{background:#fff;color:var(--muted);font-size:18px;font-weight:400}
+table.ss td{border:2px solid var(--navy);width:66px;height:54px;text-align:center;background:#fff;transition:background .3s,transform .2s;font-weight:700}
+table.ss td.hl{background:#FFD98A}
+table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
+.qbar{display:flex;gap:16px;align-items:center}
+.qbar .q{font-size:30px;font-weight:700;flex:1}
+.ans{font-size:30px;font-weight:700;color:var(--navy)}
+.tabs{display:flex;gap:10px}
+</style></head><body><header class="top"><h1>Two dice: the sample space</h1><span class="cls">2HT · 4.1 A</span>
+<div class="timer" data-min="15"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">15:00</span></div>
+<button class="hbtn" data-fs>⛶ Full screen</button></header>
+<main>
+<div class="row" style="justify-content:space-between"><div class="tabs"><button class="btn" id="tExp">Part 1: dice race</button><button class="btn ghost" id="tQ">Part 2: count in the diagram</button></div><div class="hint" id="cnt"></div></div>
+<div class="stage">
+ <div class="card" style="display:flex;flex-direction:column;gap:14px">
+  <div id="p1">
+   <p class="sub" style="margin-bottom:10px">PREDICT on your whiteboard: which sum wins the race? Then roll!</p>
+   <div class="dice"><div class="die" id="d1"></div><div class="die b" id="d2"></div><div class="sum" id="sum"></div></div>
+   <div class="row" style="margin:14px 0"><button class="btn" id="r1">Roll once</button><button class="btn ghost" id="r10">Roll 10 times</button><button class="btn ghost" id="r100">Roll 100 times</button><button class="btn ghost" id="rst">Reset</button></div>
+   <div id="race"></div>
+  </div>
+  <div id="p2" style="display:none">
+   <p class="sub">Whiteboards! Write your answer, then hold it up.</p>
+   <div class="qbar" style="margin:16px 0"><span class="qnum" id="qn">1</span><span class="q" id="qt"></span></div>
+   <div class="row" style="margin-bottom:18px"><button class="btn ghost" id="qp">◀ Back</button><button class="btn" id="qs">Show me ▶</button><button class="btn ghost" id="qx">Next question ▶</button></div>
+   <div class="steps" id="steps"></div>
+  </div>
+ </div>
+ <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:10px">
+  <p class="sub" style="text-align:center">Sample space diagram: two dice, add the pips</p>
+  <table class="ss" id="ss"></table>
+ </div>
+</div>
+</main><div class="say"><b>SAY IT<br>LIKE THIS</b><span id="say">x</span></div>
+<script>// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector('.t'), arc=el.querySelector('circle.a');
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle('done',left<=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left<=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener('click',e=>{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();left=total;run=false;draw()});
+  el.title='Click: start / pause. Right-click: reset to '+(total/60)+' minutes.';
+  draw();
+})();
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.classList.add('show'),(delay||700)*i)) }
+</script><script>
+const P=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+function face(el,n){el.innerHTML='';for(let k=0;k<9;k++){const i=document.createElement('i');if(P[n].includes(k))i.className='on';el.appendChild(i)}}
+// table
+let h='<tr><th class="corner">die 1 ↓<br>die 2 →</th>'+[1,2,3,4,5,6].map(c=>'<th class="c">'+c+'</th>').join('')+'</tr>';
+for(let r=1;r<=6;r++){h+='<tr><th>'+r+'</th>';for(let c=1;c<=6;c++)h+=`<td id="c${r}${c}">${r+c}</td>`;h+='</tr>'}
+$('#ss').innerHTML=h;
+// race
+const freq={};let rolls=0;
+function drawRace(){let mx=Math.max(1,...Object.values(freq));let top=Math.max(...Object.values(freq));let s='';
+ for(let k=2;k<=12;k++){const f=freq[k]||0;s+=`<b>${k}</b><div><div class="bar ${f&&f==top?'top':''}" style="width:${f/mx*100}%"></div></div><span>${f}</span>`}
+ $('#race').innerHTML=s;$('#cnt').textContent=rolls?('Rolls: '+rolls):''}
+function roll(n){let i=0;const iv=setInterval(()=>{const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
+  face($('#d1'),a);face($('#d2'),b);$('#sum').textContent='= '+(a+b);
+  if(n<=10){$('#d1').classList.remove('roll');$('#d2').classList.remove('roll');void $('#d1').offsetWidth;$('#d1').classList.add('roll');$('#d2').classList.add('roll')}
+  const cell=$('#c'+a+b);cell.classList.add('flash');setTimeout(()=>cell.classList.remove('flash'),n>10?120:500);
+  freq[a+b]=(freq[a+b]||0)+1;rolls++;drawRace();if(++i>=n)clearInterval(iv)},n==1?0:(n<=10?450:60))}
+$('#r1').onclick=()=>roll(1);$('#r10').onclick=()=>roll(10);$('#r100').onclick=()=>roll(100);
+$('#rst').onclick=()=>{for(const k in freq)delete freq[k];rolls=0;drawRace()};
+face($('#d1'),3);face($('#d2'),5);$('#sum').textContent='';drawRace();
+// questions
+const Q=[
+ {q:'How many outcomes does the sample space diagram have?',cells:()=>true,steps:['6 · 6 = 36','There are 36 outcomes.']},
+ {q:'In how many ways can you get a sum of 8?',cells:(a,b)=>a+b==8,steps:['2 + 6, 3 + 5, 4 + 4, 5 + 3 and 6 + 2','There are 5 ways to get a sum of 8.']},
+ {q:'In how many ways can you throw a double (two of the same)?',cells:(a,b)=>a==b,steps:['1 + 1, 2 + 2, 3 + 3, 4 + 4, 5 + 5 and 6 + 6','There are 6 ways to throw a double.']},
+ {q:'In how many ways can you get a sum of 13?',cells:(a,b)=>a+b==13,steps:['The largest sum is 6 + 6 = 12.','There are 0 ways to get a sum of 13.']},
+ {q:'What is the most probable outcome?',cells:(a,b)=>a+b==7,steps:['The sum 7 appears 6 times: on the diagonal.','The most probable outcome is a sum of 7.']},
+ {q:'In how many ways can you get a sum of less than 5?',cells:(a,b)=>a+b<5,steps:['sum 2: 1 way, sum 3: 2 ways, sum 4: 3 ways','1 + 2 + 3 = 6, so there are 6 ways.']}
+];
+let qi=0;
+function showQ(){ $('#qn').textContent=qi+1;$('#qt').textContent=Q[qi].q;$('#steps').innerHTML='';$$('#ss td').forEach(t=>t.classList.remove('hl'))}
+function reveal(){const q=Q[qi];let k=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(q.cells(a,b)){const t=$('#c'+a+b);setTimeout(()=>t.classList.add('hl'),k++*90)}
+ setTimeout(()=>{$('#steps').innerHTML=q.steps.map(s=>'<div>'+s+'</div>').join('');revealSteps($('#steps'),800)},k*90+300)}
+$('#qs').onclick=reveal;$('#qx').onclick=()=>{qi=Math.min(Q.length-1,qi+1);showQ()};$('#qp').onclick=()=>{qi=Math.max(0,qi-1);showQ()};
+function tab(n){$('#p1').style.display=n==1?'':'none';$('#p2').style.display=n==2?'':'none';$('#tExp').className=n==1?'btn':'btn ghost';$('#tQ').className=n==2?'btn':'btn ghost';
+ $$('#ss td').forEach(t=>t.classList.remove('hl'));
+ $('#say').innerHTML=n==1?'“I predict ___, because ___.”  ·  “The most probable outcome is ___.”':'“There are ___ ways to get ___, because ___.”'; if(n==2)showQ()}
+$('#tExp').onclick=()=>tab(1);$('#tQ').onclick=()=>tab(2);
+tab(1);
+</script></body></html>
