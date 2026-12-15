@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3HT · PO 4 poster and hand-in</title><style>:root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1d33;font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:calc(50% - 41px);width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
+section.slide{position:absolute;inset:0;display:none;padding:96px 56px 70px}
+section.slide.on{display:block}
+section.slide>.bar{position:absolute;left:0;top:0;right:0;height:72px;background:var(--accent)}
+section.slide.teal>.bar{background:var(--teal)}
+section.slide.navy>.bar{background:var(--navy)}
+section.slide>.foot{position:absolute;left:56px;bottom:16px;font-size:12px;color:var(--muted)}
+section.slide>.school{position:absolute;right:28px;top:14px;height:44px;padding:0 14px;border-radius:8px;background:#fff;color:var(--navy);font-weight:bold;font-size:16px;line-height:1.05;display:flex;align-items:center;text-align:center}
+h1{font-size:36px;margin:0 0 6px}
+.sub{font-size:24px;color:var(--muted);margin:0 0 18px}
+.big{font-size:30px}
+.card{background:var(--card);border-radius:14px;padding:18px 22px}
+.row{display:flex;gap:24px}
+.col{flex:1}
+.title-box{border:2px solid var(--ink);padding:18px 40px;font-size:26px;letter-spacing:3px;text-transform:uppercase;display:inline-block;background:#fff}
+.say{position:absolute;left:56px;right:56px;bottom:46px;height:76px;display:flex;background:var(--card);border-radius:4px}
+.say b{background:var(--accent);color:#fff;width:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.15}
+section.teal .say b{background:var(--teal)}
+.say span{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-size:20px}
+table.t{border-collapse:collapse;font-size:22px}
+table.t th,table.t td{border:2px solid var(--navy);padding:6px 16px;text-align:center}
+table.t th{background:var(--navy);color:#fff;font-weight:bold}
+table.t td.hd{background:#eceaf7;font-weight:bold}
+.lines{font-size:25px;line-height:1.55}
+.lines div{white-space:nowrap}
+.mc{display:flex;gap:16px;align-items:flex-start;margin:12px 0}
+.mc .n{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;flex:none}
+section.teal .mc .n{background:var(--teal)}
+.mc .q{font-size:23px;font-weight:bold}
+.mc .opts{font-size:21px;margin-top:4px;word-spacing:4px}
+.opt{display:inline-block;padding:1px 10px;border-radius:14px;margin-right:12px}
+.opt.right.shown{background:#d8f3dc;outline:2px solid #2d8a4e}
+.why{font-size:19px;color:#2d6a4f;margin-top:4px}
+.x{color:var(--xr)} .y{color:var(--yb)}
+.u{text-decoration:underline}
+.mistake{color:var(--red);font-weight:bold}
+ul.goals{font-size:26px;line-height:1.6}
+.step{visibility:hidden}
+.step.shown{visibility:visible;animation:fadein .35s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.now{outline:3px solid #ffd54a;outline-offset:4px;border-radius:4px}
+iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff}
+/* control bar */
+#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:6px 8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;font-size:14px;transition:opacity .3s}
+section.slide .notes{display:none}
+#bar button,#bar a{white-space:nowrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+#bar button.on{background:var(--navy);color:#fff}
+#pos{color:var(--muted);padding:0 8px;min-width:150px;text-align:center}
+#timer{font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:8px;padding:2px 14px 2px 6px!important;font-size:34px!important;font-weight:700;color:var(--navy)!important}
+#timer svg{width:46px;height:46px}
+#timer .tbg{fill:none;stroke:#e3e7ef;stroke-width:6}
+#timer .tfg{fill:none;stroke:var(--navy);stroke-width:6;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s}
+#timer .tt{min-width:92px;text-align:center}
+#timer.on{background:#eef2fa!important}
+#timer.low .tfg{stroke:#d62828}
+#timer.low .tt{color:#d62828}
+#tminus,#tplus,#treset{font-size:20px!important;font-weight:700;min-width:40px}
+#timer.low{background:#ffe1e1!important}
+#pen{position:fixed;inset:0;z-index:40;display:none;cursor:crosshair}
+#pen.on{display:block}
+#pentools{position:fixed;right:12px;top:12px;z-index:51;display:none;gap:6px;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line)}
+#pentools.on{display:flex}
+#pentools button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+#pentools button.sel{border-color:#000}
+#pentools .clear{width:auto;border-radius:8px;border:1px solid var(--line);background:#fff;padding:0 10px}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(28,29,51,.96);display:none;overflow:auto;padding:30px}
+#overview.on{display:block}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+#overview .tile{background:#fff;border-radius:10px;padding:12px 14px;cursor:pointer;font-size:16px;min-height:80px;border:3px solid transparent}
+#overview .tile.cur{border-color:#ffd54a}
+#overview .tile small{color:var(--muted);display:block}
+#overview h2{color:#fff;margin:0 0 14px;font-size:22px}
+#overview a{color:#ffd54a}
+#notes{position:fixed;right:12px;bottom:66px;width:420px;max-height:50vh;overflow:auto;background:#fffbe6;border:1px solid #e6d27a;border-radius:10px;padding:14px 16px;z-index:55;display:none;font-size:16px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#notes.on{display:block}
+#notes h3{margin:0 0 6px;font-size:15px;color:#7a6400;text-transform:uppercase;letter-spacing:1px}
+.plan img{max-width:100%;max-height:450px;border:1px solid var(--line)}
+@media print{#bar,#pen,#pentools{display:none}}
+table.t.words td{text-align:left}
+.numcards{display:flex;flex-direction:column;gap:10px}
+.nc{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:10px 16px;font-size:22px}
+.nc .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+section.tight .mc{margin:6px 0}
+section.tight .mc .q{font-size:21px}
+section.tight .mc .opts{font-size:20px}
+section.tight h1{font-size:32px}
+section.tight .sub{margin-bottom:8px;font-size:22px}
+.side{color:var(--muted);font-size:20px;margin-left:14px}
+.check{font-size:24px;line-height:1.7}
+.check .box{display:inline-block;width:24px;height:24px;border:2px solid var(--navy);border-radius:4px;margin-right:12px;vertical-align:-4px}
+.cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
+td.hl{background:#fff3b0}
+.lit{background:#fff3b0!important}
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:6px 28px;align-items:baseline;line-height:1.35}
+.rows .m{white-space:nowrap;font-weight:600}
+.rows .e{color:#4a4d7a;font-size:.9em}
+.arr{position:relative;display:inline-block;margin:0 12px;line-height:1}
+.arr small{position:absolute;left:50%;transform:translateX(-50%);bottom:.95em;font-size:17px;color:var(--muted);white-space:nowrap}
+.arr b{font-weight:400}
+.rows .m:has(.arr),.why:has(.arr){padding-top:14px}
+/* ===== TYPE SCALE (Frank 15 Dec): one fixed scale on every slide; never shrink per slide, cut content instead =====
+   heading 40 · body 28 · secondary 26 · minimum 24 (stage px, 1280x720) */
+section.slide{font-size:28px}
+h1,section.tight h1{font-size:40px}
+.sub,section.tight .sub{font-size:26px}
+table.t,.lines,.rows,.check,.card,.nc,.mc .q,section.tight .mc .q,.big{font-size:28px}
+ul.goals{font-size:30px}
+.mc .opts,section.tight .mc .opts,.why,.side,.cp{font-size:26px}
+.rows .e{font-size:1em}
+.say span{font-size:26px;line-height:1.2}
+.say b{font-size:24px}
+.say{height:84px}
+.mc .n{font-size:24px}
+.arr small{font-size:24px}
+table.words td{padding:4px 14px}
+.say{height:auto;min-height:84px}
+.say span{padding:8px 22px}
+.pif{display:flex;align-items:center;gap:24px;margin-bottom:14px}
+.pif svg{width:150px;height:auto}
+table.words{width:100%}
+/* Frank's own "Asking for help" slide, copied as in his decks: one slide, 3 columns, no header */
+section.frank-help{background:#f2f2f2;padding:30px 40px 30px 36px}
+section.frank-help>.bar,section.frank-help>.school{display:none}
+ul.fhelp{columns:3;column-gap:34px;margin:0;padding:0 0 0 22px;font-size:28px;line-height:1.2;color:#3a3a3a}
+ul.fhelp li{margin:0 0 8px;break-inside:avoid;list-style:none;position:relative}
+ul.fhelp li::before{content:'';position:absolute;left:-20px;top:.5em;width:7px;height:7px;border-radius:50%;background:#9a9a9a}
+ul.fhelp li.h{font-weight:bold}
+:root{--accent:#3c4090}</style></head>
+<body><div id="stage">
+<section class="slide" data-title="Welcome"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <div class="title-box" style="margin:0 0 22px 0">Welcome to mathematics</div>
+  <div class="row">
+    <div class="col plan" style="flex:1.6"><img src="" alt="Seating plan"></div>
+    <div class="col" style="flex:.75">
+      <div class="card big">Sit with your group. Get your checkpoint sheet, your charts and the poster paper from your teacher. We start straight away!</div>
+      <div class="card" style="margin-top:22px;background:#26285e;color:#fff;text-align:center;font-size:32px;font-weight:bold;line-height:1.2;padding:24px">NO DUTCH ZONE<br><span style="color:#ffd54a">SPEAK ENGLISH</span></div>
+    </div>
+  </div>
+  <div class="notes">Reading time: 5 minutes.</div>
+</section>
+<section class="slide" data-title="Pif-time! Words"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <div class="pif"><div class="title-box">Pif-time!</div><svg viewBox="0 0 300 160" width="330"><g fill="none" stroke-width="16">
+<path d="M20 150 A130 130 0 0 1 280 150" stroke="#e53935"/><path d="M36 150 A114 114 0 0 1 264 150" stroke="#fb8c00"/>
+<path d="M52 150 A98 98 0 0 1 248 150" stroke="#fdd835"/><path d="M68 150 A82 82 0 0 1 232 150" stroke="#43a047"/>
+<path d="M84 150 A66 66 0 0 1 216 150" stroke="#1e88e5"/><path d="M100 150 A50 50 0 0 1 200 150" stroke="#8e24aa"/></g></svg></div>
+  <table class="t words"><tr><th>word</th><th>what it means</th></tr><tr><td><b>reading route</b></td><td style="text-align:left">The reading route is the order in which you read the poster: from the question to the conclusion.</td></tr><tr><td><b>legend</b></td><td style="text-align:left">The legend tells you which colour belongs to which class.</td></tr><tr><td><b>readable from 2 metres</b></td><td style="text-align:left">Readable from 2 metres means that the text is big enough to read from 2 metres away.</td></tr><tr><td><b>rubric</b></td><td style="text-align:left">The rubric shows how many points every part of the poster gets.</td></tr><tr><td><b>self-check</b></td><td style="text-align:left">In the self-check your group scores its own poster with the rubric.</td></tr></table>
+  <div class="notes">WORDS before the entry ticket. Say each word, the class repeats it.</div>
+</section>
+<section class="slide teal tight" data-title="Last lesson's exit ticket"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>Last lesson's exit ticket: show me with your fingers</h1>
+  <div class="mc"><div class="n">1</div><div><div class="q">The data are 3, 5, 6, 8, 9. What is the median?</div><div class="opts"><span class="opt">1) 5</span><span class="opt right">2) 6</span><span class="opt">3) 6.2</span><span class="opt">4) 7</span><span class="opt">5) 8</span></div><div class="why step" data-s="1">Answer 2: the middle value of 5 values is value number 3, so the median is 6</div></div></div><div class="mc"><div class="n">2</div><div><div class="q">Q1 = 20 and Q3 = 35. What is the interquartile range?</div><div class="opts"><span class="opt right">1) 15</span><span class="opt">2) 20</span><span class="opt">3) 27.5</span><span class="opt">4) 35</span><span class="opt">5) 55</span></div><div class="why step" data-s="2">Answer 1: 35 − 20 = 15</div></div></div><div class="mc"><div class="n">3</div><div><div class="q">A class has a relative frequency of 25%. What is its sector angle?</div><div class="opts"><span class="opt">1) 25°</span><span class="opt">2) 45°</span><span class="opt right">3) 90°</span><span class="opt">4) 100°</span><span class="opt">5) 180°</span></div><div class="why step" data-s="3">Answer 3: 25 : 100 × 360° = 90°</div></div></div><div class="mc"><div class="n">4</div><div><div class="q">How confident do you feel about the measures and the boxplot?</div><div class="opts">1 = Not yet &nbsp; 2 = A little &nbsp; 3 = Getting there &nbsp; 4 = Confident &nbsp; 5 = I could teach it!</div></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I chose ___ because …” · “Can you explain why ___ is right?”</span></div>
+  <div class="notes">LAST LESSON'S EXIT TICKET, repeated as a quick start. Press → to show the answers one by one. The last question is the confidence check (no right answer), always last.</div>
+</section>
+<section class="slide" data-title="Today"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <div class="title-box" style="margin:0 0 26px 0">Today</div>
+  <ul class="goals"><li>You put all 9 parts on the poster.</li><li>You check the poster with the rubric and improve it.</li><li>You hand in the poster and the checkpoint sheet, finished or not.</li><li>Checkpoint 1: all parts placed. Checkpoint 2: self-check, then hand in.</li></ul>
+</section>
+<section class="slide " data-title="Today is the last poster lesson"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>Today is the last poster lesson</h1>
+  <p class="sub">The poster is made only in class. After this lesson nobody works on it any more.</p>
+  <table class="t" style=""><tr><th style="width:170px;">Minute</th><th style="width:;">What do we do?</th></tr><tr><td style="text-align:left">0 – 5</td><td style="text-align:left">Start: words and the exit ticket of last lesson.</td></tr><tr><td style="text-align:left">5 – 20</td><td style="text-align:left">Finish anything that is missing first. Then put all 9 parts on the poster.</td></tr><tr><td style="text-align:left">about 20</td><td style="text-align:left">Checkpoint 1: all parts are on the poster.</td></tr><tr><td style="text-align:left">20 – 30</td><td style="text-align:left">Rubric self-check, then improve the parts with the lowest scores.</td></tr><tr><td style="text-align:left">30 – 33</td><td style="text-align:left">Checkpoint 2: hand in the poster and the sheet, finished or not.</td></tr><tr><td style="text-align:left">33 – 35</td><td style="text-align:left">Exit ticket.</td></tr></table><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“We have ___ minutes left, so now we ___.” · “The poster is made only in class, so we finish it now.”</span></div>
+  <div class="notes">The process and design coordinator keeps the time. Write the end time of every part on the board. Absent group members: the group carries on and hands in; you decide how the absent student gets a grade.</div>
+</section>
+<section class="slide " data-title="What must be on the poster? (parts 1 to 5)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>What must be on the poster? (parts 1 to 5)</h1>
+  <p class="sub">Nine parts, in this order.</p>
+  <table class="t" style=""><tr><th style="width:300px;">Part</th><th style="width:;">What must be on the poster?</th></tr><tr><td style="text-align:left">1 Question, n and unit</td><td style="text-align:left">The full research question, n = … and the unit. Your raw data in a table.</td></tr><tr><td style="text-align:left">2 How did you measure?</td><td style="text-align:left">2 to 3 sentences: who you asked and how, and why your data are quantitative.</td></tr><tr><td style="text-align:left">3 Frequency table</td><td style="text-align:left">4 to 6 classes, absolute and relative frequencies (%), totals checked.</td></tr><tr><td style="text-align:left">4 Pie chart</td><td style="text-align:left">The same classes as the table, clear colours, a legend and percentages.</td></tr><tr><td style="text-align:left">5 Histogram</td><td style="text-align:left">The same classes, the bars touch, a title, axis labels and the unit.</td></tr></table><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“Part ___ is on our poster: ___.”</span></div>
+  <div class="notes">Somebody who does not know you must see what you asked, what you found and what it means.</div>
+</section>
+<section class="slide " data-title="What must be on the poster? (parts 6 to 9)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>What must be on the poster? (parts 6 to 9)</h1>
+  <p class="sub">Glue on the charts from lesson 3: do not draw them again.</p>
+  <table class="t" style=""><tr><th style="width:300px;">Part</th><th style="width:;">What must be on the poster?</th></tr><tr><td style="text-align:left">6 Central tendency</td><td style="text-align:left">Mean, median and mode or modal class, with the unit.</td></tr><tr><td style="text-align:left">7 Measures of spread</td><td style="text-align:left">Minimum, Q1, median, Q3, maximum, range and interquartile range.</td></tr><tr><td style="text-align:left">8 Boxplot</td><td style="text-align:left">A correct boxplot on a number line with the same unit.</td></tr><tr><td style="text-align:left">9 Conclusion</td><td style="text-align:left">3 to 5 sentences that answer the question, with at least 3 own results.</td></tr></table><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“Part ___ is on our poster: ___.” · “Part ___ is still missing, so we ___.”</span></div>
+  
+</section>
+<section class="slide " data-title="The reading route: from the question to the conclusion"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>The reading route: from the question to the conclusion</h1>
+  <p class="sub">An example layout. You may choose your own, as long as the route is clear.</p>
+  <div class="row"><div class="col" style="flex:1"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:560px"><div style="background:#3c4090;color:#fff;border-radius:10px;padding:8px 10px;grid-column:1/4;text-align:center">1 Question · n · unit</div><div style="background:#6b6e96;color:#fff;border-radius:10px;padding:8px 10px;">2 How measured</div><div style="background:#0e7c7b;color:#fff;border-radius:10px;padding:8px 10px;">3 Table</div><div style="background:#0e7c7b;color:#fff;border-radius:10px;padding:8px 10px;">4 Pie chart</div><div style="background:#0e7c7b;color:#fff;border-radius:10px;padding:8px 10px;">5 Histogram</div><div style="background:#b5651d;color:#fff;border-radius:10px;padding:8px 10px;">6 + 7 Measures</div><div style="background:#b5651d;color:#fff;border-radius:10px;padding:8px 10px;">8 Boxplot</div><div style="background:#3c4090;color:#fff;border-radius:10px;padding:8px 10px;grid-column:1/4;text-align:center">9 Conclusion</div></div></div><div class="col card lines" style="white-space:normal"><div style="white-space:normal">✓ The text is readable from about 2 metres.</div><div style="white-space:normal">✓ You use 3 or 4 colours that come back everywhere.</div><div style="white-space:normal">✓ Every chart is next to its explanation.</div><div style="white-space:normal">✓ A picture or icon is only there if it helps the topic.</div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“First you read ___, then ___, and at the bottom ___.”</span></div>
+  <div class="notes">Glue the A4 charts from lesson 3 on the poster; do not draw them again.</div>
+</section>
+<section class="slide navy" data-title="Checkpoint 1: All parts on the poster"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <div class="cp">CHECKPOINT 1 · after about 20 minutes</div>
+  <h1>All parts on the poster</h1>
+  <div class="row"><div class="col card check"><b>Your checkpoint sheet shows:</b><div><span class="box"></span>all 9 parts are on the poster,</div><div><span class="box"></span>the question is at the top and the conclusion is at the bottom,</div><div><span class="box"></span>every chart has a title and labels.</div></div>
+  <div class="col card" style=""><b>Then:</b><ul style="line-height:1.6"><li>Your teacher checks and writes initials.</li><li>Then do the rubric self-check.</li></ul></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“Part ___ is here, because ___.”</span></div>
+  <div class="notes">Initial when all 9 parts are placed (not necessarily finished).</div>
+</section>
+<section class="slide " data-title="Rubric: what 2 points looks like (parts 1 to 5)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>Rubric: what 2 points looks like (parts 1 to 5)</h1>
+  <p class="sub">0 = missing or wrong · 1 = partly correct · 2 = correct and complete. Maximum 20 points.</p>
+  <table class="t" style=""><tr><th style="width:330px;">Part</th><th style="width:;">2 points</th></tr><tr><td style="text-align:left">1 Research and data</td><td style="text-align:left">At least 25 usable answers. Question, n, unit and method are clear.</td></tr><tr><td style="text-align:left">2 Classes and table</td><td style="text-align:left">4 to 6 logical classes. Frequencies correct. Totals correct.</td></tr><tr><td style="text-align:left">3 Pie chart</td><td style="text-align:left">Correct, the same classes, a clear legend, easy to read.</td></tr><tr><td style="text-align:left">4 Histogram</td><td style="text-align:left">Correct: bars touch, right classes, title, scale, axes, unit.</td></tr><tr><td style="text-align:left">5 Central tendency</td><td style="text-align:left">Mean, median and mode or modal class correct, with the unit.</td></tr></table><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“We give part ___ two points, because ___.”</span></div>
+  <div class="notes">The full rubric (0, 1 and 2 points) is on page 4 of the checkpoint sheet and in the handout.</div>
+</section>
+<section class="slide " data-title="Rubric: what 2 points looks like (parts 6 to 10)"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>Rubric: what 2 points looks like (parts 6 to 10)</h1>
+  <p class="sub">Score your own poster honestly: it helps you to improve it in time.</p>
+  <table class="t" style=""><tr><th style="width:330px;">Part</th><th style="width:;">2 points</th></tr><tr><td style="text-align:left">6 Spread and boxplot</td><td style="text-align:left">Min, Q1, median, Q3, max, range, IQR and boxplot correct.</td></tr><tr><td style="text-align:left">7 Conclusion</td><td style="text-align:left">3 to 5 sentences, at least 3 own results, correct meaning.</td></tr><tr><td style="text-align:left">8 Clear maths</td><td style="text-align:left">Easy to follow. Words, numbers and units are correct.</td></tr><tr><td style="text-align:left">9 Design</td><td style="text-align:left">Clear reading route, readable from 2 metres, calm colours.</td></tr><tr><td style="text-align:left">10 Creativity and care</td><td style="text-align:left">Neat and personal: colour, pictures and layout support the topic.</td></tr></table><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“We give part ___ one point, because ___ is missing.”</span></div>
+  
+</section>
+<section class="slide " data-title="Rubric self-check"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>Rubric self-check</h1>
+  <p class="sub">Do this as a group, in about 10 minutes.</p>
+  <div class="numcards"><div class="nc"><div class="n">1</div><div>Pair 1 scores parts 1 to 5 and pair 2 scores parts 6 to 10 at the same time. Then swap and check each other.</div></div><div class="nc"><div class="n">2</div><div>Write your scores on page 4 of your checkpoint sheet.</div></div><div class="nc"><div class="n">3</div><div>Improve the parts with the lowest scores first.</div></div><div class="nc"><div class="n">4</div><div>Final check: can every group member explain every part of the poster?</div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“We give part ___ ___ points, because ___.” · “We improve part ___ first, because ___.”</span></div>
+  <div class="notes">About 10 minutes including improving. You may ask any group member to explain any part.</div>
+</section>
+<section class="slide navy" data-title="Checkpoint 2: Hand in your poster"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <div class="cp">CHECKPOINT 2 · at the end of the lesson</div>
+  <h1>Hand in your poster</h1>
+  <div class="row"><div class="col card check"><b>Your checkpoint sheet shows:</b><div><span class="box"></span>your rubric self-check scores on page 4,</div><div><span class="box"></span>the names of all group members on the poster,</div><div><span class="box"></span>the poster and the checkpoint sheet together.</div></div>
+  <div class="col card" style=""><b>Then:</b><ul style="line-height:1.6"><li>Your teacher asks one group member to explain one part.</li><li>Hand in the poster and the checkpoint sheet, finished or not.</li><li>Well done!</li></ul></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“We improved ___ after the self-check.” · “Part ___ shows that ___.”</span></div>
+  <div class="notes">Collect the posters with the checkpoint sheets. Ask one random member per group to explain one part (individual check).</div>
+</section>
+<section class="slide" data-title="Homework: what to do"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div><div class="title-box" style="margin:0 0 22px 0">Let's begin!</div><table class="t" style="text-align:left;width:1100px"><tr><td style="text-align:left">What to do?</td><td style="text-align:left">Chapter 5: assignments 5, 6, 7, 8, 9, 10 (homework for next class).</td></tr><tr><td style="text-align:left">How to do this?</td><td style="text-align:left">Work together quietly in pairs.</td></tr><tr><td style="text-align:left">Questions?</td><td style="text-align:left">No questions for the first minutes, everybody gets started first.<br>While you’re allowed to work together, questions are always first discussed in your pair.</td></tr><tr><td style="text-align:left">Done early?</td><td style="text-align:left">Read the theory of §5.1 in your book.</td></tr><tr><td style="text-align:left">Hint?</td><td style="text-align:left">Write every step of your calculation.</td></tr></table></section>
+<section class="slide teal tight" data-title="Exit ticket"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <h1>Exit ticket: show me with your fingers</h1>
+  <div class="mc"><div class="n">1</div><div><div class="q">Which chart must use the same classes as the frequency table and the pie chart?</div><div class="opts"><span class="opt">1) boxplot</span><span class="opt right">2) histogram</span><span class="opt">3) number line</span><span class="opt">4) conclusion</span><span class="opt">5) none</span></div><div class="why step" data-s="1">Answer 2: the histogram uses the same classes as the table</div></div></div><div class="mc"><div class="n">2</div><div><div class="q">A boxplot shows the minimum, the maximum, the median and …</div><div class="opts"><span class="opt">1) the mean</span><span class="opt">2) the mode</span><span class="opt right">3) Q1 and Q3</span><span class="opt">4) sector angles</span><span class="opt">5) percentages</span></div><div class="why step" data-s="2">Answer 3: the box goes from Q1 to Q3</div></div></div><div class="mc"><div class="n">3</div><div><div class="q">Where does the conclusion go on the poster?</div><div class="opts"><span class="opt">1) at the top</span><span class="opt">2) in the middle</span><span class="opt right">3) at the bottom</span><span class="opt">4) on the back</span><span class="opt">5) anywhere</span></div><div class="why step" data-s="3">Answer 3: the reading route goes from the question at the top to the conclusion at the bottom</div></div></div><div class="mc"><div class="n">4</div><div><div class="q">How confident do you feel about statistics?</div><div class="opts">1 = Not yet &nbsp; 2 = A little &nbsp; 3 = Getting there &nbsp; 4 = Confident &nbsp; 5 = I could teach it!</div></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I chose ___ because …” · “Can you explain why ___ is right?”</span></div>
+  <div class="notes">EXIT TICKET. Press → to show the answers one by one. The last question is the confidence check (no right answer), always last.</div>
+</section>
+<section class="slide frank-help" data-title="Asking for help"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 4</div>
+  <ul class="fhelp"><li class="h">1. Starting the Request:</li><li class="">"Excuse me, can I ask for help with my math homework?"</li><li class="">"Hey, could you help me understand this math problem?"</li><li class="h">2. Specify the Problem:</li><li class="">"I'm having trouble with …... Could you explain it to me?"</li><li class="">"I don't get how to ……. . Can you show me?"</li><li class="h">3. Be Specific:</li><li class="">"I'm stuck on question number …… . Could you give me a hint?"</li><li class="">"I don't understand how to find the …….. . Could you go through it step by step?“</li><li class="h">4. Request for Clarification:</li><li class="">"Could you clarify what ‘.………….' means?"</li><li class="">"I'm not sure about the steps in ……….. . Can you break it down for me?"</li><li class="h">5. Expressing Confusion:</li><li class="">"I'm a bit confused about the concept of ……….. . Can you help me out?"</li><li class="">"I tried solving the problem, but it's still confusing. What am I missing?"</li><li class="h">6. Seeking Guidance:</li><li class="">"What's the best way to approach this type of math problem?"</li><li class="">"Do you have any tips for remembering the formulas?"</li><li class="h">7. Asking for Examples:</li><li class="">"Could you show me an example of how to solve a similar problem?"</li><li class="">"I learn better with examples. Can you provide one for this concept?"</li><li class="h">8. Expressing Appreciation:</li><li class="">"Thanks for taking the time to help me!"</li><li class="">"I really appreciate your assistance. It makes things clearer."</li></ul>
+</section>
+</div>
+<script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#3HT";</script><script>'use strict';
+(function(){
+const stage=document.getElementById('stage');
+const slides=[...stage.querySelectorAll('section.slide')];
+let S=0,K=0;
+const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
+function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
+function fit(){const sc=Math.min(innerWidth/1280,(innerHeight-82)/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function render(){
+  slides.forEach((s,i)=>s.classList.toggle('on',i===S));
+  const g=groups(slides[S]);
+  g.forEach((grp,i)=>grp.forEach(e=>{e.classList.toggle('shown',i<K);e.classList.toggle('now',false);}));
+  slides[S].querySelectorAll('.opt.right').forEach(o=>{const w=o.closest('.mc')&&o.closest('.mc').querySelector('.why.step');o.classList.toggle('shown',w?w.classList.contains('shown'):true);});
+  slides[S].querySelectorAll('[data-hl-at]').forEach(el=>el.classList.toggle('lit',K>=+el.dataset.hlAt));
+  slides[S].querySelectorAll('[data-hl-on]').forEach(el=>el.classList.toggle('lit',el.dataset.hlOn.split(',').includes(String(K))));
+  document.getElementById('pos').textContent=`slide ${S+1}/${slides.length}`+(g.length?` · step ${K}/${g.length}`:'');
+  const n=slides[S].querySelector('.notes');
+  document.getElementById('notestext').innerHTML=n?n.innerHTML:'<i>No notes for this slide.</i>';
+  location.hash=S+1;
+  clearPen();
+}
+function go(d){const g=groups(slides[S]).length;
+  if(d>0){if(K<g){K++;}else if(S<slides.length-1){S++;K=0;}}
+  else{if(K>0){K--;}else if(S>0){S--;K=groups(slides[S]).length;}}
+  render();}
+function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
+// bar
+const bar=document.createElement('div');bar.id='bar';
+bar.innerHTML=`<a id="bhome" href="${window.LESSON_HOME||'../index.html'}" title="All lessons">⌂ All lessons</a><button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
+<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="tminus" title="One minute less">−</button><button id="timer" title="Click: start / pause">10:00</button><button id="tplus" title="One minute more">+</button><button id="treset" title="Reset the timer">R</button><button id="bfs">Full screen</button>`;
+document.body.appendChild(bar);
+const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);
+const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+document.getElementById('bnotes').onclick=e=>{notes.classList.toggle('on');e.target.classList.toggle('on');};
+document.getElementById('bfs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+function overview(){ov.innerHTML=`<h2>${document.title} · <a href="${window.LESSON_HOME||'../index.html'}">all lessons</a></h2><div class="grid">`+slides.map((s,i)=>{const t=(s.dataset.title||(s.querySelector('h1,.title-box')||{}).textContent||'').trim();return `<div class="tile${i===S?' cur':''}" data-i="${i}"><small>${i+1}</small>${t}</div>`}).join('')+'</div>';
+  ov.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{jump(+t.dataset.i);ov.classList.remove('on');});}
+document.getElementById('bov').onclick=()=>{overview();ov.classList.toggle('on');};
+// timer
+let tLeft=10*60,tTotal=10*60,tRun=null;const tb=document.getElementById('timer');
+tb.innerHTML='<svg viewBox="0 0 40 40"><circle class="tbg" cx="20" cy="20" r="16"/><circle class="tfg" cx="20" cy="20" r="16" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="tt">10:00</span>';
+const tfg=tb.querySelector('.tfg'),ttx=tb.querySelector('.tt');
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function tShow(){ttx.textContent=fmt(tLeft);tfg.style.strokeDashoffset=String(100-100*(tTotal?tLeft/tTotal:0));tb.classList.toggle('low',tLeft<=60);tb.classList.toggle('on',!!tRun);}
+tb.onclick=()=>{if(tRun){clearInterval(tRun);tRun=null;}else{tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);if(!tLeft){clearInterval(tRun);tRun=null;}tShow();},1000);}tShow();};
+tb.oncontextmenu=e=>{e.preventDefault();const m=prompt('Minutes?',String(Math.round(tLeft/60)||15));if(m&&+m>0){clearInterval(tRun);tRun=null;tLeft=tTotal=Math.round(+m*60);tShow();}};
+function setTimer(min){clearInterval(tRun);tRun=null;tLeft=tTotal=min*60;tShow();}
+// TIMER RULE (Frank 15 Dec): 6 minutes on slide 1, 10 minutes on every other slide; − / + one minute, R = reset to the slide's default
+const tDefault=()=>S===0?6:10;
+document.getElementById('tminus').onclick=()=>{tLeft=Math.max(0,tLeft-60);if(!tRun)tTotal=tLeft;tShow();};
+document.getElementById('tplus').onclick=()=>{tLeft+=60;tTotal=tRun?Math.max(tTotal,tLeft):tLeft;tShow();};
+document.getElementById('treset').onclick=()=>setTimer(tDefault());
+// pen
+const pen=document.createElement('canvas');pen.id='pen';document.body.appendChild(pen);
+const pt=document.createElement('div');pt.id='pentools';
+const cols=['#d72323','#1f5fd6','#2d8a4e','#26285e','#ffd54a'];
+pt.innerHTML=cols.map((c,i)=>`<button style="background:${c}" data-c="${c}" class="${i?'':'sel'}"></button>`).join('')+'<button class="clear">Clear</button>';
+document.body.appendChild(pt);
+let pc=cols[0],drawing=false;const ctx=pen.getContext('2d');
+function resizePen(){const d=ctx.getImageData?null:null;pen.width=innerWidth;pen.height=innerHeight;}
+function clearPen(){ctx.clearRect(0,0,pen.width,pen.height);}
+pt.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{pc=b.dataset.c;pt.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');});
+pt.querySelector('.clear').onclick=clearPen;
+document.getElementById('bpen').onclick=e=>{pen.classList.toggle('on');pt.classList.toggle('on');e.target.classList.toggle('on');};
+pen.onpointerdown=e=>{drawing=true;ctx.beginPath();ctx.moveTo(e.clientX,e.clientY);ctx.strokeStyle=pc;ctx.lineWidth=pc==='#ffd54a'?22:4;ctx.globalAlpha=pc==='#ffd54a'?.35:1;ctx.lineCap='round';ctx.lineJoin='round';};
+pen.onpointermove=e=>{if(drawing){ctx.lineTo(e.clientX,e.clientY);ctx.stroke();}};
+pen.onpointerup=pen.onpointerleave=()=>drawing=false;
+// keys (also presenter clickers: PageDown/PageUp)
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1);}
+  else if(e.key==='Home')jump(0);else if(e.key==='End')jump(slides.length-1);
+  else if(e.key==='f')document.getElementById('bfs').click();
+  else if(e.key==='n')document.getElementById('bnotes').click();
+  else if(e.key==='o')document.getElementById('bov').click();
+  else if(e.key==='p')document.getElementById('bpen').click();
+  else if(e.key==='Escape'){ov.classList.remove('on');}});
+stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
+
+// slides may set a timer: data-timer="15"
+const obs=()=>{if(!tRun)setTimer(tDefault());};
+addEventListener('resize',fit);fit();
+const h=parseInt(location.hash.slice(1));if(h)S=Math.min(slides.length,h)-1;
+render();obs();
+const _r=render;render=function(){_r();obs();};
+})();
+</script></body></html>
