@@ -325,10 +325,10 @@ const Q=[
  {q:&#x27;In how many ways can you get a sum of less than 5?&#x27;,cells:(a,b)=&gt;a+b&lt;5,steps:[&#x27;sum 2: 1 way, sum 3: 2 ways, sum 4: 3 ways&#x27;,&#x27;1 + 2 + 3 = 6, so there are 6 ways.&#x27;]}
 ];
 let qi=0;
-function hideSS(){$(&#x27;#ssWrap&#x27;).style.display=&#x27;none&#x27;;$(&#x27;#ssShow&#x27;).style.display=&#x27;none&#x27;}
+function hideSS(){showSS()}
 function showSS(){$(&#x27;#ssWrap&#x27;).style.display=&#x27;&#x27;;$(&#x27;#ssShow&#x27;).style.display=&#x27;none&#x27;}
 function showQ(){ $(&#x27;#qn&#x27;).textContent=qi+1;$(&#x27;#qt&#x27;).textContent=Q[qi].q;$(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;$$(&#x27;#ss td&#x27;).forEach(t=&gt;t.classList.remove(&#x27;hl&#x27;))}
-function reveal(){if($(&#x27;#ssWrap&#x27;).style.display==&#x27;none&#x27;){showSS();return}const q=Q[qi];if($(&#x27;#steps&#x27;).innerHTML)return;let k=0;for(let a=1;a&lt;=6;a++)for(let b=1;b&lt;=6;b++)if(q.cells(a,b)){const t=$(&#x27;#c&#x27;+a+b);setTimeout(()=&gt;t.classList.add(&#x27;hl&#x27;),k++*90)}
+function reveal(){const q=Q[qi];if($(&#x27;#steps&#x27;).innerHTML)return;let k=0;for(let a=1;a&lt;=6;a++)for(let b=1;b&lt;=6;b++)if(q.cells(a,b)){const t=$(&#x27;#c&#x27;+a+b);setTimeout(()=&gt;t.classList.add(&#x27;hl&#x27;),k++*90)}
  setTimeout(()=&gt;{$(&#x27;#steps&#x27;).innerHTML=q.steps.map(s=&gt;&#x27;&lt;div&gt;&#x27;+s+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);revealSteps($(&#x27;#steps&#x27;),800)},k*90+300)}
 $(&#x27;#qs&#x27;).onclick=reveal;$(&#x27;#qx&#x27;).onclick=()=&gt;{qi=Math.min(Q.length-1,qi+1);showQ()};$(&#x27;#qp&#x27;).onclick=()=&gt;{qi=Math.max(0,qi-1);showQ()};
 function tab(n){$(&#x27;#p1&#x27;).style.display=n==1?&#x27;&#x27;:&#x27;none&#x27;;$(&#x27;#p2&#x27;).style.display=n==2?&#x27;&#x27;:&#x27;none&#x27;;$(&#x27;#tExp&#x27;).className=n==1?&#x27;btn&#x27;:&#x27;btn ghost&#x27;;$(&#x27;#tQ&#x27;).className=n==2?&#x27;btn&#x27;:&#x27;btn ghost&#x27;;

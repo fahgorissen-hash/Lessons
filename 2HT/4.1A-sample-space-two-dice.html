@@ -148,10 +148,10 @@ const Q=[
  {q:'In how many ways can you get a sum of less than 5?',cells:(a,b)=>a+b<5,steps:['sum 2: 1 way, sum 3: 2 ways, sum 4: 3 ways','1 + 2 + 3 = 6, so there are 6 ways.']}
 ];
 let qi=0;
-function hideSS(){$('#ssWrap').style.display='none';$('#ssShow').style.display='none'}
+function hideSS(){showSS()}
 function showSS(){$('#ssWrap').style.display='';$('#ssShow').style.display='none'}
 function showQ(){ $('#qn').textContent=qi+1;$('#qt').textContent=Q[qi].q;$('#steps').innerHTML='';$$('#ss td').forEach(t=>t.classList.remove('hl'))}
-function reveal(){if($('#ssWrap').style.display=='none'){showSS();return}const q=Q[qi];if($('#steps').innerHTML)return;let k=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(q.cells(a,b)){const t=$('#c'+a+b);setTimeout(()=>t.classList.add('hl'),k++*90)}
+function reveal(){const q=Q[qi];if($('#steps').innerHTML)return;let k=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(q.cells(a,b)){const t=$('#c'+a+b);setTimeout(()=>t.classList.add('hl'),k++*90)}
  setTimeout(()=>{$('#steps').innerHTML=q.steps.map(s=>'<div>'+s+'</div>').join('');revealSteps($('#steps'),800)},k*90+300)}
 $('#qs').onclick=reveal;$('#qx').onclick=()=>{qi=Math.min(Q.length-1,qi+1);showQ()};$('#qp').onclick=()=>{qi=Math.max(0,qi-1);showQ()};
 function tab(n){$('#p1').style.display=n==1?'':'none';$('#p2').style.display=n==2?'':'none';$('#tExp').className=n==1?'btn':'btn ghost';$('#tQ').className=n==2?'btn':'btn ghost';
