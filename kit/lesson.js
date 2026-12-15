@@ -1,0 +1,79 @@
+'use strict';
+(function(){
+const stage=document.getElementById('stage');
+const slides=[...stage.querySelectorAll('section.slide')];
+let S=0,K=0;
+const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
+function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
+function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function render(){
+  slides.forEach((s,i)=>s.classList.toggle('on',i===S));
+  const g=groups(slides[S]);
+  g.forEach((grp,i)=>grp.forEach(e=>{e.classList.toggle('shown',i<K);e.classList.toggle('now',false);}));
+  slides[S].querySelectorAll('.opt.right').forEach(o=>{const w=o.closest('.mc')&&o.closest('.mc').querySelector('.why.step');o.classList.toggle('shown',w?w.classList.contains('shown'):true);});
+  slides[S].querySelectorAll('[data-hl-at]').forEach(el=>el.classList.toggle('lit',K>=+el.dataset.hlAt));
+  document.getElementById('pos').textContent=`slide ${S+1}/${slides.length}`+(g.length?` · step ${K}/${g.length}`:'');
+  const n=slides[S].querySelector('.notes');
+  document.getElementById('notestext').innerHTML=n?n.innerHTML:'<i>No notes for this slide.</i>';
+  location.hash=S+1;
+  clearPen();
+}
+function go(d){const g=groups(slides[S]).length;
+  if(d>0){if(K<g){K++;}else if(S<slides.length-1){S++;K=0;}}
+  else{if(K>0){K--;}else if(S>0){S--;K=groups(slides[S]).length;}}
+  render();}
+function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
+// bar
+const bar=document.createElement('div');bar.id='bar';
+bar.innerHTML=`<button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
+<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="timer" title="Click: start/pause · right-click: set minutes">15:00</button><button id="bfs">Full screen</button>`;
+document.body.appendChild(bar);
+const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);
+const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+document.getElementById('bnotes').onclick=e=>{notes.classList.toggle('on');e.target.classList.toggle('on');};
+document.getElementById('bfs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+function overview(){ov.innerHTML=`<h2>${document.title} · <a href="${window.LESSON_HOME||'../index.html'}">all lessons</a></h2><div class="grid">`+slides.map((s,i)=>{const t=(s.dataset.title||(s.querySelector('h1,.title-box')||{}).textContent||'').trim();return `<div class="tile${i===S?' cur':''}" data-i="${i}"><small>${i+1}</small>${t}</div>`}).join('')+'</div>';
+  ov.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{jump(+t.dataset.i);ov.classList.remove('on');});}
+document.getElementById('bov').onclick=()=>{overview();ov.classList.toggle('on');};
+// timer
+let tLeft=15*60,tRun=null;const tb=document.getElementById('timer');
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function tShow(){tb.textContent=fmt(tLeft);tb.classList.toggle('low',tLeft<=60);tb.classList.toggle('on',!!tRun);}
+tb.onclick=()=>{if(tRun){clearInterval(tRun);tRun=null;}else{tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);if(!tLeft){clearInterval(tRun);tRun=null;}tShow();},1000);}tShow();};
+tb.oncontextmenu=e=>{e.preventDefault();const m=prompt('Minutes?',String(Math.round(tLeft/60)||15));if(m&&+m>0){clearInterval(tRun);tRun=null;tLeft=Math.round(+m*60);tShow();}};
+function setTimer(min){clearInterval(tRun);tRun=null;tLeft=min*60;tShow();}
+// pen
+const pen=document.createElement('canvas');pen.id='pen';document.body.appendChild(pen);
+const pt=document.createElement('div');pt.id='pentools';
+const cols=['#d72323','#1f5fd6','#2d8a4e','#26285e','#ffd54a'];
+pt.innerHTML=cols.map((c,i)=>`<button style="background:${c}" data-c="${c}" class="${i?'':'sel'}"></button>`).join('')+'<button class="clear">Clear</button>';
+document.body.appendChild(pt);
+let pc=cols[0],drawing=false;const ctx=pen.getContext('2d');
+function resizePen(){const d=ctx.getImageData?null:null;pen.width=innerWidth;pen.height=innerHeight;}
+function clearPen(){ctx.clearRect(0,0,pen.width,pen.height);}
+pt.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{pc=b.dataset.c;pt.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');});
+pt.querySelector('.clear').onclick=clearPen;
+document.getElementById('bpen').onclick=e=>{pen.classList.toggle('on');pt.classList.toggle('on');e.target.classList.toggle('on');};
+pen.onpointerdown=e=>{drawing=true;ctx.beginPath();ctx.moveTo(e.clientX,e.clientY);ctx.strokeStyle=pc;ctx.lineWidth=pc==='#ffd54a'?22:4;ctx.globalAlpha=pc==='#ffd54a'?.35:1;ctx.lineCap='round';ctx.lineJoin='round';};
+pen.onpointermove=e=>{if(drawing){ctx.lineTo(e.clientX,e.clientY);ctx.stroke();}};
+pen.onpointerup=pen.onpointerleave=()=>drawing=false;
+// keys (also presenter clickers: PageDown/PageUp)
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1);}
+  else if(e.key==='Home')jump(0);else if(e.key==='End')jump(slides.length-1);
+  else if(e.key==='f')document.getElementById('bfs').click();
+  else if(e.key==='n')document.getElementById('bnotes').click();
+  else if(e.key==='o')document.getElementById('bov').click();
+  else if(e.key==='p')document.getElementById('bpen').click();
+  else if(e.key==='Escape'){ov.classList.remove('on');}});
+stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
+let hideT;addEventListener('mousemove',()=>{bar.classList.remove('dim');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.add('dim'),3000);});
+// slides may set a timer: data-timer="15"
+const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
+addEventListener('resize',fit);fit();
+const h=parseInt(location.hash.slice(1));if(h)S=Math.min(slides.length,h)-1;
+render();obs();
+const _r=render;render=function(){_r();obs();};
+})();
