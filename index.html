@@ -28,7 +28,7 @@
 <body>
 <header><h1>Interactive maths lessons</h1><nav id="nav"></nav></header>
 <main>
-<p class="intro">Choose your class, then your chapter and lesson. Everything opens in your browser.</p>
+<p class="intro">Choose your class, then your lesson. Everything opens in your browser.</p>
 <div id="list"></div>
 </main>
 <script>
@@ -45,7 +45,7 @@ fetch('lessons.json').then(r=>r.json()).then(all=>{
     for(const ch of chapters){
       const ls=mine.filter(l=>l.chapter===ch).sort((a,b)=>key(a).localeCompare(key(b),undefined,{numeric:true}));
       list.insertAdjacentHTML('beforeend','<h3>Chapter '+ch+(ls[0].chapterTitle?' · '+ls[0].chapterTitle:'')+'</h3><ul>'+
-        ls.map(l=>'<li><a href="'+l.href+'"><span class="nr">'+l.lesson+'</span><span>'+l.title+(l.ex?' <small>('+l.ex+')</small>':'')+'</span><span class="tag '+(l.kind==='lesson'?'lesson':'')+'">'+(l.kind==='lesson'?'full lesson':'activity')+'</span></a></li>').join('')+'</ul>');
+        ls.map(l=>'<li><a href="'+l.href+'"><span class="nr">'+l.lesson+'</span><span>'+l.title+(l.ex?' <small>('+l.ex+')</small>':'')+'</span></a></li>').join('')+'</ul>');
     }
   }
   CLASSES.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);nav.appendChild(b);});
