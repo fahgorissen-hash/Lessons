@@ -70,5 +70,23 @@
   "ex": "64",
   "href": "3VT/3.4B-combining-transformations-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 4,
+  "lesson": "PO 3",
+  "title": "Charts, measures and boxplot",
+  "ex": "",
+  "href": "3HT/PO-3-charts-measures-and-boxplot-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 4,
+  "lesson": "PO 4",
+  "title": "Poster and hand-in",
+  "ex": "",
+  "href": "3HT/PO-4-poster-and-hand-in-lesson.html",
+  "kind": "lesson"
  }
 ]
