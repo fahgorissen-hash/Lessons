@@ -5,7 +5,7 @@ const slides=[...stage.querySelectorAll('section.slide')];
 let S=0,K=0;
 const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
 function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
-function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function fit(){const sc=Math.min(innerWidth/1280,(innerHeight-58)/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
 function render(){
   slides.forEach((s,i)=>s.classList.toggle('on',i===S));
   const g=groups(slides[S]);
@@ -69,7 +69,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
   else if(e.key==='p')document.getElementById('bpen').click();
   else if(e.key==='Escape'){ov.classList.remove('on');}});
 stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
-let hideT;addEventListener('mousemove',()=>{bar.classList.remove('dim');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.add('dim'),3000);});
+
 // slides may set a timer: data-timer="15"
 const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
 addEventListener('resize',fit);fit();

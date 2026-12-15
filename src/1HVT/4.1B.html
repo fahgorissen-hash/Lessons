@@ -38,7 +38,7 @@ plan: img/plans/1HVT.png
         <tr><td>round down</td><td>4.23 ≈ 4.2</td></tr>
         <tr><td>tenth</td><td>0.1 (the first digit after the point)</td></tr>
         <tr><td>hundredth</td><td>0.01 (the second digit after the point)</td></tr>
-        <tr><td>≈</td><td>“is approximately”</td></tr>
+        <tr><td>≈</td><td>4.27 ≈ 4.3 means “4.27 is approximately 4.3”.</td></tr>
       </table>
     </div>
   </div>
@@ -76,12 +76,11 @@ plan: img/plans/1HVT.png
     <tr><td class="hd">number of pets</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td class="hd">total</td></tr>
     <tr><td class="hd">frequency</td><td>5</td><td>8</td><td>4</td><td>2</td><td>1</td><td class="hd">20</td></tr>
   </table>
-  <div class="lines" style="margin-top:18px">
-    <div class="step">average = (5 · 0 + 8 · 1 + 4 · 2 + 2 · 3 + 1 · 4) : 20</div>
-    <div class="step">average = (0 + 8 + 8 + 6 + 4) : 20</div>
-    <div class="step">average = 26 : 20</div>
-    <div class="step">average = 1.3</div>
-    <div class="step" style="font-size:22px;color:var(--muted)">Nobody has 1.3 pets, but the average can be a decimal number.</div>
+  <div class="rows" style="margin-top:18px;font-size:23px">
+    <div class="m step" data-s="1">average = (5 · 0 + 8 · 1 + 4 · 2 + 2 · 3 + 1 · 4) : 20</div><div class="e step" data-s="1">Multiply every number of pets by its frequency and divide by the total frequency.</div>
+    <div class="m step" data-s="2">average = (0 + 8 + 8 + 6 + 4) : 20</div><div class="e step" data-s="2">Work out the multiplications.</div>
+    <div class="m step" data-s="3">average = 26 : 20</div><div class="e step" data-s="3">Add the numbers.</div>
+    <div class="m step" data-s="4">average = 1.3</div><div class="e step" data-s="4">Divide. Nobody has 1.3 pets, but an average can be a decimal number.</div>
   </div>
   <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The total frequency is ___.”<br>“The average number of pets is ___.”</span></div>
   <div class="notes">MAIN COURSE. Ask first: how many students? (20, the total frequency). Frequency times number for every column, then divide by the total frequency (not by 5 columns!). Links to exercise 11.</div>
@@ -92,12 +91,12 @@ plan: img/plans/1HVT.png
   <p class="sub">Look at the next digit: 0 to 4 → round down, 5 to 9 → round up.</p>
   <table class="t" style="width:880px">
     <tr><th>number</th><th>round to the nearest …</th><th>look at</th><th>answer</th></tr>
-    <tr><td>4.2867</td><td>hundredth</td><td class="step" data-s="1">7 → up</td><td class="step" data-s="2">≈ 4.29</td></tr>
-    <tr><td>12.749</td><td>tenth</td><td class="step" data-s="3">4 → down</td><td class="step" data-s="4">≈ 12.7</td></tr>
-    <tr><td>8.5</td><td>integer</td><td class="step" data-s="5">5 → up</td><td class="step" data-s="6">≈ 9</td></tr>
-    <tr><td>347</td><td>ten</td><td class="step" data-s="7">7 → up</td><td class="step" data-s="8">≈ 350</td></tr>
-    <tr><td>2 961</td><td>hundred</td><td class="step" data-s="9">6 → up</td><td class="step" data-s="10">≈ 3 000</td></tr>
-    <tr><td>64 499</td><td>thousand</td><td class="step" data-s="11">4 → down</td><td class="step" data-s="12">≈ 64 000</td></tr>
+    <tr><td>4.2867</td><td>hundredth</td><td class="step" data-s="1">7, so round up</td><td class="step" data-s="2">≈ 4.29</td></tr>
+    <tr><td>12.749</td><td>tenth</td><td class="step" data-s="3">4, so round down</td><td class="step" data-s="4">≈ 12.7</td></tr>
+    <tr><td>8.5</td><td>integer</td><td class="step" data-s="5">5, so round up</td><td class="step" data-s="6">≈ 9</td></tr>
+    <tr><td>347</td><td>ten</td><td class="step" data-s="7">7, so round up</td><td class="step" data-s="8">≈ 350</td></tr>
+    <tr><td>2 961</td><td>hundred</td><td class="step" data-s="9">6, so round up</td><td class="step" data-s="10">≈ 3 000</td></tr>
+    <tr><td>64 499</td><td>thousand</td><td class="step" data-s="11">4, so round down</td><td class="step" data-s="12">≈ 64 000</td></tr>
   </table>
   <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The next digit is ___, so I round ___.”<br>“___ is approximately ___.”</span></div>
   <div class="notes">MAIN COURSE. Let students predict each cell on whiteboards before you press →. The sign ≈ means "is approximately equal to". Point out 2 961 → 3 000: the hundreds go from 9 to 10.</div>

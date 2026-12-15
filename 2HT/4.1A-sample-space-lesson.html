@@ -3,7 +3,7 @@
 <title>2HT · 4.1 A sample space (1)</title><style>:root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#1c1d33;font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;color:var(--ink);overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
+#stage{position:absolute;left:50%;top:calc(50% - 29px);width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
 section.slide{position:absolute;inset:0;display:none;padding:96px 56px 70px}
 section.slide.on{display:block}
 section.slide>.bar{position:absolute;left:0;top:0;right:0;height:72px;background:var(--accent)}
@@ -47,8 +47,6 @@ ul.goals{font-size:26px;line-height:1.6}
 iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff}
 /* control bar */
 #bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:6px 8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;font-size:14px;transition:opacity .3s}
-#bar.dim{opacity:0}
-#bar.dim:hover{opacity:1}
 section.slide .notes{display:none}
 #bar button,#bar a{white-space:nowrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
 #bar button.on{background:var(--navy);color:#fff}
@@ -81,15 +79,22 @@ table.t.words td{text-align:left}
 .nc .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
 section.tight .mc{margin:6px 0}
 section.tight .mc .q{font-size:21px}
-section.tight .mc .opts{font-size:19px}
+section.tight .mc .opts{font-size:20px}
 section.tight h1{font-size:32px}
-section.tight .sub{margin-bottom:8px;font-size:21px}
-.side{color:var(--muted);font-size:19px;margin-left:14px}
+section.tight .sub{margin-bottom:8px;font-size:22px}
+.side{color:var(--muted);font-size:20px;margin-left:14px}
 .check{font-size:24px;line-height:1.7}
 .check .box{display:inline-block;width:24px;height:24px;border:2px solid var(--navy);border-radius:4px;margin-right:12px;vertical-align:-4px}
 .cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
 td.hl{background:#fff3b0}
 .lit{background:#fff3b0!important}
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:8px 28px;align-items:baseline;line-height:1.35}
+.rows .m{white-space:nowrap;font-weight:600}
+.rows .e{color:#4a4d7a;font-size:.9em}
+.arr{position:relative;display:inline-block;margin:0 12px;line-height:1}
+.arr small{position:absolute;left:50%;transform:translateX(-50%);bottom:.95em;font-size:17px;color:var(--muted);white-space:nowrap}
+.arr b{font-weight:400}
+.rows .m:has(.arr),.why:has(.arr){padding-top:14px}
 </style></head>
 <body><div id="stage">
 <section class="slide" data-title="Welcome"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 2HT · Sample space</div>
@@ -112,7 +117,7 @@ td.hl{background:#fff3b0}
 <path d="M84 150 A66 66 0 0 1 216 150" stroke="#1e88e5"/><path d="M100 150 A50 50 0 0 1 200 150" stroke="#8e24aa"/></g></svg></div>
     <div class="col">
       <h1>Words!</h1>
-      <table class="t words" style="font-size:21px"><tr><th>word</th><th>what it means</th></tr><tr><td><b>outcome</b></td><td>one possible result, for example a sum of 7</td></tr><tr><td><b>sample space diagram</b></td><td>a table with all the outcomes of two parts, for example two dice</td></tr><tr><td><b>randomised response method</b></td><td>a coin decides whether you answer honestly, so your answer stays private</td></tr><tr><td><b>most probable outcome</b></td><td>the outcome that appears most often in the sample space diagram</td></tr></table>
+      <table class="t words" style="font-size:21px"><tr><th>word</th><th>what it means</th></tr><tr><td><b>outcome</b></td><td>An outcome is one possible result, for example a sum of 7.</td></tr><tr><td><b>sample space diagram</b></td><td>A sample space diagram is a table with all the outcomes of two parts, for example two dice.</td></tr><tr><td><b>randomised response method</b></td><td>A coin decides whether you answer honestly, so your answer stays private.</td></tr><tr><td><b>most probable outcome</b></td><td>This is the outcome that appears most often in the sample space diagram.</td></tr></table>
     </div>
   </div>
   <div class="notes">WORDS before the entry ticket. Say each word, the class repeats it.</div>
@@ -124,30 +129,22 @@ td.hl{background:#fff3b0}
 <section class="slide " data-title="The randomised response method"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 2HT · Sample space</div>
   <h1>The randomised response method</h1>
   <p class="sub">Question: “Have you ever copied homework?” 400 students answer.</p>
-  <div class="row" style="font-size:21px">
-   <div class="col card lines" style="font-size:21px;line-height:1.45">
+  <div class="row">
+   <div class="col card" style="font-size:21px;line-height:1.45;flex:.8">
      <div>A sensitive question: people may not answer honestly.</div>
-     <div>Everyone secretly tosses a coin.</div><div><b>Heads:</b> answer “yes”. <b>Tails:</b> answer honestly.</div>
-     <div>Nobody knows your coin, so your answer stays private.</div></div>
-   <div class="col lines" style="font-size:22px;line-height:1.5">
-     <div class="step" data-s="1">Result: 276 yes and 124 no. <span class="side">The teacher only sees the answers.</span></div>
-     <div class="step" data-s="2">About half got tails: 400 : 2 = 200 students answered honestly.</div>
-     <div class="step" data-s="3">124 of these 200 said no, so 200 − 124 = 76 said yes honestly.</div>
-     <div class="step" data-s="4">76 : 200 · 100% = 38%</div>
-     <div class="step" data-s="5"><b>Conclusion: about 38% copied homework.</b></div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The method is used because ___.”<br>“About half of the students got tails, so ___.”</span></div>
-  <div class="notes">MAIN COURSE: explanation (exercises 1, 2 and 3). Students copy the steps into their notebook. Ask: why may the answer be incorrect? (Not exactly half got tails; only 400 students.) Every “no” comes from a student with tails.</div>
+     <div>Everyone secretly tosses a coin.</div><div><b>Heads:</b> you answer “yes”. <b>Tails:</b> you answer honestly.</div>
+     <div>Nobody knows your coin, so your answer stays private.</div>
+     <div style="margin-top:8px"><b>Result: 276 yes and 124 no.</b> The teacher only sees the answers.</div></div>
+   <div class="col"><div class="rows" style="font-size:22px"><div class="m step" data-s="1">400 : 2 = 200</div><div class="e step" data-s="1">About half of the students got tails, so about 200 students answered honestly.</div><div class="m step" data-s="2">200 − 124 = 76</div><div class="e step" data-s="2">Every “no” comes from a student with tails, so 76 students with tails said yes.</div><div class="m step" data-s="3">76 : 200 · 100% = 38%</div><div class="e step" data-s="3">We calculate the percentage of the honest answers.</div><div class="m step" data-s="4"></div><div class="e step" data-s="4"><b>Conclusion: about 38% of the students copied homework.</b></div></div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The method is used because ___.”<br>“About half of the students got tails, so ___.”</span></div>
+  <div class="notes">MAIN COURSE: explanation (exercises 1, 2 and 3). Students copy the steps into their notebook. Ask: why may the answer be incorrect? (Not exactly half got tails; only 400 students.)</div>
 </section>
 <section class="slide " data-title="A sample space diagram"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 2HT · Sample space</div>
   <h1>A sample space diagram</h1>
   <p class="sub">Copy this into your notebook. Spin the wheel (1, 2, 3) and roll a die. Add.</p>
-  <div class="row"><div class="col" style="flex:.9"><table class="t" style="font-size:24px"><tr><th>+</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td class="hd">1</td><td >2</td><td >3</td><td >4</td><td data-hl-at="2">5</td><td >6</td><td >7</td></tr><tr><td class="hd">2</td><td >3</td><td >4</td><td data-hl-at="2">5</td><td >6</td><td >7</td><td >8</td></tr><tr><td class="hd">3</td><td >4</td><td data-hl-at="2">5</td><td >6</td><td >7</td><td >8</td><td >9</td></tr></table>
-   <p style="font-size:18px;color:var(--muted)">Wheel (1, 2, 3) down the side, die along the top.</p></div>
-   <div class="col lines" style="font-size:22px;line-height:1.5">
-     <div class="step" data-s="1">3 · 6 = 18 outcomes</div>
-     <div class="step" data-s="2">A sum of 5: 3 ways <span class="hl-key" style="background:#fff3b0;padding:0 8px">yellow</span></div>
-     <div class="step" data-s="3">Most probable outcomes: 4, 5, 6 and 7 (3 times each)</div>
-     <div class="step" data-s="4">Least probable: 2 and 9 (once)</div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“There are ___ ways to get a sum of ___.”<br>“The most probable outcome is ___, because ___.”</span></div>
-  <div class="notes">MAIN COURSE. Exercises 5, 6 and 8 are this kind of diagram. The sum-5 cells turn yellow at step 2.</div>
+  <div class="row"><div class="col" style="flex:.85"><div class="step" data-s="1"><table class="t" style="font-size:24px"><tr><th>+</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td class="hd">1</td><td >2</td><td >3</td><td >4</td><td data-hl-at="3">5</td><td >6</td><td >7</td></tr><tr><td class="hd">2</td><td >3</td><td >4</td><td data-hl-at="3">5</td><td >6</td><td >7</td><td >8</td></tr><tr><td class="hd">3</td><td >4</td><td data-hl-at="3">5</td><td >6</td><td >7</td><td >8</td><td >9</td></tr></table>
+   <p style="font-size:20px;color:var(--muted)">Wheel (1, 2, 3) down the side, die along the top.</p></div></div>
+   <div class="col"><div class="rows" style="font-size:22px"><div class="m step" data-s="2">3 · 6 = 18</div><div class="e step" data-s="2">The wheel has 3 outcomes and the die has 6 outcomes, so there are 18 outcomes.</div><div class="m step" data-s="3">3 ways</div><div class="e step" data-s="3">There are 3 ways to get a sum of 5. They are yellow in the diagram.</div><div class="m step" data-s="4">4, 5, 6 and 7</div><div class="e step" data-s="4">These sums appear 3 times each, so they are the most probable outcomes.</div><div class="m step" data-s="5">2 and 9</div><div class="e step" data-s="5">These sums appear only once, so they are the least probable outcomes.</div></div></div></div><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“There are ___ ways to get a sum of ___.”<br>“The most probable outcome is ___, because ___.”</span></div>
+  <div class="notes">MAIN COURSE. Click 1: the diagram. Exercises 5, 6 and 8 are this kind of diagram. The sum-5 cells turn yellow at click 3.</div>
 </section>
 <section class="slide" data-title="Two dice: which sum wins? (activity)" data-timer="15" style="padding:0"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 2HT · Sample space</div>
   <iframe class="activity" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Two dice: the sample space&lt;/title&gt;
@@ -239,8 +236,9 @@ table.ss td.flash{background:#bfe6e5;transform:scale(1.12)}
   &lt;/div&gt;
  &lt;/div&gt;
  &lt;div class=&quot;card&quot; style=&quot;display:flex;flex-direction:column;justify-content:center;gap:10px&quot;&gt;
-  &lt;p class=&quot;sub&quot; style=&quot;text-align:center&quot;&gt;Sample space diagram: two dice, add the pips&lt;/p&gt;
-  &lt;table class=&quot;ss&quot; id=&quot;ss&quot;&gt;&lt;/table&gt;
+  &lt;button class=&quot;btn ghost&quot; id=&quot;ssShow&quot; style=&quot;align-self:center&quot;&gt;Show the sample space diagram ▶&lt;/button&gt;
+  &lt;div id=&quot;ssWrap&quot; style=&quot;display:none&quot;&gt;&lt;p class=&quot;sub&quot; style=&quot;text-align:center&quot;&gt;Sample space diagram: two dice, add the pips&lt;/p&gt;
+  &lt;table class=&quot;ss&quot; id=&quot;ss&quot;&gt;&lt;/table&gt;&lt;/div&gt;
  &lt;/div&gt;
 &lt;/div&gt;
 &lt;/main&gt;&lt;div class=&quot;say&quot;&gt;&lt;b&gt;SAY IT&lt;br&gt;LIKE THIS&lt;/b&gt;&lt;span id=&quot;say&quot;&gt;x&lt;/span&gt;&lt;/div&gt;
@@ -292,14 +290,16 @@ const Q=[
  {q:&#x27;In how many ways can you get a sum of less than 5?&#x27;,cells:(a,b)=&gt;a+b&lt;5,steps:[&#x27;sum 2: 1 way, sum 3: 2 ways, sum 4: 3 ways&#x27;,&#x27;1 + 2 + 3 = 6, so there are 6 ways.&#x27;]}
 ];
 let qi=0;
-function showQ(){ $(&#x27;#qn&#x27;).textContent=qi+1;$(&#x27;#qt&#x27;).textContent=Q[qi].q;$(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;$$(&#x27;#ss td&#x27;).forEach(t=&gt;t.classList.remove(&#x27;hl&#x27;))}
-function reveal(){const q=Q[qi];let k=0;for(let a=1;a&lt;=6;a++)for(let b=1;b&lt;=6;b++)if(q.cells(a,b)){const t=$(&#x27;#c&#x27;+a+b);setTimeout(()=&gt;t.classList.add(&#x27;hl&#x27;),k++*90)}
+function hideSS(){$(&#x27;#ssWrap&#x27;).style.display=&#x27;none&#x27;;$(&#x27;#ssShow&#x27;).style.display=&#x27;&#x27;}
+function showSS(){$(&#x27;#ssWrap&#x27;).style.display=&#x27;&#x27;;$(&#x27;#ssShow&#x27;).style.display=&#x27;none&#x27;}
+function showQ(){ hideSS();$(&#x27;#qn&#x27;).textContent=qi+1;$(&#x27;#qt&#x27;).textContent=Q[qi].q;$(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;$$(&#x27;#ss td&#x27;).forEach(t=&gt;t.classList.remove(&#x27;hl&#x27;))}
+function reveal(){showSS();const q=Q[qi];let k=0;for(let a=1;a&lt;=6;a++)for(let b=1;b&lt;=6;b++)if(q.cells(a,b)){const t=$(&#x27;#c&#x27;+a+b);setTimeout(()=&gt;t.classList.add(&#x27;hl&#x27;),k++*90)}
  setTimeout(()=&gt;{$(&#x27;#steps&#x27;).innerHTML=q.steps.map(s=&gt;&#x27;&lt;div&gt;&#x27;+s+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);revealSteps($(&#x27;#steps&#x27;),800)},k*90+300)}
 $(&#x27;#qs&#x27;).onclick=reveal;$(&#x27;#qx&#x27;).onclick=()=&gt;{qi=Math.min(Q.length-1,qi+1);showQ()};$(&#x27;#qp&#x27;).onclick=()=&gt;{qi=Math.max(0,qi-1);showQ()};
 function tab(n){$(&#x27;#p1&#x27;).style.display=n==1?&#x27;&#x27;:&#x27;none&#x27;;$(&#x27;#p2&#x27;).style.display=n==2?&#x27;&#x27;:&#x27;none&#x27;;$(&#x27;#tExp&#x27;).className=n==1?&#x27;btn&#x27;:&#x27;btn ghost&#x27;;$(&#x27;#tQ&#x27;).className=n==2?&#x27;btn&#x27;:&#x27;btn ghost&#x27;;
- $$(&#x27;#ss td&#x27;).forEach(t=&gt;t.classList.remove(&#x27;hl&#x27;));
+ $$(&#x27;#ss td&#x27;).forEach(t=&gt;t.classList.remove(&#x27;hl&#x27;));hideSS();
  $(&#x27;#say&#x27;).innerHTML=n==1?&#x27;“I predict ___, because ___.”  ·  “The most probable outcome is ___.”&#x27;:&#x27;“There are ___ ways to get ___, because ___.”&#x27;; if(n==2)showQ()}
-$(&#x27;#tExp&#x27;).onclick=()=&gt;tab(1);$(&#x27;#tQ&#x27;).onclick=()=&gt;tab(2);
+$(&#x27;#ssShow&#x27;).onclick=showSS;$(&#x27;#tExp&#x27;).onclick=()=&gt;tab(1);$(&#x27;#tQ&#x27;).onclick=()=&gt;tab(2);
 tab(1);
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Two dice: which sum wins?"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (the timer in the bar is set to 15:00, click it to start). 1. Predict: which sum comes up most often? Write it on your whiteboard. 2. Roll once, then 10 times, then 100 times. Who was right? 3. Part 2: write each answer on your whiteboard first. 4. Press → inside the activity to colour the cells. 5. Count the coloured cells out loud. When you are done, click ▶ in the bar to go on (arrow keys work inside the activity while you are in it).</div>
@@ -336,7 +336,7 @@ const slides=[...stage.querySelectorAll('section.slide')];
 let S=0,K=0;
 const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
 function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
-function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function fit(){const sc=Math.min(innerWidth/1280,(innerHeight-58)/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
 function render(){
   slides.forEach((s,i)=>s.classList.toggle('on',i===S));
   const g=groups(slides[S]);
@@ -400,7 +400,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
   else if(e.key==='p')document.getElementById('bpen').click();
   else if(e.key==='Escape'){ov.classList.remove('on');}});
 stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
-let hideT;addEventListener('mousemove',()=>{bar.classList.remove('dim');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.add('dim'),3000);});
+
 // slides may set a timer: data-timer="15"
 const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
 addEventListener('resize',fit);fit();
