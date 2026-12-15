@@ -14,11 +14,19 @@ js = open(os.path.join(ROOT, 'kit/lesson.js'), encoding='utf-8').read()
 plan_path = a.seating or (os.path.join(ROOT, meta['plan']) if meta.get('plan') else None)
 plan = f'<img src="{plan_path}" alt="Seating plan">' if plan_path else ''
 body = body.replace('{{SEATING}}', plan)
+import re as _re
+def _scale(body):
+    # TYPE SCALE: inline font sizes below 28px are dropped so the kit scale applies everywhere
+    def f(m):
+        v=float(m.group(1));return '' if v<28 else m.group(0)
+    return _re.sub(r'font-size:\s*([0-9.]+)px;?',f,body)
+
 def img(m):
     p = m.group(1)
     p = p if os.path.isabs(p) else os.path.join(ROOT, p)
     ext = os.path.splitext(p)[1][1:].lower().replace('jpg', 'jpeg')
     return 'src="data:image/%s;base64,%s"' % (ext, base64.b64encode(open(p, 'rb').read()).decode())
+body = _scale(body)
 body = re.sub(r'src="((?!data:|http)[^"]+\.(?:png|jpe?g|svg))"', img, body)
 def emb(m):
     p = os.path.join(ROOT, m.group(1))
