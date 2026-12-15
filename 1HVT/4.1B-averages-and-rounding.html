@@ -209,4 +209,11 @@ $('#show').onclick=show; $('#next').onclick=()=>go(qi+1); $('#prev').onclick=()=
 $('#boards').onclick=()=>{let n=3;const v=$('#viz'),keep=v.innerHTML;v.innerHTML='<div class="boards">3</div>';const iv=setInterval(()=>{n--; if(n>0)v.querySelector('.boards').textContent=n; else {clearInterval(iv);v.querySelector('.boards').textContent='Boards up!';setTimeout(()=>{v.innerHTML=keep;},1400)}},800)};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();stage>1?go(qi+1):show()} if(e.key==='ArrowLeft'||e.key==='PageUp')go(qi-1)});
 render();
-</script></body></html>
+</script><script>/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow='hidden';
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z<1?(Math.floor(z*1000)/1000):'';requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener('resize',later);addEventListener('load',fit);new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!(m[i].target===b&&m[i].attributeName==='style')){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+</script>
+</body></html>

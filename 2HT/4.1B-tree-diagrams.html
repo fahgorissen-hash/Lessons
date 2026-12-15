@@ -145,4 +145,11 @@ $('#extra').onclick=()=>{const c=C[ci],P=paths(c);P.forEach((p,k)=>{const e=$('#
  $('#steps').innerHTML=c.extra.steps.map(x=>'<div>'+x+'</div>').join('');revealSteps($('#steps'),800)};
 document.addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();phase<2?$('#go').click():pick(Math.min(C.length-1,ci+1))}if(['ArrowLeft','PageUp'].includes(e.key))pick(Math.max(0,ci-1))});
 pick(0);
-</script></body></html>
+</script><script>/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow='hidden';
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z<1?(Math.floor(z*1000)/1000):'';requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener('resize',later);addEventListener('load',fit);new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!(m[i].target===b&&m[i].attributeName==='style')){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+</script>
+</body></html>
