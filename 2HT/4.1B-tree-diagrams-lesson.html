@@ -50,7 +50,7 @@ iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;b
 #bar.dim{opacity:0}
 #bar.dim:hover{opacity:1}
 section.slide .notes{display:none}
-#bar button,#bar a{font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+#bar button,#bar a{white-space:nowrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
 #bar button.on{background:var(--navy);color:#fff}
 #pos{color:var(--muted);padding:0 8px;min-width:150px;text-align:center}
 #timer{font-variant-numeric:tabular-nums;min-width:70px}
@@ -277,7 +277,7 @@ function draw(grow){
  // leaf outcomes
  let ends=&#x27;&#x27;;P.forEach((p,k)=&gt;{ends+=`&lt;text class=&quot;end&quot; id=&quot;e${k}&quot; x=&quot;${W-10}&quot; y=&quot;${y(k)+8}&quot; text-anchor=&quot;end&quot; font-size=&quot;22&quot; fill=&quot;#6B6E96&quot; style=&quot;opacity:0;transition:opacity .3s&quot;&gt;${k+1}. ${c.short?p.join(&#x27;&#x27;):p.join(&#x27;, &#x27;)}&lt;/text&gt;`});
  s+=lines+labels+ends+&#x27;&lt;/svg&gt;&#x27;;$(&#x27;#tree&#x27;).innerHTML=s;
- if(!grow){$$(&#x27;#tree .br&#x27;).forEach(l=&gt;l.style.opacity=.12);$$(&#x27;#tree .lb&#x27;).forEach(l=&gt;l.style.opacity=0);return}
+ if(!grow){$$(&#x27;#tree .br&#x27;).forEach(l=&gt;l.style.opacity=0);$$(&#x27;#tree .lb&#x27;).forEach(l=&gt;l.style.opacity=0);return}
  let t=200;for(let L=0;L&lt;depth;L++){tm.push(setTimeout(()=&gt;{$$(&#x27;#tree .br.L&#x27;+L).forEach(l=&gt;l.style.strokeDashoffset=0)},t));tm.push(setTimeout(()=&gt;{$$(&#x27;#tree .lb.L&#x27;+L).forEach(l=&gt;l.style.opacity=1)},t+500));t+=1100}
  P.forEach((p,k)=&gt;tm.push(setTimeout(()=&gt;{$(&#x27;#e&#x27;+k).style.opacity=1;$(&#x27;#count&#x27;).textContent=(k+1)+&#x27; ends&#x27;},t+k*280)));
  t+=N*280+300;tm.push(setTimeout(()=&gt;{setPhase(3);$(&#x27;#steps&#x27;).innerHTML=c.steps.map(x=&gt;&#x27;&lt;div&gt;&#x27;+x+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);revealSteps($(&#x27;#steps&#x27;),800);
@@ -316,7 +316,7 @@ pick(0);
   </div>
 </section>
 </div>
-<script>window.LESSON_HOME="../index.html";</script><script>'use strict';
+<script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#2HT";</script><script>'use strict';
 (function(){
 const stage=document.getElementById('stage');
 const slides=[...stage.querySelectorAll('section.slide')];
@@ -343,7 +343,7 @@ function go(d){const g=groups(slides[S]).length;
 function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
 // bar
 const bar=document.createElement('div');bar.id='bar';
-bar.innerHTML=`<button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
+bar.innerHTML=`<a id="bhome" href="${window.LESSON_HOME||'../index.html'}" title="All lessons">⌂ All lessons</a><button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
 <button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="timer" title="Click: start/pause · right-click: set minutes">15:00</button><button id="bfs">Full screen</button>`;
 document.body.appendChild(bar);
 const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);

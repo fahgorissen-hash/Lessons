@@ -50,7 +50,7 @@ iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;b
 #bar.dim{opacity:0}
 #bar.dim:hover{opacity:1}
 section.slide .notes{display:none}
-#bar button,#bar a{font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+#bar button,#bar a{white-space:nowrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
 #bar button.on{background:var(--navy);color:#fff}
 #pos{color:var(--muted);padding:0 8px;min-width:150px;text-align:center}
 #timer{font-variant-numeric:tabular-nums;min-width:70px}
@@ -194,6 +194,7 @@ table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;back
 #viz{background:var(--card);border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px;min-height:420px;position:relative}
 .box{border:3px solid var(--navy);border-radius:16px;background:#fff;padding:8px 8px 4px;display:flex;flex-direction:column;align-items:center;transition:all .5s}
 .box .slots{display:grid;gap:4px}
+.box.hid{visibility:hidden}
 .slot{width:40px;height:40px;border-radius:50%;border:2px dashed #c9c8df;display:flex;align-items:center;justify-content:center;font-size:24px}
 .slot.full{border:2px solid transparent;background:#E7E6F6;animation:pop .35s}
 @keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
@@ -270,7 +271,7 @@ function render(){
   $(&#x27;#qtext&#x27;).innerHTML=&#x27;&lt;span class=&quot;qnum&quot;&gt;&#x27;+(qi+1)+&#x27;&lt;/span&gt;&#x27;+q.q; $(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;
   $(&#x27;#vUp&#x27;).className=&#x27;&#x27;;$(&#x27;#vDown&#x27;).className=&#x27;&#x27;;
   const nb=Math.ceil(q.n/q.c), cols=q.c&lt;=3?q.c:(q.c==4?2:3);
-  let h=&#x27;&#x27;;for(let b=0;b&lt;nb;b++){h+=`&lt;div class=&quot;box&quot; id=&quot;b${b}&quot;&gt;&lt;div class=&quot;slots&quot; style=&quot;grid-template-columns:repeat(${cols},40px)&quot;&gt;`;
+  let h=&#x27;&#x27;;for(let b=0;b&lt;nb;b++){h+=`&lt;div class=&quot;box hid&quot; id=&quot;b${b}&quot;&gt;&lt;div class=&quot;slots&quot; style=&quot;grid-template-columns:repeat(${cols},40px)&quot;&gt;`;
     for(let s=0;s&lt;q.c;s++)h+=`&lt;div class=&quot;slot&quot; id=&quot;s${b*q.c+s}&quot;&gt;&lt;/div&gt;`;h+=`&lt;/div&gt;&lt;div class=&quot;lab&quot;&gt;${q.box} ${b+1}&lt;/div&gt;&lt;/div&gt;`}
   h+=`&lt;div class=&quot;tag&quot; id=&quot;tag&quot;&gt;&lt;/div&gt;`;
   $(&#x27;#viz&#x27;).innerHTML=h;
@@ -278,7 +279,7 @@ function render(){
 }
 function show(){
   if(stage)return; stage=1; const q=Q[qi], nb=Math.ceil(q.n/q.c), dt=Math.max(60,1800/q.n);
-  for(let k=0;k&lt;q.n;k++) timers.push(setTimeout(()=&gt;{const s=$(&#x27;#s&#x27;+k);s.classList.add(&#x27;full&#x27;);s.textContent=q.icon},k*dt));
+  for(let k=0;k&lt;q.n;k++) timers.push(setTimeout(()=&gt;{const s=$(&#x27;#s&#x27;+k);$(&#x27;#b&#x27;+Math.floor(k/q.c)).classList.remove(&#x27;hid&#x27;);s.classList.add(&#x27;full&#x27;);s.textContent=q.icon},k*dt));
   const T=q.n*dt+400;
   timers.push(setTimeout(()=&gt;{
     const last=$(&#x27;#b&#x27;+(nb-1)); if(q.n%q.c){last.classList.add(&#x27;part&#x27;); last.classList.add(q.up?&#x27;need&#x27;:&#x27;cross&#x27;)}
@@ -319,7 +320,7 @@ render();
   </div>
 </section>
 </div>
-<script>window.LESSON_HOME="../index.html";</script><script>'use strict';
+<script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#1HVT";</script><script>'use strict';
 (function(){
 const stage=document.getElementById('stage');
 const slides=[...stage.querySelectorAll('section.slide')];
@@ -346,7 +347,7 @@ function go(d){const g=groups(slides[S]).length;
 function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
 // bar
 const bar=document.createElement('div');bar.id='bar';
-bar.innerHTML=`<button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
+bar.innerHTML=`<a id="bhome" href="${window.LESSON_HOME||'../index.html'}" title="All lessons">⌂ All lessons</a><button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
 <button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="timer" title="Click: start/pause · right-click: set minutes">15:00</button><button id="bfs">Full screen</button>`;
 document.body.appendChild(bar);
 const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);

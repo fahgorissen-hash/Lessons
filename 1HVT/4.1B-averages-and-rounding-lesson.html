@@ -50,7 +50,7 @@ iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;b
 #bar.dim{opacity:0}
 #bar.dim:hover{opacity:1}
 section.slide .notes{display:none}
-#bar button,#bar a{font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+#bar button,#bar a{white-space:nowrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
 #bar button.on{background:var(--navy);color:#fff}
 #pos{color:var(--muted);padding:0 8px;min-width:150px;text-align:center}
 #timer{font-variant-numeric:tabular-nums;min-width:70px}
@@ -325,7 +325,7 @@ function drawTowers(data,level){
   for(let k=0;k&lt;=max;k++){s+=`&lt;line x1=&quot;40&quot; x2=&quot;${W-20}&quot; y1=&quot;${base-k*u}&quot; y2=&quot;${base-k*u}&quot; stroke=&quot;#e4e3f0&quot;/&gt;`; s+=`&lt;text x=&quot;30&quot; y=&quot;${base-k*u+7}&quot; font-size=&quot;20&quot; text-anchor=&quot;end&quot; fill=&quot;#6B6E96&quot;&gt;${k}&lt;/text&gt;`}
   s+=`&lt;line x1=&quot;40&quot; x2=&quot;${W-20}&quot; y1=&quot;${base}&quot; y2=&quot;${base}&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;3&quot;/&gt;`;
   data.forEach((v,i)=&gt;{const x=40+gap+i*(bw+gap);
-    for(let b=0;b&lt;v;b++){s+=`&lt;rect class=&quot;blk&quot; data-i=&quot;${i}&quot; data-b=&quot;${b}&quot; x=&quot;${x}&quot; y=&quot;${base-(b+1)*u+2}&quot; width=&quot;${bw}&quot; height=&quot;${u-4}&quot; rx=&quot;5&quot; fill=&quot;${b&lt;Math.floor(mean)?&#x27;#3C4090&#x27;:&#x27;#8f93d6&#x27;}&quot;/&gt;`}
+    for(let b=0;b&lt;v;b++){s+=`&lt;rect class=&quot;blk&quot; data-i=&quot;${i}&quot; data-b=&quot;${b}&quot; x=&quot;${x}&quot; y=&quot;${base-(b+1)*u+2}&quot; width=&quot;${bw}&quot; height=&quot;${u-4}&quot; rx=&quot;5&quot; fill=&quot;#3C4090&quot;/&gt;`}
     s+=`&lt;text x=&quot;${x+bw/2}&quot; y=&quot;${base+30}&quot; font-size=&quot;24&quot; text-anchor=&quot;middle&quot; font-weight=&quot;700&quot; fill=&quot;#26285E&quot;&gt;${v}&lt;/text&gt;`});
   s+=`&lt;g id=&quot;meanline&quot; style=&quot;opacity:0;transition:opacity .6s&quot;&gt;&lt;line x1=&quot;40&quot; x2=&quot;${W-20}&quot; y1=&quot;${base-mean*u}&quot; y2=&quot;${base-mean*u}&quot; stroke=&quot;#D62828&quot; stroke-width=&quot;4&quot; stroke-dasharray=&quot;12 8&quot;/&gt;&lt;text x=&quot;46&quot; y=&quot;${base-mean*u-12}&quot; text-anchor=&quot;start&quot; font-size=&quot;26&quot; font-weight=&quot;700&quot; fill=&quot;#D62828&quot;&gt;average ${(+mean.toFixed(3)).toString()}${Number.isInteger(mean)?&#x27;&#x27;:&#x27;…&#x27;}&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;`;
   $(&#x27;#viz&#x27;).innerHTML=s;
@@ -366,6 +366,7 @@ function drawRound(q,phase){
     const c = pv===p?&#x27;rd&#x27;:(pv===p-1?&#x27;nx&#x27;:&#x27;&#x27;);
     html+=`&lt;span class=&quot;${phase?c:&#x27;&#x27;}&quot;&gt;${ch}&lt;/span&gt;`;}
   $(&#x27;#extra&#x27;).innerHTML=&#x27;&lt;div class=&quot;card digits&quot;&gt;&#x27;+html+&#x27;&lt;/div&gt;&#x27;;
+  if(!phase){$(&#x27;#viz&#x27;).innerHTML=&#x27;&#x27;;return;}
   const nd=Math.floor(Math.round(Math.abs(x)/Math.pow(10,p-1)*1e6)/1e6)%10;
   const W=600,H=420,L=50,R=550,Y=230;
   const scale=v=&gt;L+(v-lo)/(hi-lo)*(R-L);
@@ -441,7 +442,7 @@ render();
   </div>
 </section>
 </div>
-<script>window.LESSON_HOME="../index.html";</script><script>'use strict';
+<script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#1HVT";</script><script>'use strict';
 (function(){
 const stage=document.getElementById('stage');
 const slides=[...stage.querySelectorAll('section.slide')];
@@ -468,7 +469,7 @@ function go(d){const g=groups(slides[S]).length;
 function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
 // bar
 const bar=document.createElement('div');bar.id='bar';
-bar.innerHTML=`<button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
+bar.innerHTML=`<a id="bhome" href="${window.LESSON_HOME||'../index.html'}" title="All lessons">⌂ All lessons</a><button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
 <button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="timer" title="Click: start/pause · right-click: set minutes">15:00</button><button id="bfs">Full screen</button>`;
 document.body.appendChild(bar);
 const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);
