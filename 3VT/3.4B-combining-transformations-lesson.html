@@ -240,8 +240,9 @@ select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2p
 .tcard .lbl{display:inline}
 .tcard input[type=range]{display:block;margin-top:6px}
 .steps .show{line-height:1.2}
+.hbtn.tb{padding:6px 12px;min-width:40px}
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header class=&quot;top&quot;&gt;&lt;h1&gt;The transformation machine&lt;/h1&gt;&lt;span class=&quot;cls&quot;&gt;3VT · 3.4 B&lt;/span&gt;
-&lt;div class=&quot;timer&quot; data-min=&quot;15&quot;&gt;&lt;svg viewBox=&quot;0 0 40 40&quot;&gt;&lt;circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,.25)&quot; stroke-width=&quot;5&quot;/&gt;&lt;circle class=&quot;a&quot; cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(-90 20 20)&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;t&quot;&gt;15:00&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;timer&quot; data-min=&quot;10&quot;&gt;&lt;svg viewBox=&quot;0 0 40 40&quot;&gt;&lt;circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,.25)&quot; stroke-width=&quot;5&quot;/&gt;&lt;circle class=&quot;a&quot; cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(-90 20 20)&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;t&quot;&gt;10:00&lt;/span&gt;&lt;/div&gt;&lt;button class=&quot;hbtn tb&quot; data-d=&quot;-1&quot; title=&quot;One minute less&quot;&gt;−&lt;/button&gt;&lt;button class=&quot;hbtn tb&quot; data-d=&quot;1&quot; title=&quot;One minute more&quot;&gt;+&lt;/button&gt;&lt;button class=&quot;hbtn tb&quot; data-d=&quot;0&quot; title=&quot;Reset&quot;&gt;R&lt;/button&gt;
 &lt;button class=&quot;hbtn&quot; data-fs&gt;⛶ Full screen&lt;/button&gt;&lt;/header&gt;
 &lt;main&gt;
 &lt;div class=&quot;row&quot; style=&quot;justify-content:space-between&quot;&gt;&lt;div class=&quot;tabs&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;m1&quot;&gt;1 · Does the order matter?&lt;/button&gt;&lt;button class=&quot;btn ghost&quot; id=&quot;m2&quot;&gt;2 · Find the transformation&lt;/button&gt;&lt;/div&gt;
@@ -273,7 +274,8 @@ select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2p
   function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=&gt;{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
   el.addEventListener(&#x27;click&#x27;,e=&gt;{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
   el.addEventListener(&#x27;contextmenu&#x27;,e=&gt;{e.preventDefault();left=total;run=false;draw()});
-  el.title=&#x27;Click: start / pause. Right-click: reset to &#x27;+(total/60)+&#x27; minutes.&#x27;;
+  el.title=&#x27;Click: start / pause.&#x27;;
+  document.querySelectorAll(&#x27;.tb&#x27;).forEach(b=&gt;b.onclick=()=&gt;{const d=+b.dataset.d;if(!d){left=total=(+el.dataset.min||10)*60;run=false;}else{left=Math.max(0,left+60*d);total=Math.max(total,left);}draw();});
   draw();
 })();
 document.querySelectorAll(&#x27;[data-fs]&#x27;).forEach(b=&gt;b.addEventListener(&#x27;click&#x27;,()=&gt;{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
@@ -442,7 +444,7 @@ function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
 // bar
 const bar=document.createElement('div');bar.id='bar';
 bar.innerHTML=`<a id="bhome" href="${window.LESSON_HOME||'../index.html'}" title="All lessons">⌂ All lessons</a><button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
-<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="timer" title="Click: start/pause · right-click: set minutes">15:00</button><button id="bfs">Full screen</button>`;
+<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="tminus" title="One minute less">−</button><button id="timer" title="Click: start / pause">10:00</button><button id="tplus" title="One minute more">+</button><button id="treset" title="Reset the timer">R</button><button id="bfs">Full screen</button>`;
 document.body.appendChild(bar);
 const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);
 const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
@@ -453,12 +455,17 @@ function overview(){ov.innerHTML=`<h2>${document.title} · <a href="${window.LES
   ov.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{jump(+t.dataset.i);ov.classList.remove('on');});}
 document.getElementById('bov').onclick=()=>{overview();ov.classList.toggle('on');};
 // timer
-let tLeft=15*60,tRun=null;const tb=document.getElementById('timer');
+let tLeft=10*60,tRun=null;const tb=document.getElementById('timer');
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function tShow(){tb.textContent=fmt(tLeft);tb.classList.toggle('low',tLeft<=60);tb.classList.toggle('on',!!tRun);}
 tb.onclick=()=>{if(tRun){clearInterval(tRun);tRun=null;}else{tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);if(!tLeft){clearInterval(tRun);tRun=null;}tShow();},1000);}tShow();};
 tb.oncontextmenu=e=>{e.preventDefault();const m=prompt('Minutes?',String(Math.round(tLeft/60)||15));if(m&&+m>0){clearInterval(tRun);tRun=null;tLeft=Math.round(+m*60);tShow();}};
 function setTimer(min){clearInterval(tRun);tRun=null;tLeft=min*60;tShow();}
+// TIMER RULE (Frank 15 Dec): 6 minutes on slide 1, 10 minutes on every other slide; − / + one minute, R = reset to the slide's default
+const tDefault=()=>S===0?6:10;
+document.getElementById('tminus').onclick=()=>{tLeft=Math.max(0,tLeft-60);tShow();};
+document.getElementById('tplus').onclick=()=>{tLeft+=60;tShow();};
+document.getElementById('treset').onclick=()=>setTimer(tDefault());
 // pen
 const pen=document.createElement('canvas');pen.id='pen';document.body.appendChild(pen);
 const pt=document.createElement('div');pt.id='pentools';
@@ -487,7 +494,7 @@ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,text
 stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
 
 // slides may set a timer: data-timer="15"
-const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
+const obs=()=>{if(!tRun)setTimer(tDefault());};
 addEventListener('resize',fit);fit();
 const h=parseInt(location.hash.slice(1));if(h)S=Math.min(slides.length,h)-1;
 render();obs();
