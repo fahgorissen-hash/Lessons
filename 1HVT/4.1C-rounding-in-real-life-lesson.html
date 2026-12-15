@@ -297,7 +297,14 @@ function show(){
 $(&#x27;#show&#x27;).onclick=show;$(&#x27;#next&#x27;).onclick=()=&gt;go(qi+1);$(&#x27;#prev&#x27;).onclick=()=&gt;go(qi-1);
 document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if([&#x27;ArrowRight&#x27;,&#x27; &#x27;,&#x27;PageDown&#x27;].includes(e.key)){e.preventDefault();stage?go(qi+1):show()}if([&#x27;ArrowLeft&#x27;,&#x27;PageUp&#x27;].includes(e.key))go(qi-1)});
 render();
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Up or down? Six real-life problems"></iframe>
+&lt;/script&gt;&lt;script&gt;/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow=&#x27;hidden&#x27;;
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z&lt;1?(Math.floor(z*1000)/1000):&#x27;&#x27;;requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit);new MutationObserver(function(m){for(var i=0;i&lt;m.length;i++){if(!(m[i].target===b&amp;&amp;m[i].attributeName===&#x27;style&#x27;)){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;" title="Up or down? Six real-life problems"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (the timer in the bar is set to 15:00, click it to start). 1. Read the problem out loud. 2. Write the division on your whiteboard. 3. Thumbs up = round up, thumbs down = round down. 4. Press → inside the activity to see what happens and the steps. 5. One student explains with SAY IT. When you are done, click ▶ in the bar to go on (arrow keys work inside the activity while you are in it).</div>
 </section>
 <section class="slide" data-title="Let's begin! Homework"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Rounding in real life</div>

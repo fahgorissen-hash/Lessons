@@ -516,7 +516,14 @@ function niceStep(r){const c=[1,2,5,10,20,25,50,100,200,250,500,1000];return c.f
 
 function render(){qline();if(tab===1)r1();if(tab===2)r2();if(tab===3)r3();if(tab===4)r4();if(tab===5)r5()}
 render();$(&#x27;#v&#x27;).focus();
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Class survey: our example question"></iframe>
+&lt;/script&gt;&lt;script&gt;/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow=&#x27;hidden&#x27;;
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z&lt;1?(Math.floor(z*1000)/1000):&#x27;&#x27;;requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit);new MutationObserver(function(m){for(var i=0;i&lt;m.length;i++){if(!(m[i].target===b&amp;&amp;m[i].attributeName===&#x27;style&#x27;)){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;" title="Class survey: our example question"></iframe>
   <div class="notes">SHARED ACTIVITY, max 5 minutes (the timer in the bar is set to 5:00, click it to start). About 5 minutes. Use tab 1 “Collect”: type the answers the class calls out and press Enter. Cross out an answer that breaks the rule (click it). The answers stay in this browser for lessons 2 and 3 (same computer, same browser, and use this online lesson both times); on another computer, click “Load example data”. When you are done, click ▶ in the bar to go on (arrow keys work inside the activity while you are in it).</div>
 </section>
 <section class="slide navy" data-title="Checkpoint 1: Question and measuring rule"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3HT · PO statistics · lesson 1</div>

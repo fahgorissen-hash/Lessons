@@ -301,7 +301,14 @@ function tab(n){$(&#x27;#p1&#x27;).style.display=n==1?&#x27;&#x27;:&#x27;none&#x
  $(&#x27;#say&#x27;).innerHTML=n==1?&#x27;“I predict ___, because ___.”  ·  “The most probable outcome is ___.”&#x27;:&#x27;“There are ___ ways to get ___, because ___.”&#x27;; if(n==2)showQ()}
 $(&#x27;#ssShow&#x27;).onclick=showSS;$(&#x27;#tExp&#x27;).onclick=()=&gt;tab(1);$(&#x27;#tQ&#x27;).onclick=()=&gt;tab(2);
 tab(1);
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Two dice: which sum wins?"></iframe>
+&lt;/script&gt;&lt;script&gt;/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow=&#x27;hidden&#x27;;
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z&lt;1?(Math.floor(z*1000)/1000):&#x27;&#x27;;requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit);new MutationObserver(function(m){for(var i=0;i&lt;m.length;i++){if(!(m[i].target===b&amp;&amp;m[i].attributeName===&#x27;style&#x27;)){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;" title="Two dice: which sum wins?"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (the timer in the bar is set to 15:00, click it to start). 1. Predict: which sum comes up most often? Write it on your whiteboard. 2. Roll once, then 10 times, then 100 times. Who was right? 3. Part 2: write each answer on your whiteboard first. 4. Press → inside the activity to colour the cells. 5. Count the coloured cells out loud. When you are done, click ▶ in the bar to go on (arrow keys work inside the activity while you are in it).</div>
 </section>
 <section class="slide" data-title="Let's begin! Homework"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 2HT · Sample space</div>

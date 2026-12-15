@@ -342,7 +342,14 @@ $(&#x27;#fsel&#x27;).onchange=()=&gt;{fi=+$(&#x27;#fsel&#x27;).value;update()};
 $(&#x27;#m1&#x27;).onclick=()=&gt;setMode(1);$(&#x27;#m2&#x27;).onclick=()=&gt;setMode(2);
 window.addEventListener(&#x27;resize&#x27;,()=&gt;update());
 setMode(1);
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="The transformation machine"></iframe>
+&lt;/script&gt;&lt;script&gt;/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow=&#x27;hidden&#x27;;
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z&lt;1?(Math.floor(z*1000)/1000):&#x27;&#x27;;requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit);new MutationObserver(function(m){for(var i=0;i&lt;m.length;i++){if(!(m[i].target===b&amp;&amp;m[i].attributeName===&#x27;style&#x27;)){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;" title="The transformation machine"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (the timer in the bar is set to 15:00, click it to start). 1. Part 1: choose f and two steps. Everyone writes h(x) on a whiteboard first. 2. Press Run: the graph morphs f → g → h. Check the arrow chain. 3. Press ⇄ and “Show both orders”: same graph or not? 4. Part 2: set the sliders until your graph hits the red dashed target. 5. Write the transformations in full sentences. When you are done, click ▶ in the bar to go on (arrow keys work inside the activity while you are in it).</div>
 </section>
 <section class="slide " data-title="Study guide: homework"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 3VT · Combining transformations</div>
