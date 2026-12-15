@@ -136,7 +136,7 @@ function drawTowers(data,level){
   for(let k=0;k<=max;k++){s+=`<line x1="40" x2="${W-20}" y1="${base-k*u}" y2="${base-k*u}" stroke="#e4e3f0"/>`; s+=`<text x="30" y="${base-k*u+7}" font-size="20" text-anchor="end" fill="#6B6E96">${k}</text>`}
   s+=`<line x1="40" x2="${W-20}" y1="${base}" y2="${base}" stroke="#26285E" stroke-width="3"/>`;
   data.forEach((v,i)=>{const x=40+gap+i*(bw+gap);
-    for(let b=0;b<v;b++){s+=`<rect class="blk" data-i="${i}" data-b="${b}" x="${x}" y="${base-(b+1)*u+2}" width="${bw}" height="${u-4}" rx="5" fill="${b<Math.floor(mean)?'#3C4090':'#8f93d6'}"/>`}
+    for(let b=0;b<v;b++){s+=`<rect class="blk" data-i="${i}" data-b="${b}" x="${x}" y="${base-(b+1)*u+2}" width="${bw}" height="${u-4}" rx="5" fill="#3C4090"/>`}
     s+=`<text x="${x+bw/2}" y="${base+30}" font-size="24" text-anchor="middle" font-weight="700" fill="#26285E">${v}</text>`});
   s+=`<g id="meanline" style="opacity:0;transition:opacity .6s"><line x1="40" x2="${W-20}" y1="${base-mean*u}" y2="${base-mean*u}" stroke="#D62828" stroke-width="4" stroke-dasharray="12 8"/><text x="46" y="${base-mean*u-12}" text-anchor="start" font-size="26" font-weight="700" fill="#D62828">average ${(+mean.toFixed(3)).toString()}${Number.isInteger(mean)?'':'…'}</text></g></svg>`;
   $('#viz').innerHTML=s;
@@ -177,6 +177,7 @@ function drawRound(q,phase){
     const c = pv===p?'rd':(pv===p-1?'nx':'');
     html+=`<span class="${phase?c:''}">${ch}</span>`;}
   $('#extra').innerHTML='<div class="card digits">'+html+'</div>';
+  if(!phase){$('#viz').innerHTML='';return;}
   const nd=Math.floor(Math.round(Math.abs(x)/Math.pow(10,p-1)*1e6)/1e6)%10;
   const W=600,H=420,L=50,R=550,Y=230;
   const scale=v=>L+(v-lo)/(hi-lo)*(R-L);
