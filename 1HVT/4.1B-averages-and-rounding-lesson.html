@@ -402,7 +402,14 @@ $(&#x27;#show&#x27;).onclick=show; $(&#x27;#next&#x27;).onclick=()=&gt;go(qi+1);
 $(&#x27;#boards&#x27;).onclick=()=&gt;{let n=3;const v=$(&#x27;#viz&#x27;),keep=v.innerHTML;v.innerHTML=&#x27;&lt;div class=&quot;boards&quot;&gt;3&lt;/div&gt;&#x27;;const iv=setInterval(()=&gt;{n--; if(n&gt;0)v.querySelector(&#x27;.boards&#x27;).textContent=n; else {clearInterval(iv);v.querySelector(&#x27;.boards&#x27;).textContent=&#x27;Boards up!&#x27;;setTimeout(()=&gt;{v.innerHTML=keep;},1400)}},800)};
 document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;||e.key===&#x27; &#x27;||e.key===&#x27;PageDown&#x27;){e.preventDefault();stage&gt;1?go(qi+1):show()} if(e.key===&#x27;ArrowLeft&#x27;||e.key===&#x27;PageUp&#x27;)go(qi-1)});
 render();
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Show me: averages and rounding"></iframe>
+&lt;/script&gt;&lt;script&gt;/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow=&#x27;hidden&#x27;;
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z&lt;1?(Math.floor(z*1000)/1000):&#x27;&#x27;;requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit);new MutationObserver(function(m){for(var i=0;i&lt;m.length;i++){if(!(m[i].target===b&amp;&amp;m[i].attributeName===&#x27;style&#x27;)){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;" title="Show me: averages and rounding"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (timer in the bar is set to 15:00, click it to start). 1. Read the question out loud. 2. Everyone writes the answer on the whiteboard. 3. Press "Boards up! 3-2-1". 4. Press → inside the activity to see the answer step by step. 5. Wrong? Fix it in green. When done, click ▶ in the bar below to go on (arrow keys work inside the activity while you are in it).</div>
 </section>
 

@@ -338,4 +338,11 @@ function niceStep(r){const c=[1,2,5,10,20,25,50,100,200,250,500,1000];return c.f
 
 function render(){qline();if(tab===1)r1();if(tab===2)r2();if(tab===3)r3();if(tab===4)r4();if(tab===5)r5()}
 render();$('#v').focus();
-</script></body></html>
+</script><script>/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow='hidden';
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z<1?(Math.floor(z*1000)/1000):'';requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener('resize',later);addEventListener('load',fit);new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!(m[i].target===b&&m[i].attributeName==='style')){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+</script>
+</body></html>

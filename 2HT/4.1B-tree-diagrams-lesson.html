@@ -288,7 +288,14 @@ $(&#x27;#extra&#x27;).onclick=()=&gt;{const c=C[ci],P=paths(c);P.forEach((p,k)=&
  $(&#x27;#steps&#x27;).innerHTML=c.extra.steps.map(x=&gt;&#x27;&lt;div&gt;&#x27;+x+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);revealSteps($(&#x27;#steps&#x27;),800)};
 document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if([&#x27;ArrowRight&#x27;,&#x27; &#x27;,&#x27;PageDown&#x27;].includes(e.key)){e.preventDefault();phase&lt;2?$(&#x27;#go&#x27;).click():pick(Math.min(C.length-1,ci+1))}if([&#x27;ArrowLeft&#x27;,&#x27;PageUp&#x27;].includes(e.key))pick(Math.max(0,ci-1))});
 pick(0);
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Predict, observe, explain: grow the tree"></iframe>
+&lt;/script&gt;&lt;script&gt;/* fit: never scroll, scale the whole activity to the window */
+(function(){var b=document.body,busy=0;document.documentElement.style.overflow=&#x27;hidden&#x27;;
+function fit(){if(busy)return;busy=1;b.style.zoom=1;var h=document.documentElement.scrollHeight,w=document.documentElement.scrollWidth;
+var z=Math.min(1,innerHeight/h,innerWidth/w);b.style.zoom=z&lt;1?(Math.floor(z*1000)/1000):&#x27;&#x27;;requestAnimationFrame(function(){busy=0;});}
+var t;function later(){clearTimeout(t);t=setTimeout(fit,30);}
+addEventListener(&#x27;resize&#x27;,later);addEventListener(&#x27;load&#x27;,fit);new MutationObserver(function(m){for(var i=0;i&lt;m.length;i++){if(!(m[i].target===b&amp;&amp;m[i].attributeName===&#x27;style&#x27;)){later();return;}}}).observe(b,{subtree:true,childList:true,attributes:true,characterData:true});fit();})();
+&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;" title="Predict, observe, explain: grow the tree"></iframe>
   <div class="notes">SHARED ACTIVITY, max 15 minutes (the timer in the bar is set to 15:00, click it to start). 1. Read the card out loud. 2. Predict: how many outcomes? Write it on your whiteboard. 3. Press → inside the activity: the tree grows branch by branch. 4. Observe: count the ends. Were you right? 5. Explain with a multiplication. When you are done, click ▶ in the bar to go on (arrow keys work inside the activity while you are in it).</div>
 </section>
 <section class="slide" data-title="Let's begin! Homework"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 2HT · Tree diagrams</div>
