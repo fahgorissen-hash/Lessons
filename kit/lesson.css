@@ -71,6 +71,20 @@ section.slide .notes{display:none}
 #notes{position:fixed;right:12px;bottom:66px;width:420px;max-height:50vh;overflow:auto;background:#fffbe6;border:1px solid #e6d27a;border-radius:10px;padding:14px 16px;z-index:55;display:none;font-size:16px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #notes.on{display:block}
 #notes h3{margin:0 0 6px;font-size:15px;color:#7a6400;text-transform:uppercase;letter-spacing:1px}
-.plan img{max-width:100%;max-height:330px;border:1px solid var(--line)}
+.plan img{max-width:100%;max-height:450px;border:1px solid var(--line)}
 @media print{#bar,#pen,#pentools{display:none}}
 table.t.words td{text-align:left}
+.numcards{display:flex;flex-direction:column;gap:10px}
+.nc{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:10px 16px;font-size:22px}
+.nc .n{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+section.tight .mc{margin:6px 0}
+section.tight .mc .q{font-size:21px}
+section.tight .mc .opts{font-size:19px}
+section.tight h1{font-size:32px}
+section.tight .sub{margin-bottom:8px;font-size:21px}
+.side{color:var(--muted);font-size:19px;margin-left:14px}
+.check{font-size:24px;line-height:1.7}
+.check .box{display:inline-block;width:24px;height:24px;border:2px solid var(--navy);border-radius:4px;margin-right:12px;vertical-align:-4px}
+.cp{background:#ffd54a;color:#26285e;font-weight:bold;display:inline-block;padding:4px 16px;border-radius:8px;font-size:22px;margin-bottom:10px}
+td.hl{background:#fff3b0}
+.lit{background:#fff3b0!important}

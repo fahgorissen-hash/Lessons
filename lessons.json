@@ -70,5 +70,68 @@
   "ex": "64",
   "href": "3VT/3.4B-transformation-machine.html",
   "kind": "activity"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.1 C",
+  "title": "Rounding in real life",
+  "ex": "15",
+  "href": "1HVT/4.1C-rounding-in-real-life-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.1 A",
+  "title": "Sample space",
+  "ex": "1",
+  "href": "2HT/4.1A-sample-space-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.1 B",
+  "title": "Tree diagrams",
+  "ex": "8",
+  "href": "2HT/4.1B-tree-diagrams-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.1 C",
+  "title": "Big trees and Venn diagrams",
+  "ex": "17",
+  "href": "2VTb/4.1C-big-trees-and-Venn-diagrams-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 4,
+  "lesson": "PO 1",
+  "title": "Research question and raw data",
+  "ex": "",
+  "href": "3HT/PO-1-research-question-and-raw-data-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 4,
+  "lesson": "PO 2",
+  "title": "Classes and frequency table",
+  "ex": "",
+  "href": "3HT/PO-2-classes-and-frequency-table-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.4 B",
+  "title": "Combining transformations",
+  "ex": "64",
+  "href": "3VT/3.4B-combining-transformations-lesson.html",
+  "kind": "lesson"
  }
 ]
