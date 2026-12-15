@@ -113,3 +113,10 @@ table.words td{padding:4px 14px}
 .pif{display:flex;align-items:center;gap:24px;margin-bottom:14px}
 .pif svg{width:150px;height:auto}
 table.words{width:100%}
+/* Frank's own "Asking for help" slide, copied as in his decks: one slide, 3 columns, no header */
+section.frank-help{background:#f2f2f2;padding:30px 40px 30px 36px}
+section.frank-help>.bar,section.frank-help>.school{display:none}
+ul.fhelp{columns:3;column-gap:34px;margin:0;padding:0 0 0 22px;font-size:28px;line-height:1.2;color:#3a3a3a}
+ul.fhelp li{margin:0 0 8px;break-inside:avoid;list-style:none;position:relative}
+ul.fhelp li::before{content:'';position:absolute;left:-20px;top:.5em;width:7px;height:7px;border-radius:50%;background:#9a9a9a}
+ul.fhelp li.h{font-weight:bold}
