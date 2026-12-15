@@ -1,9 +1,74 @@
 [
-  {"class":"1HVT","chapter":4,"lesson":"4.1 B","title":"Show me: averages and rounding","ex":"10","href":"1HVT/4.1B-averages-and-rounding.html","kind":"activity"},
-  {"class":"1HVT","chapter":4,"lesson":"4.1 C","title":"Round up or round down?","ex":"15","href":"1HVT/4.1C-round-up-or-down.html","kind":"activity"},
-  {"class":"2HT","chapter":4,"lesson":"4.1 A","title":"Two dice: the sample space","ex":"1","href":"2HT/4.1A-sample-space-two-dice.html","kind":"activity"},
-  {"class":"2HT","chapter":4,"lesson":"4.1 B","title":"Predict, observe, explain: tree diagrams","ex":"8","href":"2HT/4.1B-tree-diagrams.html","kind":"activity"},
-  {"class":"2VTb","chapter":4,"lesson":"4.1 C","title":"Venn diagrams: drag and check","ex":"17","href":"2VTb/4.1C-Venn-diagrams.html","kind":"activity"},
-  {"class":"3HT","chapter":4,"lesson":"PO","title":"Live class survey","ex":"","href":"3HT/PO-live-class-survey.html","kind":"activity"},
-  {"class":"3VT","chapter":3,"lesson":"3.4 B","title":"The transformation machine","ex":"64","href":"3VT/3.4B-transformation-machine.html","kind":"activity"}
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.1 B",
+  "title": "Averages and rounding",
+  "ex": "10",
+  "href": "1HVT/4.1B-averages-and-rounding-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.1 B",
+  "title": "Show me: averages and rounding",
+  "ex": "10",
+  "href": "1HVT/4.1B-averages-and-rounding.html",
+  "kind": "activity"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.1 C",
+  "title": "Round up or round down?",
+  "ex": "15",
+  "href": "1HVT/4.1C-round-up-or-down.html",
+  "kind": "activity"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.1 A",
+  "title": "Two dice: the sample space",
+  "ex": "1",
+  "href": "2HT/4.1A-sample-space-two-dice.html",
+  "kind": "activity"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.1 B",
+  "title": "Predict, observe, explain: tree diagrams",
+  "ex": "8",
+  "href": "2HT/4.1B-tree-diagrams.html",
+  "kind": "activity"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.1 C",
+  "title": "Venn diagrams: drag and check",
+  "ex": "17",
+  "href": "2VTb/4.1C-Venn-diagrams.html",
+  "kind": "activity"
+ },
+ {
+  "class": "3HT",
+  "chapter": 4,
+  "lesson": "PO",
+  "title": "Live class survey",
+  "ex": "",
+  "href": "3HT/PO-live-class-survey.html",
+  "kind": "activity"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.4 B",
+  "title": "The transformation machine",
+  "ex": "64",
+  "href": "3VT/3.4B-transformation-machine.html",
+  "kind": "activity"
+ }
 ]

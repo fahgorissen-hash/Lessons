@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1HVT · 4.1 B averages and rounding (10)</title><style>:root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1c1d33;font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
+section.slide{position:absolute;inset:0;display:none;padding:96px 56px 70px}
+section.slide.on{display:block}
+section.slide>.bar{position:absolute;left:0;top:0;right:0;height:72px;background:var(--accent)}
+section.slide.teal>.bar{background:var(--teal)}
+section.slide.navy>.bar{background:var(--navy)}
+section.slide>.foot{position:absolute;left:56px;bottom:16px;font-size:12px;color:var(--muted)}
+section.slide>.school{position:absolute;right:28px;top:14px;height:44px;padding:0 14px;border-radius:8px;background:#fff;color:var(--navy);font-weight:bold;font-size:16px;line-height:1.05;display:flex;align-items:center;text-align:center}
+h1{font-size:36px;margin:0 0 6px}
+.sub{font-size:24px;color:var(--muted);margin:0 0 18px}
+.big{font-size:30px}
+.card{background:var(--card);border-radius:14px;padding:18px 22px}
+.row{display:flex;gap:24px}
+.col{flex:1}
+.title-box{border:2px solid var(--ink);padding:18px 40px;font-size:26px;letter-spacing:3px;text-transform:uppercase;display:inline-block;background:#fff}
+.say{position:absolute;left:56px;right:56px;bottom:46px;height:76px;display:flex;background:var(--card);border-radius:4px}
+.say b{background:var(--accent);color:#fff;width:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;line-height:1.15}
+section.teal .say b{background:var(--teal)}
+.say span{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 22px;font-size:20px}
+table.t{border-collapse:collapse;font-size:22px}
+table.t th,table.t td{border:2px solid var(--navy);padding:6px 16px;text-align:center}
+table.t th{background:var(--navy);color:#fff;font-weight:bold}
+table.t td.hd{background:#eceaf7;font-weight:bold}
+.lines{font-size:25px;line-height:1.55}
+.lines div{white-space:nowrap}
+.mc{display:flex;gap:16px;align-items:flex-start;margin:12px 0}
+.mc .n{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;flex:none}
+section.teal .mc .n{background:var(--teal)}
+.mc .q{font-size:23px;font-weight:bold}
+.mc .opts{font-size:21px;margin-top:4px;word-spacing:4px}
+.opt{display:inline-block;padding:1px 10px;border-radius:14px;margin-right:12px}
+.opt.right.shown{background:#d8f3dc;outline:2px solid #2d8a4e}
+.why{font-size:19px;color:#2d6a4f;margin-top:4px}
+.x{color:var(--xr)} .y{color:var(--yb)}
+.u{text-decoration:underline}
+.mistake{color:var(--red);font-weight:bold}
+ul.goals{font-size:26px;line-height:1.6}
+.step{visibility:hidden}
+.step.shown{visibility:visible;animation:fadein .35s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.now{outline:3px solid #ffd54a;outline-offset:4px;border-radius:4px}
+iframe.activity{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff}
+/* control bar */
+#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:12px;padding:6px 8px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:50;font-size:14px;transition:opacity .3s}
+#bar.dim{opacity:0}
+#bar.dim:hover{opacity:1}
+section.slide .notes{display:none}
+#bar button,#bar a{font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-decoration:none}
+#bar button.on{background:var(--navy);color:#fff}
+#pos{color:var(--muted);padding:0 8px;min-width:150px;text-align:center}
+#timer{font-variant-numeric:tabular-nums;min-width:70px}
+#timer.low{background:#ffe1e1}
+#pen{position:fixed;inset:0;z-index:40;display:none;cursor:crosshair}
+#pen.on{display:block}
+#pentools{position:fixed;right:12px;top:12px;z-index:51;display:none;gap:6px;background:#fff;padding:6px;border-radius:10px;border:1px solid var(--line)}
+#pentools.on{display:flex}
+#pentools button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+#pentools button.sel{border-color:#000}
+#pentools .clear{width:auto;border-radius:8px;border:1px solid var(--line);background:#fff;padding:0 10px}
+#overview{position:fixed;inset:0;z-index:60;background:rgba(28,29,51,.96);display:none;overflow:auto;padding:30px}
+#overview.on{display:block}
+#overview .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+#overview .tile{background:#fff;border-radius:10px;padding:12px 14px;cursor:pointer;font-size:16px;min-height:80px;border:3px solid transparent}
+#overview .tile.cur{border-color:#ffd54a}
+#overview .tile small{color:var(--muted);display:block}
+#overview h2{color:#fff;margin:0 0 14px;font-size:22px}
+#overview a{color:#ffd54a}
+#notes{position:fixed;right:12px;bottom:66px;width:420px;max-height:50vh;overflow:auto;background:#fffbe6;border:1px solid #e6d27a;border-radius:10px;padding:14px 16px;z-index:55;display:none;font-size:16px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#notes.on{display:block}
+#notes h3{margin:0 0 6px;font-size:15px;color:#7a6400;text-transform:uppercase;letter-spacing:1px}
+.plan img{max-width:100%;max-height:330px;border:1px solid var(--line)}
+@media print{#bar,#pen,#pentools{display:none}}
+table.t.words td{text-align:left}
+</style></head>
+<body><div id="stage">
+<section class="slide" data-title="Welcome"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <div class="title-box" style="margin:0 0 30px 40px">Welcome to mathematics</div>
+  <div class="row">
+    <div class="col plan"></div>
+    <div class="col" style="flex:.8">
+      <div class="card big" style="margin-top:40px">Books out, 5 minutes of reading please!</div>
+      <div class="card" style="margin-top:24px;background:#26285e;color:#fff;text-align:center;font-size:34px;font-weight:bold;line-height:1.2;padding:28px">NO DUTCH ZONE<br><span style="font-size:26px;color:#ffd54a">SPEAK ENGLISH</span></div>
+    </div>
+  </div>
+  <div class="notes">Reading time: 5 minutes. Seating plan is only in your teacher copy (never online).</div>
+</section>
+
+<section class="slide" data-title="Pif-time! Words"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <div class="title-box" style="margin:0 0 26px 40px">Pif-time!</div>
+  <div class="row">
+    <div class="col">
+      <svg viewBox="0 0 300 160" width="380"><g fill="none" stroke-width="16">
+        <path d="M20 150 A130 130 0 0 1 280 150" stroke="#e53935"/><path d="M36 150 A114 114 0 0 1 264 150" stroke="#fb8c00"/>
+        <path d="M52 150 A98 98 0 0 1 248 150" stroke="#fdd835"/><path d="M68 150 A82 82 0 0 1 232 150" stroke="#43a047"/>
+        <path d="M84 150 A66 66 0 0 1 216 150" stroke="#1e88e5"/><path d="M100 150 A50 50 0 0 1 200 150" stroke="#8e24aa"/></g></svg>
+    </div>
+    <div class="col">
+      <h1>Words!</h1>
+      <table class="t words" style="font-size:23px">
+        <tr><th>word</th><th>example</th></tr>
+        <tr><td>round up</td><td>4.27 ≈ 4.3</td></tr>
+        <tr><td>round down</td><td>4.23 ≈ 4.2</td></tr>
+        <tr><td>tenth</td><td>0.1 (the first digit after the point)</td></tr>
+        <tr><td>hundredth</td><td>0.01 (the second digit after the point)</td></tr>
+        <tr><td>≈</td><td>“is approximately”</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="notes">WORDS before the entry ticket (Frank's rule). Say each word, class repeats.</div>
+</section>
+
+<section class="slide teal" data-title="Last lesson's exit ticket"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>Last lesson's exit ticket: show me with your fingers</h1>
+  <p class="sub">Hold up 1–5 fingers for each question.</p>
+  <div class="mc"><div class="n">1</div><div><div class="q">The marks of a test are 6, 7, 7, 8 and 7. The frequency of the mark 7 is …</div>
+    <div class="opts"><span class="opt">1) 1</span><span class="opt">2) 2</span><span class="opt right">3) 3</span><span class="opt">4) 7</span><span class="opt">5) 21</span></div>
+    <div class="why step" data-s="1">Answer 3: the mark 7 appears 3 times, so the frequency of 7 is 3.</div></div></div>
+  <div class="mc"><div class="n">2</div><div><div class="q">The average of 5, 7 and 9 is …</div>
+    <div class="opts"><span class="opt">1) 5</span><span class="opt">2) 6</span><span class="opt right">3) 7</span><span class="opt">4) 8</span><span class="opt">5) 21</span></div>
+    <div class="why step" data-s="2">Answer 3: average = (5 + 7 + 9) : 3 = 21 : 3 = 7</div></div></div>
+  <div class="mc"><div class="n">3</div><div><div class="q">How confident do you feel about frequency tables and the average?</div>
+    <div class="opts">1 = Not yet &nbsp; 2 = A little &nbsp; 3 = Getting there &nbsp; 4 = Confident &nbsp; 5 = I could teach it!</div></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I chose ___ because …” · “Can you explain why ___ is right?”</span></div>
+  <div class="notes">LAST LESSON'S EXIT TICKET (entry ticket). Press → to show the answers one by one. The last question is the confidence check (no right answer), always last.</div>
+</section>
+
+<section class="slide" data-title="Today"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <div class="title-box" style="margin:0 0 30px 40px">Today</div>
+  <ul class="goals">
+    <li>You can calculate the average with a frequency table.</li>
+    <li>You can round numbers.</li>
+    <li>Words: round up, round down, tenth, hundredth, ≈</li>
+  </ul>
+</section>
+
+<section class="slide" data-title="The average with a frequency table"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>The average with a frequency table</h1>
+  <p class="sub">How many pets do the 20 students in a class have?</p>
+  <table class="t">
+    <tr><td class="hd">number of pets</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td class="hd">total</td></tr>
+    <tr><td class="hd">frequency</td><td>5</td><td>8</td><td>4</td><td>2</td><td>1</td><td class="hd">20</td></tr>
+  </table>
+  <div class="lines" style="margin-top:18px">
+    <div class="step">average = (5 · 0 + 8 · 1 + 4 · 2 + 2 · 3 + 1 · 4) : 20</div>
+    <div class="step">average = (0 + 8 + 8 + 6 + 4) : 20</div>
+    <div class="step">average = 26 : 20</div>
+    <div class="step">average = 1.3</div>
+    <div class="step" style="font-size:22px;color:var(--muted)">Nobody has 1.3 pets, but the average can be a decimal number.</div>
+  </div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The total frequency is ___.”<br>“The average number of pets is ___.”</span></div>
+  <div class="notes">MAIN COURSE. Ask first: how many students? (20, the total frequency). Frequency times number for every column, then divide by the total frequency (not by 5 columns!). Links to exercise 11.</div>
+</section>
+
+<section class="slide" data-title="Rounding"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>Rounding</h1>
+  <p class="sub">Look at the next digit: 0 to 4 → round down, 5 to 9 → round up.</p>
+  <table class="t" style="width:880px">
+    <tr><th>number</th><th>round to the nearest …</th><th>look at</th><th>answer</th></tr>
+    <tr><td>4.2867</td><td>hundredth</td><td class="step" data-s="1">7 → up</td><td class="step" data-s="2">≈ 4.29</td></tr>
+    <tr><td>12.749</td><td>tenth</td><td class="step" data-s="3">4 → down</td><td class="step" data-s="4">≈ 12.7</td></tr>
+    <tr><td>8.5</td><td>integer</td><td class="step" data-s="5">5 → up</td><td class="step" data-s="6">≈ 9</td></tr>
+    <tr><td>347</td><td>ten</td><td class="step" data-s="7">7 → up</td><td class="step" data-s="8">≈ 350</td></tr>
+    <tr><td>2 961</td><td>hundred</td><td class="step" data-s="9">6 → up</td><td class="step" data-s="10">≈ 3 000</td></tr>
+    <tr><td>64 499</td><td>thousand</td><td class="step" data-s="11">4 → down</td><td class="step" data-s="12">≈ 64 000</td></tr>
+  </table>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The next digit is ___, so I round ___.”<br>“___ is approximately ___.”</span></div>
+  <div class="notes">MAIN COURSE. Let students predict each cell on whiteboards before you press →. The sign ≈ means "is approximately equal to". Point out 2 961 → 3 000: the hundreds go from 9 to 10.</div>
+</section>
+
+<section class="slide" data-title="Show me! Averages and rounding (activity)" data-timer="15" style="padding:0"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <iframe class="activity" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Show me: averages and rounding&lt;/title&gt;
+&lt;style&gt;:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,&quot;Carlito&quot;,&quot;Segoe UI&quot;,Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:18px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:18px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:20px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:18px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+.q{font-size:38px;font-weight:700;display:flex;align-items:center}
+#viz{background:var(--card);border-radius:18px;display:flex;align-items:center;justify-content:center;min-height:380px}
+#viz svg{width:100%;height:100%;max-height:440px}
+.digits{font-size:84px;font-weight:700;letter-spacing:2px;text-align:center}
+.digits span{display:inline-block;padding:0 4px;border-radius:10px;transition:all .4s}
+.digits .rd{outline:4px solid var(--navy);outline-offset:-2px}
+.digits .nx{background:#FFE3A8;color:#9a5b00}
+.ctr{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.boards{font-size:60px;font-weight:800;color:var(--navy);text-align:center}
+.left{display:flex;flex-direction:column;gap:16px}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header class=&quot;top&quot;&gt;&lt;h1&gt;Show me: averages and rounding&lt;/h1&gt;&lt;span class=&quot;cls&quot;&gt;1HVT · 4.1 B&lt;/span&gt;
+&lt;div class=&quot;timer&quot; data-min=&quot;15&quot;&gt;&lt;svg viewBox=&quot;0 0 40 40&quot;&gt;&lt;circle cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;rgba(255,255,255,.25)&quot; stroke-width=&quot;5&quot;/&gt;&lt;circle class=&quot;a&quot; cx=&quot;20&quot; cy=&quot;20&quot; r=&quot;16&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; transform=&quot;rotate(-90 20 20)&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;t&quot;&gt;15:00&lt;/span&gt;&lt;/div&gt;
+&lt;button class=&quot;hbtn&quot; data-fs&gt;⛶ Full screen&lt;/button&gt;&lt;/header&gt;
+&lt;main&gt;
+&lt;div class=&quot;ctr&quot;&gt;&lt;p class=&quot;sub&quot; id=&quot;instr&quot;&gt;Write the answer on your whiteboard. Then hold it up!&lt;/p&gt;&lt;div class=&quot;dots&quot; id=&quot;dots&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;stage&quot;&gt;
+ &lt;div class=&quot;left&quot;&gt;
+  &lt;div class=&quot;card q&quot; id=&quot;qtext&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;extra&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;card steps&quot; id=&quot;steps&quot; style=&quot;flex:1&quot;&gt;&lt;/div&gt;
+ &lt;/div&gt;
+ &lt;div id=&quot;viz&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;
+ &lt;button class=&quot;btn ghost&quot; id=&quot;prev&quot;&gt;◀ Back&lt;/button&gt;
+ &lt;button class=&quot;btn ghost&quot; id=&quot;boards&quot;&gt;Boards up! 3-2-1&lt;/button&gt;
+ &lt;button class=&quot;btn&quot; id=&quot;show&quot;&gt;Show me ▶&lt;/button&gt;
+ &lt;button class=&quot;btn ghost&quot; id=&quot;next&quot;&gt;Next question ▶&lt;/button&gt;
+ &lt;span class=&quot;hint&quot;&gt;Keys: → next step, ← back&lt;/span&gt;
+&lt;/div&gt;
+&lt;/main&gt;&lt;div class=&quot;say&quot;&gt;&lt;b&gt;SAY IT&lt;br&gt;LIKE THIS&lt;/b&gt;&lt;span id=&quot;say&quot;&gt;“I add up all the numbers and divide by ___.”&lt;/span&gt;&lt;/div&gt;
+&lt;script&gt;// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector(&#x27;.timer&#x27;); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector(&#x27;.t&#x27;), arc=el.querySelector(&#x27;circle.a&#x27;);
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+&#x27;:&#x27;+String(s%60).padStart(2,&#x27;0&#x27;);arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle(&#x27;done&#x27;,left&lt;=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left&lt;=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=&gt;{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener(&#x27;click&#x27;,e=&gt;{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener(&#x27;contextmenu&#x27;,e=&gt;{e.preventDefault();left=total;run=false;draw()});
+  el.title=&#x27;Click: start / pause. Right-click: reset to &#x27;+(total/60)+&#x27; minutes.&#x27;;
+  draw();
+})();
+document.querySelectorAll(&#x27;[data-fs]&#x27;).forEach(b=&gt;b.addEventListener(&#x27;click&#x27;,()=&gt;{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$(&#x27;div&#x27;,box).forEach((d,i)=&gt;setTimeout(()=&gt;d.classList.add(&#x27;show&#x27;),(delay||700)*i)) }
+&lt;/script&gt;&lt;script&gt;
+const Q=[
+ {type:&#x27;avg&#x27;,data:[3,9,6],q:&#x27;Calculate the average of 3, 9 and 6.&#x27;,
+  steps:[&#x27;average = (3 + 9 + 6) : 3&#x27;,&#x27;average = 18 : 3&#x27;,&#x27;average = 6&#x27;],say:&#x27;“I add up all the numbers and divide by ___.”&#x27;},
+ {type:&#x27;avg&#x27;,data:[2,5,5,8],q:&#x27;Calculate the average of 2, 5, 5 and 8.&#x27;,
+  steps:[&#x27;average = (2 + 5 + 5 + 8) : 4&#x27;,&#x27;average = 20 : 4&#x27;,&#x27;average = 5&#x27;],say:&#x27;“The total is ___. There are ___ numbers.”&#x27;},
+ {type:&#x27;avgf&#x27;,data:[6,6,7,7,7,8],table:[[6,2],[7,3],[8,1]],q:&#x27;Six students got these marks. Calculate the average mark. Round to the nearest tenth.&#x27;,
+  steps:[&#x27;average = (6 · 2 + 7 · 3 + 8 · 1) : 6&#x27;,&#x27;average = (12 + 21 + 8) : 6&#x27;,&#x27;average = 41 : 6&#x27;,&#x27;average = 6.833…&#x27;,&#x27;average ≈ 6.8&#x27;],say:&#x27;“The total frequency is ___. The average is about ___.”&#x27;},
+ {type:&#x27;rnd&#x27;,num:&#x27;4.27&#x27;,place:-1,q:&#x27;Round 4.27 to the nearest tenth.&#x27;,say:&#x27;“The next digit is ___, so I round ___.”&#x27;},
+ {type:&#x27;rnd&#x27;,num:&#x27;13.648&#x27;,place:-2,q:&#x27;Round 13.648 to the nearest hundredth.&#x27;,say:&#x27;“The next digit is ___, so I round ___.”&#x27;},
+ {type:&#x27;rnd&#x27;,num:&#x27;2351&#x27;,place:2,q:&#x27;Round 2 351 to the nearest hundred.&#x27;,say:&#x27;“___ is approximately ___.”&#x27;},
+ {type:&#x27;rnd&#x27;,num:&#x27;9.96&#x27;,place:-1,q:&#x27;Round 9.96 to the nearest tenth.&#x27;,say:&#x27;“The next digit is ___, so I round ___.”&#x27;},
+ {type:&#x27;rnd&#x27;,num:&#x27;0.749&#x27;,place:-2,q:&#x27;Round 0.749 to the nearest hundredth.&#x27;,say:&#x27;“___ is approximately ___.”&#x27;}
+];
+let qi=0, stage=0;
+const dots=$(&#x27;#dots&#x27;); Q.forEach((_,i)=&gt;{const d=document.createElement(&#x27;i&#x27;);d.onclick=()=&gt;go(i);dots.appendChild(d)});
+function fmt(x,dec){let s=x.toFixed(Math.max(0,dec));let [a,b]=s.split(&#x27;.&#x27;);a=a.replace(/\B(?=(\d{3})+(?!\d))/g,&#x27; &#x27;);return b!==undefined?a+&#x27;.&#x27;+b:a}
+function go(i){qi=Math.max(0,Math.min(Q.length-1,i));stage=0;render()}
+function render(){
+  const q=Q[qi];$$(&#x27;#dots i&#x27;).forEach((d,i)=&gt;d.className=i==qi?&#x27;on&#x27;:(i&lt;qi?&#x27;done&#x27;:&#x27;&#x27;));
+  $(&#x27;#qtext&#x27;).innerHTML=&#x27;&lt;span class=&quot;qnum&quot;&gt;&#x27;+(qi+1)+&#x27;&lt;/span&gt;&#x27;+q.q; $(&#x27;#say&#x27;).innerHTML=q.say;
+  $(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;$(&#x27;#extra&#x27;).innerHTML=&#x27;&#x27;;
+  if(q.type!==&#x27;rnd&#x27;){
+    if(q.table){$(&#x27;#extra&#x27;).innerHTML=&#x27;&lt;table class=&quot;nt&quot;&gt;&lt;tr&gt;&lt;th&gt;mark&lt;/th&gt;&#x27;+q.table.map(r=&gt;&#x27;&lt;td&gt;&#x27;+r[0]+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&lt;tr&gt;&lt;th&gt;frequency&lt;/th&gt;&#x27;+q.table.map(r=&gt;&#x27;&lt;td&gt;&#x27;+r[1]+&#x27;&lt;/td&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;/tr&gt;&lt;/table&gt;&#x27;}
+    drawTowers(q.data,false);
+  } else drawRound(q,0);
+}
+function show(){
+  const q=Q[qi]; if(stage&gt;0) return; stage=1;
+  if(q.type!==&#x27;rnd&#x27;){
+    drawTowers(q.data,true);
+    $(&#x27;#steps&#x27;).innerHTML=q.steps.map(s=&gt;&#x27;&lt;div&gt;&#x27;+s+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);setTimeout(()=&gt;revealSteps($(&#x27;#steps&#x27;),900),900);
+  } else {
+    drawRound(q,1);
+  }
+}
+// ---------- averages: towers of blocks that level out ----------
+function drawTowers(data,level){
+  const n=data.length, max=10, W=560,H=420, bw=Math.min(90,420/n), gap=(W-80-n*bw)/(n+1), u=34, base=380;
+  const mean=data.reduce((a,b)=&gt;a+b,0)/n;
+  let s=`&lt;svg viewBox=&quot;0 0 ${W} ${H}&quot;&gt;`;
+  for(let k=0;k&lt;=max;k++){s+=`&lt;line x1=&quot;40&quot; x2=&quot;${W-20}&quot; y1=&quot;${base-k*u}&quot; y2=&quot;${base-k*u}&quot; stroke=&quot;#e4e3f0&quot;/&gt;`; s+=`&lt;text x=&quot;30&quot; y=&quot;${base-k*u+7}&quot; font-size=&quot;20&quot; text-anchor=&quot;end&quot; fill=&quot;#6B6E96&quot;&gt;${k}&lt;/text&gt;`}
+  s+=`&lt;line x1=&quot;40&quot; x2=&quot;${W-20}&quot; y1=&quot;${base}&quot; y2=&quot;${base}&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;3&quot;/&gt;`;
+  data.forEach((v,i)=&gt;{const x=40+gap+i*(bw+gap);
+    for(let b=0;b&lt;v;b++){s+=`&lt;rect class=&quot;blk&quot; data-i=&quot;${i}&quot; data-b=&quot;${b}&quot; x=&quot;${x}&quot; y=&quot;${base-(b+1)*u+2}&quot; width=&quot;${bw}&quot; height=&quot;${u-4}&quot; rx=&quot;5&quot; fill=&quot;${b&lt;Math.floor(mean)?&#x27;#3C4090&#x27;:&#x27;#8f93d6&#x27;}&quot;/&gt;`}
+    s+=`&lt;text x=&quot;${x+bw/2}&quot; y=&quot;${base+30}&quot; font-size=&quot;24&quot; text-anchor=&quot;middle&quot; font-weight=&quot;700&quot; fill=&quot;#26285E&quot;&gt;${v}&lt;/text&gt;`});
+  s+=`&lt;g id=&quot;meanline&quot; style=&quot;opacity:0;transition:opacity .6s&quot;&gt;&lt;line x1=&quot;40&quot; x2=&quot;${W-20}&quot; y1=&quot;${base-mean*u}&quot; y2=&quot;${base-mean*u}&quot; stroke=&quot;#D62828&quot; stroke-width=&quot;4&quot; stroke-dasharray=&quot;12 8&quot;/&gt;&lt;text x=&quot;46&quot; y=&quot;${base-mean*u-12}&quot; text-anchor=&quot;start&quot; font-size=&quot;26&quot; font-weight=&quot;700&quot; fill=&quot;#D62828&quot;&gt;average ${(+mean.toFixed(3)).toString()}${Number.isInteger(mean)?&#x27;&#x27;:&#x27;…&#x27;}&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;`;
+  $(&#x27;#viz&#x27;).innerHTML=s;
+  if(level &amp;&amp; !Number.isInteger(mean)){
+    $$(&#x27;#viz .blk&#x27;).forEach(b=&gt;{b.style.transition=&#x27;opacity .8s&#x27;;b.style.opacity=.25});
+    let g=&#x27;&#x27;;data.forEach((v,i)=&gt;{const x=40+gap+i*(bw+gap);g+=`&lt;rect class=&quot;lev&quot; x=&quot;${x}&quot; y=&quot;${base}&quot; width=&quot;${bw}&quot; height=&quot;0&quot; rx=&quot;6&quot; fill=&quot;#E39B12&quot; opacity=&quot;.85&quot;/&gt;`});
+    $(&#x27;#viz svg&#x27;).insertAdjacentHTML(&#x27;beforeend&#x27;,g);
+    const lev=$$(&#x27;#viz .lev&#x27;);
+    setTimeout(()=&gt;lev.forEach(r=&gt;{r.style.transition=&#x27;all 1.4s ease-out&#x27;;r.setAttribute(&#x27;y&#x27;,base-mean*u);r.setAttribute(&#x27;height&#x27;,mean*u)}),500);
+    setTimeout(()=&gt;{const ml=$(&#x27;#meanline&#x27;);ml.parentNode.appendChild(ml);ml.style.opacity=1},2100);
+    return;
+  }
+  if(level){
+    // move blocks above the mean of tall towers into the gaps of short towers (animated)
+    const blocks=$$(&#x27;#viz .blk&#x27;); const extra=[], holes=[];
+    data.forEach((v,i)=&gt;{for(let b=Math.ceil(mean);b&lt;v;b++) extra.push({i,b});});
+    const m=Math.floor(mean);
+    data.forEach((v,i)=&gt;{for(let b=v;b&lt;m;b++) holes.push({i,b});});
+    const pos=(i,b)=&gt;({x:40+gap+i*(bw+gap),y:base-(b+1)*u+2});
+    extra.slice(0,holes.length).forEach((e,k)=&gt;{const el=blocks.find(r=&gt;r.dataset.i==e.i&amp;&amp;r.dataset.b==e.b),h=holes[k],p=pos(h.i,h.b);
+      setTimeout(()=&gt;{el.style.transition=&#x27;all .8s cubic-bezier(.5,-0.3,.4,1.3)&#x27;;el.setAttribute(&#x27;x&#x27;,p.x);el.setAttribute(&#x27;y&#x27;,p.y);el.setAttribute(&#x27;fill&#x27;,&#x27;#E39B12&#x27;)},300+k*450)});
+    setTimeout(()=&gt;{$(&#x27;#meanline&#x27;).style.opacity=1},300+Math.min(extra.length,holes.length)*450+300);
+  }
+}
+// ---------- rounding: zoom in on the number line ----------
+function drawRound(q,phase){
+  const str=q.num, x=parseFloat(str), p=q.place, step=Math.pow(10,p);
+  const lo=Math.floor(x/step+1e-9)*step, hi=lo+step, dec=Math.max(0,-p);
+  const ans=(x-lo&gt;=step/2-1e-9)?hi:lo, up=ans===hi;
+  // digits display
+  const disp=fmt(x,(str.split(&#x27;.&#x27;)[1]||&#x27;&#x27;).length); let idx=0, html=&#x27;&#x27;;
+  // find positions: rounding digit = place p; next digit = p-1
+  const intLen=str.split(&#x27;.&#x27;)[0].length;
+  for(const ch of disp){ if(ch===&#x27; &#x27;){html+=&#x27;&lt;span&gt;&amp;nbsp;&lt;/span&gt;&#x27;;continue}
+    if(ch===&#x27;.&#x27;){html+=&#x27;&lt;span&gt;.&lt;/span&gt;&#x27;;continue}
+    // place value of this digit
+    const pv = idx&lt;intLen ? intLen-1-idx : -(idx-intLen+1); idx++;
+    const c = pv===p?&#x27;rd&#x27;:(pv===p-1?&#x27;nx&#x27;:&#x27;&#x27;);
+    html+=`&lt;span class=&quot;${phase?c:&#x27;&#x27;}&quot;&gt;${ch}&lt;/span&gt;`;}
+  $(&#x27;#extra&#x27;).innerHTML=&#x27;&lt;div class=&quot;card digits&quot;&gt;&#x27;+html+&#x27;&lt;/div&gt;&#x27;;
+  const nd=Math.floor(Math.round(Math.abs(x)/Math.pow(10,p-1)*1e6)/1e6)%10;
+  const W=600,H=420,L=50,R=550,Y=230;
+  const scale=v=&gt;L+(v-lo)/(hi-lo)*(R-L);
+  let s=`&lt;svg viewBox=&quot;0 0 ${W} ${H}&quot;&gt;&lt;defs&gt;&lt;marker id=&quot;ar&quot; markerWidth=&quot;10&quot; markerHeight=&quot;10&quot; refX=&quot;6&quot; refY=&quot;5&quot; orient=&quot;auto&quot;&gt;&lt;path d=&quot;M0,0 L10,5 L0,10 z&quot; fill=&quot;#D62828&quot;/&gt;&lt;/marker&gt;&lt;/defs&gt;`;
+  s+=`&lt;line x1=&quot;${L-30}&quot; x2=&quot;${R+30}&quot; y1=&quot;${Y}&quot; y2=&quot;${Y}&quot; stroke=&quot;#26285E&quot; stroke-width=&quot;4&quot;/&gt;`;
+  for(let k=0;k&lt;=10;k++){const xx=L+k*(R-L)/10, big=(k==0||k==10), mid=k==5;
+    s+=`&lt;line x1=&quot;${xx}&quot; x2=&quot;${xx}&quot; y1=&quot;${Y-(big?28:mid?20:12)}&quot; y2=&quot;${Y+(big?28:mid?20:12)}&quot; stroke=&quot;${mid?&#x27;#6B6E96&#x27;:&#x27;#26285E&#x27;}&quot; stroke-width=&quot;${big?4:2}&quot; ${mid?&#x27;stroke-dasharray=&quot;4 4&quot;&#x27;:&#x27;&#x27;}/&gt;`}
+  s+=`&lt;text x=&quot;${L}&quot; y=&quot;${Y+72}&quot; font-size=&quot;38&quot; text-anchor=&quot;middle&quot; font-weight=&quot;700&quot; fill=&quot;#26285E&quot;&gt;${fmt(lo,dec)}&lt;/text&gt;`;
+  s+=`&lt;text x=&quot;${R}&quot; y=&quot;${Y+72}&quot; font-size=&quot;38&quot; text-anchor=&quot;middle&quot; font-weight=&quot;700&quot; fill=&quot;#26285E&quot;&gt;${fmt(hi,dec)}&lt;/text&gt;`;
+  s+=`&lt;text x=&quot;${(L+R)/2}&quot; y=&quot;${Y+62}&quot; font-size=&quot;22&quot; text-anchor=&quot;middle&quot; fill=&quot;#6B6E96&quot;&gt;halfway&lt;/text&gt;`;
+  const px=scale(x);
+  s+=`&lt;g id=&quot;pt&quot; style=&quot;transition:all 1s&quot;&gt;&lt;circle cx=&quot;${px}&quot; cy=&quot;${Y}&quot; r=&quot;13&quot; fill=&quot;#E39B12&quot; stroke=&quot;#fff&quot; stroke-width=&quot;3&quot;/&gt;&lt;text x=&quot;${px}&quot; y=&quot;${Y-44}&quot; font-size=&quot;34&quot; text-anchor=&quot;middle&quot; font-weight=&quot;700&quot; fill=&quot;#9a5b00&quot;&gt;${fmt(x,(str.split(&#x27;.&#x27;)[1]||&#x27;&#x27;).length)}&lt;/text&gt;&lt;/g&gt;`;
+  if(phase){const ax=scale(ans);
+    s+=`&lt;path id=&quot;arr&quot; d=&quot;M${px},${Y-14} Q${(px+ax)/2},${Y-120} ${ax},${Y-34}&quot; fill=&quot;none&quot; stroke=&quot;#D62828&quot; stroke-width=&quot;5&quot; marker-end=&quot;url(#ar)&quot; stroke-dasharray=&quot;400&quot; stroke-dashoffset=&quot;400&quot; style=&quot;transition:stroke-dashoffset 1.2s .9s&quot;/&gt;`;
+    s+=`&lt;rect x=&quot;${ax-90}&quot; y=&quot;${Y+96}&quot; width=&quot;180&quot; height=&quot;58&quot; rx=&quot;12&quot; fill=&quot;#3C4090&quot; opacity=&quot;0&quot; id=&quot;ansbox&quot; style=&quot;transition:opacity .5s 2s&quot;/&gt;&lt;text id=&quot;anstx&quot; x=&quot;${ax}&quot; y=&quot;${Y+136}&quot; font-size=&quot;34&quot; font-weight=&quot;700&quot; text-anchor=&quot;middle&quot; fill=&quot;#fff&quot; opacity=&quot;0&quot; style=&quot;transition:opacity .5s 2s&quot;&gt;≈ ${fmt(ans,dec)}&lt;/text&gt;`;
+  }
+  s+=&#x27;&lt;/svg&gt;&#x27;; $(&#x27;#viz&#x27;).innerHTML=s;
+  if(phase){
+    // zoom-in effect
+    const svg=$(&#x27;#viz svg&#x27;); svg.style.transition=&#x27;transform .8s&#x27;; svg.style.transform=&#x27;scale(.55)&#x27;; requestAnimationFrame(()=&gt;requestAnimationFrame(()=&gt;svg.style.transform=&#x27;scale(1)&#x27;));
+    setTimeout(()=&gt;{$(&#x27;#arr&#x27;).style.strokeDashoffset=0;$(&#x27;#ansbox&#x27;).setAttribute(&#x27;opacity&#x27;,1);$(&#x27;#anstx&#x27;).setAttribute(&#x27;opacity&#x27;,1)},50);
+    const placeName={&#x27;-1&#x27;:&#x27;tenths&#x27;,&#x27;-2&#x27;:&#x27;hundredths&#x27;,&#x27;-3&#x27;:&#x27;thousandths&#x27;,&#x27;0&#x27;:&#x27;ones&#x27;,&#x27;1&#x27;:&#x27;tens&#x27;,&#x27;2&#x27;:&#x27;hundreds&#x27;,&#x27;3&#x27;:&#x27;thousands&#x27;}[p];
+    $(&#x27;#steps&#x27;).innerHTML=[`The ${placeName} digit is boxed.`,`The next digit is ${nd}.`,`${nd} means round ${up?&#x27;up&#x27;:&#x27;down&#x27;}.`,`${fmt(x,(str.split(&#x27;.&#x27;)[1]||&#x27;&#x27;).length)} ≈ ${fmt(ans,dec)}`].map(s=&gt;&#x27;&lt;div&gt;&#x27;+s+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;);
+    revealSteps($(&#x27;#steps&#x27;),800);
+  }
+}
+$(&#x27;#show&#x27;).onclick=show; $(&#x27;#next&#x27;).onclick=()=&gt;go(qi+1); $(&#x27;#prev&#x27;).onclick=()=&gt;go(qi-1);
+$(&#x27;#boards&#x27;).onclick=()=&gt;{let n=3;const v=$(&#x27;#viz&#x27;),keep=v.innerHTML;v.innerHTML=&#x27;&lt;div class=&quot;boards&quot;&gt;3&lt;/div&gt;&#x27;;const iv=setInterval(()=&gt;{n--; if(n&gt;0)v.querySelector(&#x27;.boards&#x27;).textContent=n; else {clearInterval(iv);v.querySelector(&#x27;.boards&#x27;).textContent=&#x27;Boards up!&#x27;;setTimeout(()=&gt;{v.innerHTML=keep;},1400)}},800)};
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;ArrowRight&#x27;||e.key===&#x27; &#x27;||e.key===&#x27;PageDown&#x27;){e.preventDefault();stage?go(qi+1):show()} if(e.key===&#x27;ArrowLeft&#x27;||e.key===&#x27;PageUp&#x27;)go(qi-1)});
+render();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Show me: averages and rounding"></iframe>
+  <div class="notes">SHARED ACTIVITY, max 15 minutes (timer in the bar is set to 15:00, click it to start). 1. Read the question out loud. 2. Everyone writes the answer on the whiteboard. 3. Press "Boards up! 3-2-1". 4. Press → inside the activity to see the answer step by step. 5. Wrong? Fix it in green. When done, click ▶ in the bar below to go on (arrow keys work inside the activity while you are in it).</div>
+</section>
+
+<section class="slide" data-title="Let's begin! Homework"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <div class="title-box" style="margin:0 0 26px 40px">Let's begin!</div>
+  <ul class="goals" style="font-size:25px">
+    <li>The homework for next class is assignments <span class="u">10</span>, 11, 12, 13, 14.<br>Write this in your Plenda now.</li>
+    <li>Read the theory of 4.1 again.</li>
+    <li>Get started on the homework.</li>
+    <li>Write your answers in your notebook.</li>
+    <li>Write using a pen, draw in pencil.</li>
+    <li>Done early? 15, 16, 17, 18, 19</li>
+  </ul>
+</section>
+
+<section class="slide teal" data-title="Exit ticket"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>Exit ticket: show me with your fingers</h1>
+  <p class="sub">Hold up 1–5 fingers for each question.</p>
+  <div class="mc"><div class="n">1</div><div><div class="q">Round 5.36 to the nearest tenth.</div>
+    <div class="opts"><span class="opt">1) 5.3</span><span class="opt right">2) 5.4</span><span class="opt">3) 5.36</span><span class="opt">4) 5</span><span class="opt">5) 6</span></div>
+    <div class="why step" data-s="1">Answer 2: the next digit is 6, so round up: 5.36 ≈ 5.4</div></div></div>
+  <div class="mc"><div class="n">2</div><div><div class="q">Round 271 to the nearest ten.</div>
+    <div class="opts"><span class="opt">1) 200</span><span class="opt right">2) 270</span><span class="opt">3) 280</span><span class="opt">4) 300</span><span class="opt">5) 271</span></div>
+    <div class="why step" data-s="2">Answer 2: the next digit is 1, so round down: 271 ≈ 270</div></div></div>
+  <div class="mc"><div class="n">3</div><div><div class="q">How confident do you feel about averages and rounding?</div>
+    <div class="opts">1 = Not yet &nbsp; 2 = A little &nbsp; 3 = Getting there &nbsp; 4 = Confident &nbsp; 5 = I could teach it!</div></div></div>
+  <div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I chose ___ because …” · “Can you explain why ___ is right?”</span></div>
+  <div class="notes">EXIT TICKET. Press → to show the answers. The last question is the confidence check (no right answer), always last.</div>
+</section>
+
+<section class="slide navy" data-title="Asking for help"><div class="bar"></div><div class="school">St. Nicolaas<br>Lyceum</div><div class="foot">St. Nicolaas Lyceum · 1HVT · Averages and rounding</div>
+  <h1>Asking for help</h1>
+  <div class="row" style="font-size:17.5px;line-height:1.35">
+    <div class="col"><b>1. Starting the request</b><br>“Excuse me, can I ask for help with my math homework?”<br>“Hey, could you help me understand this math problem?”<br><br>
+      <b>2. Specify the problem</b><br>“I'm having trouble with … . Could you explain it to me?”<br>“I don't get how to … . Can you show me?”<br><br>
+      <b>3. Be specific</b><br>“I'm stuck on question number … . Could you give me a hint?”<br>“I don't understand how to find the … . Could you go through it step by step?”<br><br>
+      <b>4. Request for clarification</b><br>“Could you clarify what ‘…’ means?”<br>“I'm not sure about the steps in … . Can you break it down for me?”</div>
+    <div class="col"><b>5. Expressing confusion</b><br>“I'm a bit confused about the concept of … . Can you help me out?”<br>“I tried solving the problem, but it's still confusing. What am I missing?”<br><br>
+      <b>6. Seeking guidance</b><br>“What's the best way to approach this type of math problem?”<br>“Do you have any tips for remembering the formulas?”<br><br>
+      <b>7. Asking for examples</b><br>“Could you show me an example of how to solve a similar problem?”<br>“I learn better with examples. Can you provide one for this concept?”<br><br>
+      <b>8. Expressing appreciation</b><br>“Thanks for taking the time to help me!”<br>“I really appreciate your assistance. It makes things clearer.”</div>
+  </div>
+</section>
+</div>
+<script>window.LESSON_HOME="../index.html";</script><script>'use strict';
+(function(){
+const stage=document.getElementById('stage');
+const slides=[...stage.querySelectorAll('section.slide')];
+let S=0,K=0;
+const steps=s=>[...s.querySelectorAll('.step')].sort((a,b)=>(+a.dataset.s||0)-(+b.dataset.s||0));
+function groups(s){const g=[];let last=null;for(const e of steps(s)){const k=e.dataset.s||Math.random();if(k===last&&e.dataset.s)g[g.length-1].push(e);else g.push([e]);last=k;}return g;}
+function fit(){const sc=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;resizePen();}
+function render(){
+  slides.forEach((s,i)=>s.classList.toggle('on',i===S));
+  const g=groups(slides[S]);
+  g.forEach((grp,i)=>grp.forEach(e=>{e.classList.toggle('shown',i<K);e.classList.toggle('now',false);}));
+  slides[S].querySelectorAll('.opt.right').forEach(o=>{const w=o.closest('.mc')&&o.closest('.mc').querySelector('.why.step');o.classList.toggle('shown',w?w.classList.contains('shown'):true);});
+  document.getElementById('pos').textContent=`slide ${S+1}/${slides.length}`+(g.length?` · step ${K}/${g.length}`:'');
+  const n=slides[S].querySelector('.notes');
+  document.getElementById('notestext').innerHTML=n?n.innerHTML:'<i>No notes for this slide.</i>';
+  location.hash=S+1;
+  clearPen();
+}
+function go(d){const g=groups(slides[S]).length;
+  if(d>0){if(K<g){K++;}else if(S<slides.length-1){S++;K=0;}}
+  else{if(K>0){K--;}else if(S>0){S--;K=groups(slides[S]).length;}}
+  render();}
+function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
+// bar
+const bar=document.createElement('div');bar.id='bar';
+bar.innerHTML=`<button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
+<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="timer" title="Click: start/pause · right-click: set minutes">15:00</button><button id="bfs">Full screen</button>`;
+document.body.appendChild(bar);
+const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);
+const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+document.getElementById('bnotes').onclick=e=>{notes.classList.toggle('on');e.target.classList.toggle('on');};
+document.getElementById('bfs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+function overview(){ov.innerHTML=`<h2>${document.title} · <a href="${window.LESSON_HOME||'../index.html'}">all lessons</a></h2><div class="grid">`+slides.map((s,i)=>{const t=(s.dataset.title||(s.querySelector('h1,.title-box')||{}).textContent||'').trim();return `<div class="tile${i===S?' cur':''}" data-i="${i}"><small>${i+1}</small>${t}</div>`}).join('')+'</div>';
+  ov.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{jump(+t.dataset.i);ov.classList.remove('on');});}
+document.getElementById('bov').onclick=()=>{overview();ov.classList.toggle('on');};
+// timer
+let tLeft=15*60,tRun=null;const tb=document.getElementById('timer');
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function tShow(){tb.textContent=fmt(tLeft);tb.classList.toggle('low',tLeft<=60);tb.classList.toggle('on',!!tRun);}
+tb.onclick=()=>{if(tRun){clearInterval(tRun);tRun=null;}else{tRun=setInterval(()=>{tLeft=Math.max(0,tLeft-1);if(!tLeft){clearInterval(tRun);tRun=null;}tShow();},1000);}tShow();};
+tb.oncontextmenu=e=>{e.preventDefault();const m=prompt('Minutes?',String(Math.round(tLeft/60)||15));if(m&&+m>0){clearInterval(tRun);tRun=null;tLeft=Math.round(+m*60);tShow();}};
+function setTimer(min){clearInterval(tRun);tRun=null;tLeft=min*60;tShow();}
+// pen
+const pen=document.createElement('canvas');pen.id='pen';document.body.appendChild(pen);
+const pt=document.createElement('div');pt.id='pentools';
+const cols=['#d72323','#1f5fd6','#2d8a4e','#26285e','#ffd54a'];
+pt.innerHTML=cols.map((c,i)=>`<button style="background:${c}" data-c="${c}" class="${i?'':'sel'}"></button>`).join('')+'<button class="clear">Clear</button>';
+document.body.appendChild(pt);
+let pc=cols[0],drawing=false;const ctx=pen.getContext('2d');
+function resizePen(){const d=ctx.getImageData?null:null;pen.width=innerWidth;pen.height=innerHeight;}
+function clearPen(){ctx.clearRect(0,0,pen.width,pen.height);}
+pt.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{pc=b.dataset.c;pt.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');});
+pt.querySelector('.clear').onclick=clearPen;
+document.getElementById('bpen').onclick=e=>{pen.classList.toggle('on');pt.classList.toggle('on');e.target.classList.toggle('on');};
+pen.onpointerdown=e=>{drawing=true;ctx.beginPath();ctx.moveTo(e.clientX,e.clientY);ctx.strokeStyle=pc;ctx.lineWidth=pc==='#ffd54a'?22:4;ctx.globalAlpha=pc==='#ffd54a'?.35:1;ctx.lineCap='round';ctx.lineJoin='round';};
+pen.onpointermove=e=>{if(drawing){ctx.lineTo(e.clientX,e.clientY);ctx.stroke();}};
+pen.onpointerup=pen.onpointerleave=()=>drawing=false;
+// keys (also presenter clickers: PageDown/PageUp)
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(-1);}
+  else if(e.key==='Home')jump(0);else if(e.key==='End')jump(slides.length-1);
+  else if(e.key==='f')document.getElementById('bfs').click();
+  else if(e.key==='n')document.getElementById('bnotes').click();
+  else if(e.key==='o')document.getElementById('bov').click();
+  else if(e.key==='p')document.getElementById('bpen').click();
+  else if(e.key==='Escape'){ov.classList.remove('on');}});
+stage.addEventListener('click',e=>{if(pen.classList.contains('on')||e.target.closest('a,button,iframe,input,.nostep'))return;go(1);});
+let hideT;addEventListener('mousemove',()=>{bar.classList.remove('dim');clearTimeout(hideT);hideT=setTimeout(()=>bar.classList.add('dim'),3000);});
+// slides may set a timer: data-timer="15"
+const obs=()=>{const m=slides[S].dataset.timer;if(m&&!tRun)setTimer(+m);};
+addEventListener('resize',fit);fit();
+const h=parseInt(location.hash.slice(1));if(h)S=Math.min(slides.length,h)-1;
+render();obs();
+const _r=render;render=function(){_r();obs();};
+})();
+</script></body></html>
