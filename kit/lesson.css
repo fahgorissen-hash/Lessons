@@ -159,3 +159,6 @@ section.frank-help>.clock{display:flex;top:auto;bottom:16px;right:32px;height:44
 .motivcol .motiv{margin-top:0;gap:8px}.motivcol .mq{font-size:24px;padding:2px 0 2px 14px}.motivcol .mw{font-size:24px}.motivcol .mt{font-size:24px;padding:8px 14px}
 section.slide.hwslide{padding-top:82px}
 .hwrow .title-box{float:left;margin:0 24px 6px 0;padding:12px 28px}
+/* spaced entry ticket: answer beside the options so the 1-5 confidence check fits (Frank 16 Dec) */
+section.spaced .mc>div:last-child{display:flex;flex-wrap:wrap;align-items:center;column-gap:36px}
+section.spaced .mc .q{flex-basis:100%}
