@@ -336,7 +336,7 @@ var API_URL='https://script.google.com/macros/s/AKfycbxKoWWONPV4T9TAaUJtrS1ahORD
 var TEAMS=['1VTa','1VTb','1HVT','2VTa','2VTb','2HT','3VTa','3VTb','3HT'];
 var KEY='clilcup';
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||null;}catch(e){return null;}}
-var st=load()||{mode:'practice',got:{},ledger:{}};   // got: {q1:{'2HT':1}}, ledger: points sent to the real cup per team
+var st=load()||{mode:'live',got:{},ledger:{}};   // got: {q1:{'2HT':1}}, ledger: points sent to the real cup per team
 st.got=st.got||{};st.ledger=st.ledger||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function cupPw(){try{return localStorage.getItem('cup')||'';}catch(e){return '';}}   // same key as the house cup teacher page
