@@ -21,7 +21,7 @@ MOVES = {
          (4,'Thu','52','5.3',6,'Thu'),(4,'Fri','56','5.3',6,'Thu')],
 }
 # typo fixes Frank confirmed: (class, week, day, old token, new token)
-FIXES = [('2VTb', 3, 'Tue', '10', '70')]  # Frank 16 Dec: 'Yes it's a typo'
+FIXES = [('2VTb', 3, 'Tue', '10', '70'), ('1HVT', 51, 'Tue', '1,2,6', '6')]  # Frank 16 Dec: 1 and 2 removed (his guide of 15 Dec)  # Frank 16 Dec: 'Yes it's a typo'
 TITLE = {'1HVT': '1HVT', '2HT': '2HT', '2VTb': '2VTb', '3HT': '3HT', '3VT': '3VT'}
 
 def cell_lines(cell):
