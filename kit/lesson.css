@@ -145,3 +145,17 @@ section.slide>.school img{height:48px;width:auto;display:block}
 
 section.slide>.clock{position:absolute;right:210px;top:12px;height:52px;display:flex;align-items:center;color:#fff;font-weight:bold;font-size:30px;letter-spacing:1px;font-variant-numeric:tabular-nums}
 section.frank-help>.clock{display:none}
+/* study guide block on the homework slides (Frank 16 Dec: readable from the back) */
+.sgb{columns:2;column-gap:36px;font-size:28px;line-height:1.18;border:1px solid var(--line);border-radius:10px;padding:2px 16px 4px;background:#fff}
+.sgb .sgw{display:flex;gap:14px;break-inside:avoid;border-top:2px solid var(--ink);padding:3px 0}
+.sgb .sgw:first-child{border-top:none}
+.sgb .w{width:52px;flex:none;font-weight:bold;text-align:center}
+.sgb .ls{flex:1}.sgb .l{display:flex;gap:12px;padding:0 8px;margin-left:-8px;border-radius:22px}
+.sgb .d{width:52px;flex:none;color:var(--muted)}
+.sgb .l.today{outline:3px solid #d72323;outline-offset:-1px}
+.sgb .brk .b{flex:1;text-align:center;font-weight:bold;background:#e2efda;border-radius:6px}
+.sgb .rev{color:var(--teal);font-style:italic}
+.hwrow{margin-top:10px;gap:28px}.hwrow .goals{font-size:24px;margin:0}.hwrow .goals li{margin:0 0 2px 0}
+.motivcol .motiv{margin-top:0;gap:8px}.motivcol .mq{font-size:24px;padding:2px 0 2px 14px}.motivcol .mw{font-size:24px}.motivcol .mt{font-size:24px;padding:8px 14px}
+section.slide.hwslide{padding-top:82px}
+.hwrow .title-box{float:left;margin:0 24px 6px 0;padding:12px 28px}
