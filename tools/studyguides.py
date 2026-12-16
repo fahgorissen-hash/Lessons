@@ -20,6 +20,8 @@ MOVES = {
  '3VT': [(2,'Fri','12','5.1',4,'Thu'),(3,'Tue','20','5.1',5,'Tue'),(3,'Thu','34','5.2',5,'Thu'),(4,'Tue','36','5.2',6,'Tue'),
          (4,'Thu','52','5.3',6,'Thu'),(4,'Fri','56','5.3',6,'Thu')],
 }
+# typo fixes Frank confirmed: (class, week, day, old token, new token)
+FIXES = [('2VTb', 3, 'Tue', '10', '70')]  # Frank 16 Dec: 'Yes it's a typo'
 TITLE = {'1HVT': '1HVT', '2HT': '2HT', '2VTb': '2VTb', '3HT': '3HT', '3VT': '3VT'}
 
 def cell_lines(cell):
@@ -85,6 +87,12 @@ def build(cls):
         asg = cell_lines(c[2]); det = [render(l) for l in cell_lines(c[3])]
         merged = c[2]._tc is c[3]._tc or (c[2].text.strip() == c[3].text.strip() and not days)
         rows.append(dict(week=week, days=days, asg=asg, det=det, shade=shade(c[2]), merged=merged, review={}))
+    for fc, fw, fd, old, new in FIXES:
+        if fc != cls: continue
+        r = next(r for r in rows if r['week'] == str(fw)); i = r['days'].index(fd); ch = r['asg'][i]
+        s = ''.join(c for c, _, _ in ch); m = re.search(r'(?<![\w])' + old + r'(?![\w])', s)
+        u, b = ch[m.start()][1:]
+        r['asg'][i] = ch[:m.start()] + [(c, u, b) for c in new] + ch[m.end():]
     # apply moves
     log = []
     for sw, sd, ex, par, tw, td in MOVES.get(cls, []):
