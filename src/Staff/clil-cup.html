@@ -1,0 +1,334 @@
+<!--meta
+title: The CLIL Cup (staff meeting)
+class: Staff
+chapter: 0
+lesson: CLIL Cup
+ex:
+name: The CLIL Cup
+out: staff/clil-cup.html
+accent: #3c4090
+foot: The CLIL Cup · staff meeting
+-->
+<style>
+/* ===== CLIL Cup: team strip, boards-up countdown, ranking (house cup look) ===== */
+.cupmode{position:absolute;left:56px;top:14px;height:44px;display:flex;align-items:center;gap:10px;color:#fff;font-size:.86em;font-weight:bold;z-index:3}
+.cupmode .dot{width:16px;height:16px;border-radius:50%;background:#ffd54a;flex:none}
+.cupmode.live .dot{background:#5be08a;box-shadow:0 0 0 4px rgba(91,224,138,.35)}
+.cupmode .st{font-weight:normal;opacity:.9}
+.teams{position:absolute;left:40px;right:40px;bottom:46px;display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.team{font:inherit;border:3px solid #d9d7ea;border-left:8px solid #A63D95;border-radius:10px;background:#fff;color:#26285E;padding:6px 4px 4px;cursor:pointer;text-align:center;line-height:1.1;position:relative}
+.team .tn{display:block;font-weight:bold;font-size:.93em}
+.team .tp{display:block;font-size:.86em;color:#6b6e96}
+.team.got{background:#3C4090;color:#fff;border-color:#3C4090;border-left-color:#ffd54a}
+.team.got .tp{color:#ffd54a}
+.team .pop{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-weight:bold;color:#0E7C7B;font-size:1.1em;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-50px)}}
+.teamhint{position:absolute;left:40px;right:40px;bottom:122px;font-size:.86em;color:#6b6e96;text-align:center}
+.qwrap{display:grid;grid-template-columns:1fr 210px;gap:28px;align-items:start}
+.qtext{font-size:1.25em;font-weight:bold;line-height:1.25;color:#26285E}
+.qtext small{display:block;font-size:.8em;font-weight:normal;color:#6b6e96;margin-top:8px}
+.boards{font:inherit;width:210px;height:210px;border-radius:50%;border:0;background:#fff;cursor:pointer;position:relative;padding:0}
+.boards svg{position:absolute;inset:0;width:100%;height:100%}
+.boards .rb{fill:none;stroke:#e8e6f3;stroke-width:3.5}
+.boards .rf{fill:none;stroke:#0E7C7B;stroke-width:3.5;stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.boards .bn{position:relative;font-size:2.4em;font-weight:bold;color:#26285E;font-variant-numeric:tabular-nums}
+.boards .bl{position:relative;display:block;font-size:.86em;color:#6b6e96}
+.boards.low .rf{stroke:#D72323}.boards.low .bn{color:#D72323}
+.boards.up{background:#D72323;animation:flash .5s 4 alternate}
+.boards.up .bn,.boards.up .bl{color:#fff}.boards.up .rb,.boards.up .rf{stroke:#D72323}
+@keyframes flash{from{transform:scale(1)}to{transform:scale(1.08)}}
+.ans{margin-top:14px;background:#eef6f5;border-left:8px solid #0E7C7B;border-radius:10px;padding:10px 18px;line-height:1.3}
+.ans b.big{color:#0E7C7B}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;margin-top:6px}
+.cs div b{color:#3C4090}
+.gl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 14px;margin-top:6px}
+.gl span{background:#fff;border-radius:8px;padding:2px 10px;text-align:center;font-weight:bold;color:#3C4090}
+.dbl{display:inline-block;background:#ffd54a;color:#26285E;font-weight:bold;border-radius:8px;padding:2px 12px;margin-left:12px;font-size:.86em;vertical-align:middle}
+.rank{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px 18px;margin-top:14px}
+.rcard{background:#fff;border:1px solid #d9d7ea;border-left:8px solid #A63D95;border-radius:10px;padding:14px 18px;font-size:1.15em;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.rcard.in{opacity:1;transform:none}
+.rcard .rr{display:flex;justify-content:space-between;font-weight:bold}
+.rcard .rbar{height:16px;background:#e8e6f3;border-radius:6px;margin-top:4px;overflow:hidden}
+.rcard .rfill{height:100%;width:0;background:#3C4090;transition:width 1.2s ease-out}
+.rcard.win{border-left-color:#ffd54a;background:#fff8d6;box-shadow:0 0 0 3px #ffd54a}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:5}
+.setup{display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+.modebtns{display:flex;gap:10px;margin-top:8px}
+.modebtns button{font:inherit;font-weight:bold;flex:1;padding:8px;border-radius:10px;border:3px solid #3C4090;background:#fff;color:#3C4090;cursor:pointer}
+.modebtns button.on{background:#3C4090;color:#fff}
+.pw{display:none;margin-top:10px;gap:8px}
+.pw.on{display:flex}
+.pw input{font:inherit;flex:1;padding:6px 10px;border-radius:8px;border:2px solid #3C4090;min-width:0}
+.pw button,.smallbtn{font:inherit;font-weight:bold;padding:6px 14px;border-radius:8px;border:0;background:#0E7C7B;color:#fff;cursor:pointer}
+.smallbtn.red{background:#D72323}
+.msg{margin-top:8px;color:#6b6e96;font-size:.86em;min-height:1.2em}
+.why3{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:6px}
+.why3 .card{padding:12px 18px;line-height:1.25}
+.why3 .card b{color:#3C4090;display:block}
+</style>
+
+<section class="slide navy" data-title="The CLIL Cup: how it works">
+  <div class="cupmode"><span class="dot"></span><span class="ml">Practice scores</span><span class="st"></span></div>
+  <h1>The CLIL Cup 🏆</h1>
+  <div class="setup">
+    <div>
+      <ul class="goals" style="margin:4px 0;line-height:1.4;font-size:28px">
+        <li>You play in 9 teams. Each team is a class from the house cup.</li>
+        <li>Each team gets one whiteboard and writes its answer in English.</li>
+        <li>You have 20 seconds. When you hear the beep, hold your board up.</li>
+        <li>A right answer earns points for your class in the house cup.</li>
+      </ul>
+    </div>
+    <div class="card nostep" style="padding:14px 20px">
+      <b>Where do the points go?</b>
+      <div class="modebtns"><button data-mode="practice">Practice scores</button><button data-mode="live">Real house cup</button></div>
+      <div class="pw"><input type="password" placeholder="House cup staff password"><button>Log in</button></div>
+      <div class="msg"></div>
+      <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button class="smallbtn" data-act="reset">Start a new quiz</button><button class="smallbtn red" data-act="giveback" style="display:none">Give the meeting points back</button></div>
+    </div>
+  </div>
+  <div class="teamhint">These are the 9 teams. Every team sits at its own table.</div>
+  <div class="teams nostep"></div>
+  <div class="notes">THE CLIL CUP (5 minutes in total: 5 questions of about 50 seconds each, then the winner).<br>Before the meeting: choose where the points go. "Real house cup" sends every point straight to the house cup site, so colleagues can watch the scores change on their phones (fahgorissen-hash.github.io/TTO-house-cup). After the quiz, "Give the meeting points back" takes every meeting point out of the cup again. "Practice scores" keeps the scores in this page only.<br>SHOW-OFF: this is a normal HTML lesson page, so the timer, notes, pen, overview and full screen buttons in the bar all work here too.</div>
+</section>
+
+<section class="slide navy" data-title="Question 1: CLIL" data-q="q1" data-pts="1">
+  <div class="cupmode"><span class="dot"></span><span class="ml">Practice scores</span><span class="st"></span></div>
+  <h1>Question 1 of 5</h1>
+  <div class="qwrap">
+    <div>
+      <div class="qtext">What do the letters C, L, I and L in CLIL stand for?<small>Write the four words on your whiteboard.</small></div>
+      <div class="ans step" data-s="1"><b class="big">CLIL stands for Content and Language Integrated Learning.</b><br>You teach a subject through another language, and both the subject and the language are learning goals.</div>
+    </div>
+    <button class="boards nostep" data-sec="20"></button>
+  </div>
+  <div class="teamhint">Click every team that had the right answer: +1 point.</div>
+  <div class="teams nostep"></div>
+  <div class="notes">Read the question aloud, then click the round timer: 20 seconds, beep, boards up. Press → (or click the slide) to show the answer. Then click the teams that were right; a second click takes the point back.<br>SHOW-OFF: the countdown and the beep are built in, and the points go straight to the cup: no tokens to count.</div>
+</section>
+
+<section class="slide navy" data-title="Question 2: the 4 Cs" data-q="q2" data-pts="1">
+  <div class="cupmode"><span class="dot"></span><span class="ml">Practice scores</span><span class="st"></span></div>
+  <h1>Question 2 of 5</h1>
+  <div class="qwrap">
+    <div>
+      <div class="qtext">Coyle describes CLIL with 4 Cs. Name all four Cs.<small>You only get the point with all four Cs on your board.</small></div>
+      <div class="ans step" data-s="1"><div class="cs">
+        <div><b>Content:</b> the knowledge and skills of the subject.</div>
+        <div><b>Communication:</b> the language students learn and use.</div>
+        <div><b>Cognition:</b> the thinking skills, for example comparing and explaining.</div>
+        <div><b>Culture:</b> awareness of yourself and others (also called Community).</div></div></div>
+    </div>
+    <button class="boards nostep" data-sec="20"></button>
+  </div>
+  <div class="teamhint">Click every team with all four Cs: +1 point.</div>
+  <div class="teams nostep"></div>
+  <div class="notes">Accept "Community" for Culture. Ask one team to say which C is hardest to plan for in their own subject.</div>
+</section>
+
+<section class="slide navy" data-title="Question 3: BICS or CALP" data-q="q3" data-pts="1">
+  <div class="cupmode"><span class="dot"></span><span class="ml">Practice scores</span><span class="st"></span></div>
+  <h1>Question 3 of 5</h1>
+  <div class="qwrap">
+    <div>
+      <div class="qtext">Cummins makes a difference between BICS and CALP. Which of the two takes students longer to develop?<small>Write BICS or CALP on your whiteboard.</small></div>
+      <div class="ans step" data-s="1"><b class="big">CALP takes longer: about 5 to 7 years.</b><br>BICS (Basic Interpersonal Communicative Skills) is everyday language: about 2 years. CALP (Cognitive Academic Language Proficiency) is the language of your subject. A student who chats fluently can still struggle with the language of your subject.</div>
+    </div>
+    <button class="boards nostep" data-sec="20"></button>
+  </div>
+  <div class="teamhint">Click every team with CALP: +1 point.</div>
+  <div class="teams nostep"></div>
+  <div class="notes">Link to the house cup: the tokens (and now the cup) reward BICS in the corridor; our lessons have to build CALP.</div>
+</section>
+
+<section class="slide navy" data-title="Question 4: the mother tongue" data-q="q4" data-pts="1">
+  <div class="cupmode"><span class="dot"></span><span class="ml">Practice scores</span><span class="st"></span></div>
+  <h1>Question 4 of 5</h1>
+  <div class="qwrap">
+    <div>
+      <div class="qtext">True or false? In a CLIL lesson, students should never use their mother tongue.<small>Write TRUE or FALSE on your whiteboard.</small></div>
+      <div class="ans step" data-s="1"><b class="big">False.</b> A planned switch to the mother tongue can help students make sense of new content (Kirschner): input in English, sense-making in Dutch, the final answer in English again. The mother tongue is never the final stopping point, and the switch is planned, not random.</div>
+    </div>
+    <button class="boards nostep" data-sec="20"></button>
+  </div>
+  <div class="teamhint">Click every team with FALSE: +1 point.</div>
+  <div class="teams nostep"></div>
+  <div class="notes">Expect discussion: our "No Dutch zone" stays the default. The point is that a switch can be a planned tool, after which students still produce English.</div>
+</section>
+
+<section class="slide navy" data-title="Question 5: generative learning (double points)" data-q="q5" data-pts="2">
+  <div class="cupmode"><span class="dot"></span><span class="ml">Practice scores</span><span class="st"></span></div>
+  <h1>Question 5 of 5 <span class="dbl">DOUBLE POINTS</span></h1>
+  <div class="qwrap">
+    <div>
+      <div class="qtext">Fiorella and Mayer describe eight generative learning strategies. Name three of them.<small>Three right strategies on your board earn 2 points.</small></div>
+      <div class="ans step" data-s="1"><b class="big">The eight strategies are:</b><div class="gl"><span>summarise</span><span>map</span><span>draw</span><span>imagine</span><span>self-test</span><span>self-explain</span><span>teach</span><span>enact</span></div><div style="margin-top:6px">Students produce something new from what they learnt, so they process it deeply.</div></div>
+    </div>
+    <button class="boards nostep" data-sec="20"></button>
+  </div>
+  <div class="teamhint">Click every team with three right strategies: +2 points.</div>
+  <div class="teams nostep"></div>
+  <div class="notes">From the Kirschner talk. Accept close wording (mind map / concept map = map, explain to someone = teach, quiz yourself = self-test).</div>
+</section>
+
+<section class="slide navy" data-title="And the CLIL Cup goes to…" data-final="1">
+  <div class="cupmode"><span class="dot"></span><span class="ml">Practice scores</span><span class="st"></span></div>
+  <h1>And the CLIL Cup goes to…</h1>
+  <div class="rank"></div>
+  <div class="step" data-s="1" data-reveal="1" style="margin-top:22px;text-align:center"><a class="smallbtn" href="https://fahgorissen-hash.github.io/TTO-house-cup/" target="_blank" style="text-decoration:none;display:inline-block;padding:10px 26px">Open the house cup</a></div>
+  <canvas id="confetti"></canvas>
+  <div class="notes">Click once: the scores fly in from the lowest to the highest, the winner gets the crown and confetti. In "Real house cup" mode, show the house cup site on a phone or in a second tab: the points are already there. Afterwards, go back to slide 1 and click "Give the meeting points back".</div>
+</section>
+
+<section class="slide navy" data-title="What you just saw">
+  <h1>What you just saw</h1>
+  <div class="why3">
+    <div class="card"><b>The house cup counts for you.</b>A click on a team sends the points to the house cup at once. There are no tokens to hand out, count or lose.</div>
+    <div class="card"><b>Everyone can see the scores.</b>Students follow the house cup on their phones and on the screen, per class and per year.</div>
+    <div class="card"><b>A lesson is a web page.</b>The countdown, the beep, the answers on a click and the scores are built into the lesson. It works in every browser, also offline.</div>
+    <div class="card"><b>You give points in any lesson.</b>Use the house cup site in your own lessons, with or without HTML: one click per point.</div>
+  </div>
+  <div class="notes">Close: show the teacher view of the house cup (add ?teacher=1 to the link) and explain how colleagues get the staff password.</div>
+</section>
+
+<script>
+(function(){
+'use strict';
+// CLIL Cup: points go to a practice scoreboard (this browser only) or to the real house cup.
+var API_URL='https://script.google.com/macros/s/AKfycbxKoWWONPV4T9TAaUJtrS1ahORDLYYdvkIOWIAF3AYDCLthngUyFcYoYmDFPmA_6ZBh/exec';
+var TEAMS=['1VTa','1VTb','1HVT','2VTa','2VTb','2HT','3VTa','3VTb','3HT'];
+var KEY='clilcup';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null;}catch(e){return null;}}
+var st=load()||{mode:'practice',got:{},ledger:{}};   // got: {q1:{'2HT':1}}, ledger: points sent to the real cup per team
+st.got=st.got||{};st.ledger=st.ledger||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function cupPw(){try{return localStorage.getItem('cup')||'';}catch(e){return '';}}   // same key as the house cup teacher page
+var pw=cupPw(),queue=[],sending=false,status='';
+var stage=document.getElementById('stage');
+function total(t){var p=0;Object.keys(st.got).forEach(function(q){p+=st.got[q][t]||0;});return p;}
+function all(sel){return Array.prototype.slice.call(stage.querySelectorAll(sel));}
+function setStatus(s){status=s;drawMode();}
+function drawMode(){
+  var live=st.mode==='live';
+  all('.cupmode').forEach(function(m){m.classList.toggle('live',live);
+    m.querySelector('.ml').textContent=live?'Real house cup':'Practice scores';
+    m.querySelector('.st').textContent=status?'· '+status:'';});
+  all('.modebtns button').forEach(function(b){b.classList.toggle('on',b.dataset.mode===st.mode);});
+  all('.pw').forEach(function(p){p.classList.toggle('on',live&&!pw);});
+  var owed=Object.keys(st.ledger).some(function(t){return st.ledger[t];});
+  all('[data-act=giveback]').forEach(function(b){b.style.display=owed?'':'none';});
+}
+function msg(t){all('.msg').forEach(function(m){m.textContent=t;});}
+function api(body){
+  return fetch(API_URL,body?{method:'POST',body:JSON.stringify(body)}:{}).then(function(r){return r.json();})
+    .then(function(d){if(d.error)throw new Error(d.error);return d;});
+}
+function send(){
+  if(sending||!queue.length)return;
+  if(!pw){setStatus('log in on slide 1');return;}
+  sending=true;setStatus('saving…');
+  var q=queue[0];
+  api({action:'change',password:pw,className:q.team,delta:q.delta}).then(function(){
+    queue.shift();sending=false;st.ledger[q.team]=(st.ledger[q.team]||0)+q.delta;save();
+    setStatus(queue.length?'saving…':(q.delta>0?'+':'')+q.delta+' for '+q.team+' is in the cup ✓');
+    if(!queue.length&&q.delta<0&&!Object.keys(st.ledger).some(function(t){return st.ledger[t];}))msg('All meeting points are out of the house cup again.');
+    drawMode();send();
+  }).catch(function(e){sending=false;
+    if(e.message==='Wrong password'){pw='';try{localStorage.removeItem('cup');}catch(x){}}
+    setStatus('not saved: '+e.message);msg('Not saved: '+e.message+'. Points will be sent after you log in.');drawMode();});
+}
+function cup(team,delta){if(st.mode!=='live')return;queue.push({team:team,delta:delta});send();}
+function drawTeams(){
+  all('section.slide').forEach(function(sec){
+    var box=sec.querySelector('.teams');if(!box)return;
+    var q=sec.dataset.q,pts=+(sec.dataset.pts||1);
+    box.textContent='';
+    TEAMS.forEach(function(t){
+      var b=document.createElement('button');b.className='team';
+      var got=q&&st.got[q]&&st.got[q][t];if(got)b.classList.add('got');
+      b.innerHTML='<span class="tn"></span><span class="tp"></span>';
+      b.querySelector('.tn').textContent=t;b.querySelector('.tp').textContent=total(t)+(total(t)===1?' pt':' pts');
+      if(q)b.onclick=function(e){e.stopPropagation();
+        st.got[q]=st.got[q]||{};
+        var d=st.got[q][t]?-pts:pts;
+        if(d>0)st.got[q][t]=pts;else delete st.got[q][t];
+        save();cup(t,d);drawTeams();
+        var nb=all('section.slide.on .team').filter(function(x){return x.querySelector('.tn').textContent===t;})[0];
+        if(nb&&d>0){var p=document.createElement('span');p.className='pop';p.textContent='+'+pts;nb.appendChild(p);ding(880);}
+      };
+      box.appendChild(b);
+    });
+  });
+}
+// sound (Web Audio: no files needed)
+var AC=null;
+function ding(f,len){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();
+  o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.25,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(len||.25));
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(len||.25));}catch(e){}}
+// boards-up countdown
+all('.boards').forEach(function(b){
+  var sec=+b.dataset.sec||20,left=sec,run=null;
+  b.innerHTML='<svg viewBox="0 0 40 40"><circle class="rb" cx="20" cy="20" r="17"/><circle class="rf" cx="20" cy="20" r="17" pathLength="100" transform="rotate(-90 20 20)"/></svg><span class="bn"></span><span class="bl"></span>';
+  var rf=b.querySelector('.rf'),bn=b.querySelector('.bn'),bl=b.querySelector('.bl');
+  function show(){bn.textContent=left?left:'UP!';bl.textContent=left?(run?'seconds':'click to start'):'Boards up!';
+    rf.style.strokeDashoffset=String(100-100*left/sec);b.classList.toggle('low',left<=5&&left>0);b.classList.toggle('up',!left);}
+  b.reset=function(){clearInterval(run);run=null;left=sec;show();};
+  b.onclick=function(e){e.stopPropagation();
+    if(!left){b.reset();return;}
+    if(run){clearInterval(run);run=null;show();return;}
+    ding(660,.12);
+    run=setInterval(function(){left--;if(left<=3&&left>0)ding(520,.12);if(!left){clearInterval(run);run=null;ding(990,.9);}show();},1000);show();};
+  show();
+});
+// final: ranking + crown + confetti
+function ranking(){
+  var sec=stage.querySelector('section[data-final]'),box=sec.querySelector('.rank');
+  var list=TEAMS.map(function(t){return {t:t,p:total(t)};}).sort(function(a,b){return b.p-a.p||a.t.localeCompare(b.t);});
+  var max=Math.max(1,list[0].p);box.textContent='';
+  list.forEach(function(o){
+    var rank=1+list.filter(function(x){return x.p>o.p;}).length;
+    var c=document.createElement('div');c.className='rcard';
+    c.innerHTML='<div class="rr"><span></span><span></span></div><div class="rbar"><div class="rfill"></div></div>';
+    c.querySelector('.rr span').textContent=(rank===1&&o.p>0?'👑 ':rank+'. ')+o.t;
+    c.querySelector('.rr span:last-child').textContent=o.p+(o.p===1?' pt':' pts');
+    c.dataset.w=100*o.p/max;if(rank===1&&o.p>0)c.dataset.win=1;
+    box.appendChild(c);
+  });
+  return all('section[data-final] .rcard');
+}
+var timers=[];
+function playFinal(){
+  var cards=ranking();timers.forEach(clearTimeout);timers=[];
+  cards.slice().reverse().forEach(function(c,i){timers.push(setTimeout(function(){c.classList.add('in');c.querySelector('.rfill').style.width=c.dataset.w+'%';ding(400+i*60,.15);
+    if(i===cards.length-1){all('section[data-final] .rcard[data-win]').forEach(function(w){w.classList.add('win');});confetti();ding(1046,1.2);}},450*i));});
+}
+function confetti(){
+  var cv=document.getElementById('confetti');cv.width=1280;cv.height=720;var ctx=cv.getContext('2d');
+  var cols=['#D72323','#3C4090','#ffd54a','#0E7C7B','#A63D95'],P=[];
+  for(var i=0;i<160;i++)P.push({x:640+(Math.random()-.5)*300,y:300,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[i%5],a:Math.random()*6});
+  var n=0;(function f(){ctx.clearRect(0,0,1280,720);P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r);ctx.restore();});
+    if(++n<160)requestAnimationFrame(f);else ctx.clearRect(0,0,1280,720);})();
+}
+// watch which slide/step is on (the lesson player toggles classes)
+var wasFinal=false;
+new MutationObserver(function(){
+  var fin=stage.querySelector('section[data-final].on'),shown=fin&&fin.querySelector('[data-reveal].shown');
+  if(shown&&!wasFinal){wasFinal=true;playFinal();}
+  if(!shown&&wasFinal){wasFinal=false;timers.forEach(clearTimeout);ranking();}
+}).observe(stage,{subtree:true,attributes:true,attributeFilter:['class']});
+// slide 1 controls
+all('.modebtns button').forEach(function(b){b.onclick=function(e){e.stopPropagation();st.mode=b.dataset.mode;save();status='';
+  msg(st.mode==='live'?(pw?'Every point now goes straight to the house cup.':'Log in with the house cup staff password.'):'Scores stay in this page; the house cup is not touched.');drawMode();};});
+all('.pw button').forEach(function(b){b.onclick=function(e){e.stopPropagation();var v=b.parentNode.querySelector('input').value;
+  api({action:'login',password:v}).then(function(){pw=v;try{localStorage.setItem('cup',v);}catch(x){}msg('Logged in. Every point now goes straight to the house cup.');drawMode();send();})
+  .catch(function(er){msg(er.message==='Wrong password'?'Wrong password.':'Could not reach the house cup: '+er.message);});};});
+all('.pw input').forEach(function(i){i.onkeydown=function(e){e.stopPropagation();if(e.key==='Enter')i.parentNode.querySelector('button').click();};i.onclick=function(e){e.stopPropagation();};});
+all('[data-act=reset]').forEach(function(b){b.onclick=function(e){e.stopPropagation();st.got={};save();drawTeams();ranking();
+  msg(Object.keys(st.ledger).some(function(t){return st.ledger[t];})?'New quiz started. The earlier meeting points are still in the house cup: give them back first if you want.':'New quiz started: every team has 0 points.');};});
+all('[data-act=giveback]').forEach(function(b){b.onclick=function(e){e.stopPropagation();
+  if(!pw){msg('Log in first, then give the points back.');st.mode='live';drawMode();return;}
+  var n=0;Object.keys(st.ledger).forEach(function(t){var d=st.ledger[t];while(d){var s=Math.max(-50,Math.min(50,-d));queue.push({team:t,delta:s});d+=s;n++;}});
+  msg(n?'Taking the meeting points out of the house cup…':'There are no meeting points in the house cup.');send();};});
+drawTeams();drawMode();ranking();
+})();
+</script>
