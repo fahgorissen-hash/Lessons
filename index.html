@@ -33,20 +33,20 @@
 </style>
 </head>
 <body>
-<header><h1>Maths: lessons and study guides</h1><div class="modes"><button id="mL">Lessons</button><button id="mG">Study guides</button><button id="mP">Practice (the Straet)</button></div><nav id="nav"></nav></header>
+<header><h1>Maths: lessons and study guides</h1><div class="modes"><button id="mL">Lessons</button><button id="mG">Study guides</button><button id="mP">Practice</button></div><nav id="nav"></nav></header>
 <main>
 <p class="intro">Choose your class, then your lesson. Everything opens in your browser.</p>
 <div id="list"></div>
 </main>
 <script>
 const CLASSES=['1HVT','2HT','2VTb','3HT','3VT'];
-const STRAET='https://fahgorissen-hash.github.io/Maths-practice-SNLTTO/';
+const PRACTICE='https://fahgorissen-hash.github.io/Maths-practice-SNLTTO/';
 const CH={'1HVT':['Numbers','Plane figures','Relations','Processing data','Geometric calculations','Equations','Geometric reasoning','Algebra'],
 '2HT':['Numbers','Solid geometry','Relationships','Probability',"Pythagoras' theorem",'Equations and inequalities','Geometric reasoning','Algebra'],
 '3HT':['Numbers and variables','Geometric reasoning','Relations','Statistics','Equations and inequalities','Trigonometry','Exponential growth','Select topics'],
 '3VT':['Numbers','Trigonometry','Functions','Statistics','Equations and inequalities','Exponential growth','Geometric reasoning','Select topics']};
 CH['2VTb']=CH['2HT'];
-function prac(cls,ch){return STRAET+(cls==='2VTb'?'2vt':cls.toLowerCase())+'-chapter-'+ch+'/';}
+function prac(cls,ch){return PRACTICE+(cls==='2VTb'?'2vt':cls.toLowerCase())+'-chapter-'+ch+'/';}
 function key(l){return l.lesson.replace(/\s/g,'');}
 fetch('lessons.json').then(r=>r.json()).then(all=>{
   const nav=document.getElementById('nav'), list=document.getElementById('list');
@@ -71,7 +71,7 @@ fetch('lessons.json').then(r=>r.json()).then(all=>{
     setMode('P');cls=cls||CLASSES[0];
     [...nav.children].forEach(b=>b.classList.toggle('on',b.textContent===cls));
     history.replaceState(null,'','#practice-'+cls);
-    intro.innerHTML='Choose your class, then your chapter. You practise on the Straet: it opens in a new tab. <a target="_blank" href="'+STRAET+'">Open the whole Straet ↗</a>';
+    intro.innerHTML='Choose your class, then your chapter. Your practice opens in a new tab. <a target="_blank" href="'+PRACTICE+'">Open all practice pages ↗</a>';
     const now=new Set(all.filter(l=>l.class===cls).map(l=>l.chapter));
     list.innerHTML='<h2>Practice · '+cls+'</h2><ul>'+CH[cls].map((t,i)=>'<li><a target="_blank" href="'+prac(cls,i+1)+'"><span class="nr">Ch '+(i+1)+'</span><span>'+t+'</span>'+(now.has(i+1)?'<span class="tag now">now in class</span>':'')+'<span class="tag">practise ↗</span></a></li>').join('')+'</ul>';
   }
