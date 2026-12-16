@@ -16,14 +16,18 @@ foot: The CLIL Cup · staff meeting
 .cupmode.live .dot{background:#5be08a;box-shadow:0 0 0 4px rgba(91,224,138,.35)}
 .cupmode .st{font-weight:normal;opacity:.9}
 .teams{position:absolute;left:40px;right:40px;bottom:46px;display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
-.team{font:inherit;border:3px solid #d9d7ea;border-left:8px solid #A63D95;border-radius:10px;background:#fff;color:#26285E;padding:6px 4px 4px;cursor:pointer;text-align:center;line-height:1.1;position:relative}
+.team{border:3px solid #d9d7ea;border-left:8px solid #A63D95;border-radius:10px;background:#fff;color:#26285E;padding:6px 4px 6px;text-align:center;line-height:1.1;position:relative}
+.team .pm{display:flex;gap:6px;margin-top:6px}
+.team .pm button{font:inherit;font-weight:bold;flex:1;border:0;border-radius:8px;padding:2px 0;color:#fff;background:#0E7C7B;cursor:pointer;font-size:1em}
+.team .pm button.mi{background:#D72323}
+.team .pop.neg{color:#D72323}
 .team .tn{display:block;font-weight:bold;font-size:.93em}
 .team .tp{display:block;font-size:.86em;color:#6b6e96}
 .team.got{background:#3C4090;color:#fff;border-color:#3C4090;border-left-color:#ffd54a}
 .team.got .tp{color:#ffd54a}
 .team .pop{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-weight:bold;color:#0E7C7B;font-size:1.1em;pointer-events:none;animation:pop 1s ease-out forwards}
 @keyframes pop{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-50px)}}
-.teamhint{position:absolute;left:40px;right:40px;bottom:122px;font-size:.86em;color:#6b6e96;text-align:center}
+.teamhint{position:absolute;left:40px;right:40px;bottom:166px;font-size:.86em;color:#6b6e96;text-align:center}
 .qwrap{display:grid;grid-template-columns:1fr 210px;gap:28px;align-items:start}
 .qtext{font-size:1.25em;font-weight:bold;line-height:1.25;color:#26285E}
 .qtext small{display:block;font-size:.8em;font-weight:normal;color:#6b6e96;margin-top:8px}
@@ -102,9 +106,9 @@ foot: The CLIL Cup · staff meeting
     </div>
     <button class="boards nostep" data-sec="20"></button>
   </div>
-  <div class="teamhint">Click every team that had the right answer: +1 point.</div>
+  <div class="teamhint">Click + for every team with the right answer.</div>
   <div class="teams nostep"></div>
-  <div class="notes">Read the question aloud, then click the round timer: 20 seconds, beep, boards up. Press → (or click the slide) to show the answer. Then click the teams that were right; a second click takes the point back.<br>SHOW-OFF: the countdown and the beep are built in, and the points go straight to the cup: no tokens to count.</div>
+  <div class="notes">Read the question aloud, then click the round timer: 20 seconds, beep, boards up. Press → (or click the slide) to show the answer. Then click + for the teams that were right; − takes a point away again (one point per click).<br>SHOW-OFF: the countdown and the beep are built in, and the points go straight to the cup: no tokens to count.</div>
 </section>
 
 <section class="slide navy" data-title="Question 2: the 4 Cs" data-q="q2" data-pts="1">
@@ -121,7 +125,7 @@ foot: The CLIL Cup · staff meeting
     </div>
     <button class="boards nostep" data-sec="20"></button>
   </div>
-  <div class="teamhint">Click every team with all four Cs: +1 point.</div>
+  <div class="teamhint">Click + for every team with all four Cs.</div>
   <div class="teams nostep"></div>
   <div class="notes">Accept "Community" for Culture. Ask one team to say which C is hardest to plan for in their own subject.</div>
 </section>
@@ -136,7 +140,7 @@ foot: The CLIL Cup · staff meeting
     </div>
     <button class="boards nostep" data-sec="20"></button>
   </div>
-  <div class="teamhint">Click every team with CALP: +1 point.</div>
+  <div class="teamhint">Click + for every team with CALP.</div>
   <div class="teams nostep"></div>
   <div class="notes">Link to the house cup: the tokens (and now the cup) reward BICS in the corridor; our lessons have to build CALP.</div>
 </section>
@@ -151,7 +155,7 @@ foot: The CLIL Cup · staff meeting
     </div>
     <button class="boards nostep" data-sec="20"></button>
   </div>
-  <div class="teamhint">Click every team with FALSE: +1 point.</div>
+  <div class="teamhint">Click + for every team with FALSE.</div>
   <div class="teams nostep"></div>
   <div class="notes">Expect discussion: our "No Dutch zone" stays the default. The point is that a switch can be a planned tool, after which students still produce English.</div>
 </section>
@@ -166,7 +170,7 @@ foot: The CLIL Cup · staff meeting
     </div>
     <button class="boards nostep" data-sec="20"></button>
   </div>
-  <div class="teamhint">Click every team with three right strategies: +2 points.</div>
+  <div class="teamhint">Click + twice for every team with three right strategies.</div>
   <div class="teams nostep"></div>
   <div class="notes">From the Kirschner talk. Accept close wording (mind map / concept map = map, explain to someone = teach, quiz yourself = self-test).</div>
 </section>
@@ -250,23 +254,24 @@ function send(){
 }
 function cup(team,delta){if(st.mode!=='live')return;queue.push({team:team,delta:delta});send();}
 function drawTeams(){
+  // RULE (Frank 16 Dec): every house cup control has a + and a − button, one point per click
   all('section.slide').forEach(function(sec){
     var box=sec.querySelector('.teams');if(!box)return;
-    var q=sec.dataset.q,pts=+(sec.dataset.pts||1);
+    var q=sec.dataset.q||'free';
     box.textContent='';
     TEAMS.forEach(function(t){
-      var b=document.createElement('button');b.className='team';
-      var got=q&&st.got[q]&&st.got[q][t];if(got)b.classList.add('got');
-      b.innerHTML='<span class="tn"></span><span class="tp"></span>';
-      b.querySelector('.tn').textContent=t;b.querySelector('.tp').textContent=server?total(t)+(total(t)===1?' pt':' pts'):'…';b.title=quiz(t)+' quiz points';
-      if(q)b.onclick=function(e){e.stopPropagation();
-        st.got[q]=st.got[q]||{};
-        var d=st.got[q][t]?-pts:pts;
-        if(d>0)st.got[q][t]=pts;else delete st.got[q][t];
+      var b=document.createElement('div');b.className='team';
+      if(st.got[q]&&st.got[q][t]>0)b.classList.add('got');
+      b.innerHTML='<span class="tn"></span><span class="tp"></span><span class="pm"><button class="mi" title="Take one point away">−</button><button class="pl" title="Give one point">+</button></span>';
+      b.querySelector('.tn').textContent=t;b.querySelector('.tp').textContent=server?total(t)+(total(t)===1?' pt':' pts'):'…';
+      function give(d){return function(e){e.stopPropagation();
+        if(d<0&&server&&total(t)<=0)return;
+        st.got[q]=st.got[q]||{};st.got[q][t]=(st.got[q][t]||0)+d;if(!st.got[q][t])delete st.got[q][t];
         save();cup(t,d);drawTeams();
         var nb=all('section.slide.on .team').filter(function(x){return x.querySelector('.tn').textContent===t;})[0];
-        if(nb&&d>0){var p=document.createElement('span');p.className='pop';p.textContent='+'+pts;nb.appendChild(p);ding(880);}
-      };
+        if(nb){var p=document.createElement('span');p.className='pop'+(d<0?' neg':'');p.textContent=(d>0?'+1':'−1');nb.appendChild(p);ding(d>0?880:330);}
+      };}
+      b.querySelector('.mi').onclick=give(-1);b.querySelector('.pl').onclick=give(1);
       box.appendChild(b);
     });
   });
