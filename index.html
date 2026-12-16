@@ -26,21 +26,33 @@
   .modes{margin-top:14px;display:flex;gap:10px}
   .modes button{font-family:inherit;font-weight:bold;font-size:20px;border:2px solid #fff;background:transparent;color:#fff;border-radius:10px;padding:8px 22px;cursor:pointer}
   .modes a.ext{font-weight:bold;font-size:20px;border:2px solid #ffd54a;color:#ffd54a;border-radius:10px;padding:8px 22px;text-decoration:none}
+  h3 a.prac{float:right;font-size:16px;font-weight:bold;color:#26285e;background:#ffd54a;border-radius:14px;padding:3px 12px;text-decoration:none}
+  li a .now{background:#ffd54a;color:#26285e}
+  .tag.now+.tag{margin-left:8px}
   .modes button.on{background:#fff;color:#3c4090}
 </style>
 </head>
 <body>
-<header><h1>Maths: lessons and study guides</h1><div class="modes"><button id="mL">Lessons</button><button id="mG">Study guides</button><a class="ext" href="https://fahgorissen-hash.github.io/Maths-practice-SNLTTO/">The Straet: practice ↗</a></div><nav id="nav"></nav></header>
+<header><h1>Maths: lessons and study guides</h1><div class="modes"><button id="mL">Lessons</button><button id="mG">Study guides</button><button id="mP">Practice (the Straet)</button></div><nav id="nav"></nav></header>
 <main>
 <p class="intro">Choose your class, then your lesson. Everything opens in your browser.</p>
 <div id="list"></div>
 </main>
 <script>
 const CLASSES=['1HVT','2HT','2VTb','3HT','3VT'];
+const STRAET='https://fahgorissen-hash.github.io/Maths-practice-SNLTTO/';
+const CH={'1HVT':['Numbers','Plane figures','Relations','Processing data','Geometric calculations','Equations','Geometric reasoning','Algebra'],
+'2HT':['Numbers','Solid geometry','Relationships','Probability',"Pythagoras' theorem",'Equations and inequalities','Geometric reasoning','Algebra'],
+'3HT':['Numbers and variables','Geometric reasoning','Relations','Statistics','Equations and inequalities','Trigonometry','Exponential growth','Select topics'],
+'3VT':['Numbers','Trigonometry','Functions','Statistics','Equations and inequalities','Exponential growth','Geometric reasoning','Select topics']};
+CH['2VTb']=CH['2HT'];
+function prac(cls,ch){return STRAET+(cls==='2VTb'?'2vt':cls.toLowerCase())+'-chapter-'+ch+'/';}
 function key(l){return l.lesson.replace(/\s/g,'');}
 fetch('lessons.json').then(r=>r.json()).then(all=>{
   const nav=document.getElementById('nav'), list=document.getElementById('list');
+  let mode='L';
   function show(cls){
+    if(mode==='P')return practice(cls);
     [...nav.children].forEach(b=>b.classList.toggle('on',b.textContent===cls));
     history.replaceState(null,'','#'+cls);
     const mine=all.filter(l=>l.class===cls);
@@ -48,24 +60,33 @@ fetch('lessons.json').then(r=>r.json()).then(all=>{
     list.innerHTML='<h2>'+cls+'</h2>'+(mine.length?'':'<p>No lessons yet.</p>');
     for(const ch of chapters){
       const ls=mine.filter(l=>l.chapter===ch).sort((a,b)=>key(a).localeCompare(key(b),undefined,{numeric:true}));
-      list.insertAdjacentHTML('beforeend','<h3>Chapter '+ch+(ls[0].chapterTitle?' · '+ls[0].chapterTitle:'')+'</h3><ul>'+
+      list.insertAdjacentHTML('beforeend','<h3>Chapter '+ch+(ls[0].chapterTitle?' · '+ls[0].chapterTitle:'')+' <a class="prac" target="_blank" href="'+prac(cls,ch)+'">Practice chapter '+ch+' ↗</a></h3><ul>'+
         ls.map(l=>'<li><a href="'+l.href+'"><span class="nr">'+l.lesson+'</span><span>'+l.title+(l.ex?' <small>('+l.ex+')</small>':'')+'</span></a></li>').join('')+'</ul>');
     }
   }
   CLASSES.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);nav.appendChild(b);});
-  const intro=document.querySelector('p.intro'), mL=document.getElementById('mL'), mG=document.getElementById('mG');
+  const intro=document.querySelector('p.intro'), mL=document.getElementById('mL'), mG=document.getElementById('mG'), mP=document.getElementById('mP');
+  function setMode(m){mode=m;mL.classList.toggle('on',m==='L');mG.classList.toggle('on',m==='G');mP.classList.toggle('on',m==='P');nav.style.display=m==='G'?'none':'';}
+  function practice(cls){
+    setMode('P');cls=cls||CLASSES[0];
+    [...nav.children].forEach(b=>b.classList.toggle('on',b.textContent===cls));
+    history.replaceState(null,'','#practice-'+cls);
+    intro.innerHTML='Choose your class, then your chapter. You practise on the Straet: it opens in a new tab. <a target="_blank" href="'+STRAET+'">Open the whole Straet ↗</a>';
+    const now=new Set(all.filter(l=>l.class===cls).map(l=>l.chapter));
+    list.innerHTML='<h2>Practice · '+cls+'</h2><ul>'+CH[cls].map((t,i)=>'<li><a target="_blank" href="'+prac(cls,i+1)+'"><span class="nr">Ch '+(i+1)+'</span><span>'+t+'</span>'+(now.has(i+1)?'<span class="tag now">now in class</span>':'')+'<span class="tag">practise ↗</span></a></li>').join('')+'</ul>';
+  }
   function guides(){
-    mG.classList.add('on');mL.classList.remove('on');nav.style.display='none';history.replaceState(null,'','#guides');
+    setMode('G');history.replaceState(null,'','#guides');
     intro.textContent='Choose your class to open its study guide: every lesson with its homework.';
     list.innerHTML='<h2>Study guides · trimester 2</h2><ul>'+CLASSES.map(c=>'<li><a href="studyguides/'+c+'.html"><span class="nr">'+c+'</span><span>Study guide '+c+'</span></a></li>').join('')+'</ul>';
   }
   function lessons(cls){
-    mL.classList.add('on');mG.classList.remove('on');nav.style.display='';
+    setMode('L');
     intro.textContent='Choose your class, then your lesson. Everything opens in your browser.';show(cls||CLASSES[0]);
   }
-  mL.onclick=()=>lessons();mG.onclick=guides;
+  mL.onclick=()=>lessons();mG.onclick=guides;mP.onclick=()=>practice();
   const h=decodeURIComponent(location.hash.slice(1));
-  if(h==='guides')guides();else lessons(CLASSES.includes(h)?h:CLASSES[0]);
+  if(h==='guides')guides();else if(h.startsWith('practice'))practice(CLASSES.includes(h.slice(9))?h.slice(9):CLASSES[0]);else lessons(CLASSES.includes(h)?h:CLASSES[0]);
 });
 </script>
 <p style="text-align:center;font-size:12px;color:#888;margin:30px 0 12px">Some pictures: <a href="https://github.com/jdecked/twemoji" style="color:#888">Twemoji</a>, CC-BY 4.0.</p>
