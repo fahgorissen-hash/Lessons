@@ -162,3 +162,20 @@ section.slide.hwslide{padding-top:82px}
 /* spaced entry ticket: answer beside the options so the 1-5 confidence check fits (Frank 16 Dec) */
 section.spaced .mc>div:last-child{display:flex;flex-wrap:wrap;align-items:center;column-gap:36px}
 section.spaced .mc .q{flex-basis:100%}
+/* 3HT PO 2 tally slide (Frank 16 Dec): answers crossed out one by one, tally marks per class */
+.tallyrow{display:flex;gap:28px;align-items:flex-start}
+.chips{display:grid;grid-template-columns:repeat(5,64px);gap:8px;margin:0}
+.chips .chip{position:relative;display:inline-block;text-align:center;font-size:26px;padding:1px 6px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.chips .strike{position:absolute;left:4px;right:4px;top:50%;height:3px;background:#d72323;transform:rotate(-14deg)}
+table.tally td,table.tally th{font-size:26px;padding:4px 16px}
+table.tally td.tl{width:400px;text-align:left;height:40px}
+.tg{position:relative;display:inline-block;margin-right:22px;height:34px;vertical-align:middle}
+.tm{display:inline-block;width:3px;height:34px;background:var(--ink);margin-right:9px}
+.tm5{position:absolute;left:-4px;top:15px;width:50px;height:3px;background:var(--ink);transform:rotate(-30deg)}
+/* PO "Let's begin" table: room for the Done early row (Frank 16 Dec) */
+section.slide[data-title="Homework: what to do"]{padding-top:84px}
+section.slide[data-title="Homework: what to do"] .title-box{margin:0 0 12px 0!important}
+section.slide[data-title="Homework: what to do"] .t td:first-child{white-space:nowrap}
+section.slide[data-title="Homework: what to do"] .t{width:1168px!important}
+section.slide[data-title="Homework: what to do"] .title-box{position:absolute;left:56px;top:10px;margin:0!important;padding:8px 26px;background:#fff}
+section.slide[data-title="Homework: what to do"]{padding-top:92px}
