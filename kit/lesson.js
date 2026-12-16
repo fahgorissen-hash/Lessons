@@ -85,3 +85,6 @@ const h=parseInt(location.hash.slice(1));if(h)S=Math.min(slides.length,h)-1;
 render();obs();
 const _r=render;render=function(){_r();obs();};
 })();
+
+/* wall clock in the top bar (Frank 16 Dec) */
+(function(){function tick(){var d=new Date(),s=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');document.querySelectorAll('section.slide>.clock').forEach(function(e){e.textContent=s})}tick();setInterval(tick,5000);})();
