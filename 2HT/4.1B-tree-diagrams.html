@@ -168,4 +168,12 @@ b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math
 addEventListener('resize',fit);addEventListener('load',fit);fit();})();
 </script>
 
+<style>/* 2HT 4.1 B fit fix (Frank 16 Dec): answer lines were cut off by the SAY IT bar.
+   The count and the buttons sit inside the tree panel, the steps are tighter. */
+.stage{position:relative}
+.count{position:absolute;left:calc((100% - 22px)*.4 + 40px);top:10px;z-index:2;min-height:0}
+.left .row{position:absolute;left:calc((100% - 22px)*.4 + 38px);bottom:14px;z-index:2}
+.steps{font-size:28px;line-height:1.3;padding-top:14px!important;padding-bottom:14px!important}
+#steps{flex:none!important}
+</style>
 </body></html>
