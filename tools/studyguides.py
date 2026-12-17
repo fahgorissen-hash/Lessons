@@ -127,7 +127,7 @@ def build(cls):
             '<tr>' + ''.join(f'<td>{H.escape(x)}</td>' for x in row) + '</tr>' for row in tests[1:]) + '</table>'
     page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{H.escape(cls)} study guide</title>
+<link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><title>{H.escape(cls)} study guide</title>
 <style>
  body{{font-family:Calibri,"Segoe UI",Arial,sans-serif;background:#f7f6fb;color:#26285e;margin:0}}
  header{{background:#d72323;color:#fff;padding:16px 28px;display:flex;align-items:center;gap:18px}}
