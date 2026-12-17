@@ -185,14 +185,14 @@ function update(run){tm.forEach(cancelAnimationFrame);tm=[];$('#msg').textConten
  if(mode==1){$('#task').innerHTML=`The graph of f is ${lbl(order[0])}. Then it is ${lbl(order[1])}. Set up the function h for the transformed graph.`}
  $('#chain').innerHTML=chainHTML(order,0);$('#steps').innerHTML='';
  if(mode==2){const c=CH[ch];drawGraph([{p:F[fi].p,col:'#9a9cb8',name:fmt(F[fi].p,'f')},{p:c.target,col:'#D62828',dash:true,name:'target: '+fmt(c.target,'g')},{p:h,col:'#3C4090',name:'your graph'}]);
-   if(h.every((v,i)=>Math.abs(v-c.target[i])<1e-9)){$('#msg').textContent='✓ Match!';$('#chain').innerHTML=chainHTML(order,2);$('#steps').innerHTML='<div class="show">Answer: '+c.ans+'.</div>'+stepLines(order).map(x=>'<div class="show">'+x+'</div>').join('')}return}
+   if(h.every((v,i)=>Math.abs(v-c.target[i])<1e-9)){$('#msg').textContent='✓ Match!';$('#chain').innerHTML=chainHTML(order,2);$('#steps').innerHTML='<div class="show">Answer: '+c.ans+'.</div>'}return}
  drawGraph([{p:f,col:'#9a9cb8',name:fmt(f,'f')}]);
 }
 function run(){if(mode==2){update();return}const {f,g,h}=compute(order),L=stepLines(order);update();
- morph(f,g,1300,[{p:f,col:'#c3c4d6',w:3}],'#E39B12',()=>{$('#chain').innerHTML=chainHTML(order,1);$('#steps').innerHTML='<div class="show">'+L[0]+'</div>';
+ morph(f,g,1300,[{p:f,col:'#c3c4d6',w:3}],'#E39B12',()=>{$('#chain').innerHTML=chainHTML(order,1);$('#steps').innerHTML='';
   setTimeout(()=>morph(g,h,1300,[{p:f,col:'#c3c4d6',w:3},{p:g,col:'#E39B12',w:3,dash:true}],'#3C4090',()=>{
    drawGraph([{p:f,col:'#9a9cb8',w:3,name:fmt(f,'f')},{p:g,col:'#E39B12',w:3,dash:true,name:fmt(g,'g')},{p:h,col:'#3C4090',w:5,name:fmt(h,'h')}]);
-   $('#chain').innerHTML=chainHTML(order,2);$('#steps').innerHTML=L.map(x=>'<div class="show">'+x+'</div>').join('')}),500)})}
+   $('#chain').innerHTML=chainHTML(order,2);$('#steps').innerHTML=''}),500)})}
 function both(){const A=compute(order),B=compute([order[1],order[0]]);
  drawGraph([{p:A.f,col:'#9a9cb8',w:3,name:fmt(A.f,'f')},{p:A.h,col:'#3C4090',name:'first '+arrowLab(order[0])+', then '+arrowLab(order[1])+':  '+fmt(A.h)},{p:B.h,col:'#13A3A0',dash:true,name:'first '+arrowLab(order[1])+', then '+arrowLab(order[0])+':  '+fmt(B.h)}]);
  const same=A.h.every((v,i)=>Math.abs(v-B.h[i])<1e-9);
@@ -222,7 +222,7 @@ main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
 main{min-height:0}
 header.top{flex:none}
 /* fit with every machine setting (Frank 17 Dec, StarBoard photo): steps never run into the buttons */
-.stage{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)!important;gap:16px!important}
+/* Frank 17 Dec: the g(x) / h(x) / check working lines are removed (he wants them gone) */
 .left{gap:6px!important}
 #task{padding:6px 16px!important;line-height:1.2}
 .tcard{padding:6px 12px!important}

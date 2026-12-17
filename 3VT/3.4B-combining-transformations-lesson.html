@@ -424,14 +424,14 @@ function update(run){tm.forEach(cancelAnimationFrame);tm=[];$(&#x27;#msg&#x27;).
  if(mode==1){$(&#x27;#task&#x27;).innerHTML=`The graph of f is ${lbl(order[0])}. Then it is ${lbl(order[1])}. Set up the function h for the transformed graph.`}
  $(&#x27;#chain&#x27;).innerHTML=chainHTML(order,0);$(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;
  if(mode==2){const c=CH[ch];drawGraph([{p:F[fi].p,col:&#x27;#9a9cb8&#x27;,name:fmt(F[fi].p,&#x27;f&#x27;)},{p:c.target,col:&#x27;#D62828&#x27;,dash:true,name:&#x27;target: &#x27;+fmt(c.target,&#x27;g&#x27;)},{p:h,col:&#x27;#3C4090&#x27;,name:&#x27;your graph&#x27;}]);
-   if(h.every((v,i)=&gt;Math.abs(v-c.target[i])&lt;1e-9)){$(&#x27;#msg&#x27;).textContent=&#x27;✓ Match!&#x27;;$(&#x27;#chain&#x27;).innerHTML=chainHTML(order,2);$(&#x27;#steps&#x27;).innerHTML=&#x27;&lt;div class=&quot;show&quot;&gt;Answer: &#x27;+c.ans+&#x27;.&lt;/div&gt;&#x27;+stepLines(order).map(x=&gt;&#x27;&lt;div class=&quot;show&quot;&gt;&#x27;+x+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)}return}
+   if(h.every((v,i)=&gt;Math.abs(v-c.target[i])&lt;1e-9)){$(&#x27;#msg&#x27;).textContent=&#x27;✓ Match!&#x27;;$(&#x27;#chain&#x27;).innerHTML=chainHTML(order,2);$(&#x27;#steps&#x27;).innerHTML=&#x27;&lt;div class=&quot;show&quot;&gt;Answer: &#x27;+c.ans+&#x27;.&lt;/div&gt;&#x27;}return}
  drawGraph([{p:f,col:&#x27;#9a9cb8&#x27;,name:fmt(f,&#x27;f&#x27;)}]);
 }
 function run(){if(mode==2){update();return}const {f,g,h}=compute(order),L=stepLines(order);update();
- morph(f,g,1300,[{p:f,col:&#x27;#c3c4d6&#x27;,w:3}],&#x27;#E39B12&#x27;,()=&gt;{$(&#x27;#chain&#x27;).innerHTML=chainHTML(order,1);$(&#x27;#steps&#x27;).innerHTML=&#x27;&lt;div class=&quot;show&quot;&gt;&#x27;+L[0]+&#x27;&lt;/div&gt;&#x27;;
+ morph(f,g,1300,[{p:f,col:&#x27;#c3c4d6&#x27;,w:3}],&#x27;#E39B12&#x27;,()=&gt;{$(&#x27;#chain&#x27;).innerHTML=chainHTML(order,1);$(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;;
   setTimeout(()=&gt;morph(g,h,1300,[{p:f,col:&#x27;#c3c4d6&#x27;,w:3},{p:g,col:&#x27;#E39B12&#x27;,w:3,dash:true}],&#x27;#3C4090&#x27;,()=&gt;{
    drawGraph([{p:f,col:&#x27;#9a9cb8&#x27;,w:3,name:fmt(f,&#x27;f&#x27;)},{p:g,col:&#x27;#E39B12&#x27;,w:3,dash:true,name:fmt(g,&#x27;g&#x27;)},{p:h,col:&#x27;#3C4090&#x27;,w:5,name:fmt(h,&#x27;h&#x27;)}]);
-   $(&#x27;#chain&#x27;).innerHTML=chainHTML(order,2);$(&#x27;#steps&#x27;).innerHTML=L.map(x=&gt;&#x27;&lt;div class=&quot;show&quot;&gt;&#x27;+x+&#x27;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)}),500)})}
+   $(&#x27;#chain&#x27;).innerHTML=chainHTML(order,2);$(&#x27;#steps&#x27;).innerHTML=&#x27;&#x27;}),500)})}
 function both(){const A=compute(order),B=compute([order[1],order[0]]);
  drawGraph([{p:A.f,col:&#x27;#9a9cb8&#x27;,w:3,name:fmt(A.f,&#x27;f&#x27;)},{p:A.h,col:&#x27;#3C4090&#x27;,name:&#x27;first &#x27;+arrowLab(order[0])+&#x27;, then &#x27;+arrowLab(order[1])+&#x27;:  &#x27;+fmt(A.h)},{p:B.h,col:&#x27;#13A3A0&#x27;,dash:true,name:&#x27;first &#x27;+arrowLab(order[1])+&#x27;, then &#x27;+arrowLab(order[0])+&#x27;:  &#x27;+fmt(B.h)}]);
  const same=A.h.every((v,i)=&gt;Math.abs(v-B.h[i])&lt;1e-9);
@@ -461,7 +461,7 @@ main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
 main{min-height:0}
 header.top{flex:none}
 /* fit with every machine setting (Frank 17 Dec, StarBoard photo): steps never run into the buttons */
-.stage{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)!important;gap:16px!important}
+/* Frank 17 Dec: the g(x) / h(x) / check working lines are removed (he wants them gone) */
 .left{gap:6px!important}
 #task{padding:6px 16px!important;line-height:1.2}
 .tcard{padding:6px 12px!important}
