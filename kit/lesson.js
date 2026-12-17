@@ -89,11 +89,34 @@ const _r=render;render=function(){_r();obs();};
 /* wall clock in the top bar (Frank 16 Dec) */
 (function(){function tick(){var d=new Date(),s=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');document.querySelectorAll('section.slide>.clock').forEach(function(e){e.textContent=s})}tick();setInterval(tick,5000);})();
 
-/* random name picker (Frank 17 Dec): names from the class seating plan, one per pull, nobody twice until everyone had a turn; small card that fades out 0.5 s after the name lands; the last name stays on the button */
-(function(){const b=document.getElementById('bpick');const all=(window.NAMES||{})[window.LESSON_CLASS]||[];if(!b)return;if(!all.length){b.style.display='none';return;}
-const key='pick-'+window.LESSON_CLASS;let bag;try{bag=JSON.parse(localStorage.getItem(key)||'[]').filter(n=>all.includes(n));}catch(e){bag=[];}
+/* PRIVATE DATA (Frank 17 Dec): student names and seating plans are NOT on this public site. They come from Frank's private
+   Google Sheet / Drive folder through its Apps Script (window.NAMES_API), only with the staff password (asked once per computer). */
+async function staffGet(what){const api=window.NAMES_API||'';if(!api)return {ok:false,error:'not set up'};
+ let pw=localStorage.getItem('names-key')||localStorage.getItem('cup')||'';
+ for(let t=0;t<3;t++){if(!pw){pw=prompt(t?'Wrong password. Staff password:':'Staff password (seating plan and name picker):')||'';if(!pw)return {ok:false,error:'no password'};}
+  let j;try{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:pw,cls:window.LESSON_CLASS||'',what:what})});j=await r.json();}
+  catch(e){return {ok:false,error:'no connection'};}
+  if(j&&j.ok){try{localStorage.setItem('names-key',pw);}catch(e){}return j;}
+  pw='';try{localStorage.removeItem('names-key');}catch(e){}}
+ return {ok:false,error:'wrong password'};}
+/* seating plan on slide 1: loads by itself when this computer knows the password, otherwise after a click */
+(function(){document.querySelectorAll('.seatwrap').forEach(w=>{const img=w.querySelector('img'),btn=w.querySelector('.seatbtn');
+ async function load(){btn.textContent='Loading the seating plan…';const j=await staffGet('plan');
+  if(j.ok&&j.plan){img.src=j.plan;w.classList.add('loaded');}else{btn.textContent=j.error==='not set up'?'Seating plan: not set up yet':(j.ok?'No seating plan in the folder yet':'Show the seating plan');}}
+ btn.onclick=e=>{e.stopPropagation();load();};
+ if(window.NAMES_API&&(localStorage.getItem('names-key')||localStorage.getItem('cup')))load();});})();
+/* random name picker (Frank 17 Dec): one name per pull, nobody twice until everyone had a turn;
+   small card that fades out 0.5 s after the name lands; the last name stays on the button. */
+(function(){const b=document.getElementById('bpick');if(!b)return;const cls=window.LESSON_CLASS||'';
+const key='pick-'+cls;let all=null,bag=[],busy=false,hide=null;
 const box=document.createElement('div');box.id='picker';box.innerHTML='<div class="pk"><div class="pn"></div></div>';document.body.appendChild(box);
-const pn=box.querySelector('.pn');let busy=false,hide=null;
-function pull(){if(busy)return;busy=true;clearTimeout(hide);if(!bag.length)bag=all.slice();const i=Math.floor(Math.random()*bag.length);const name=bag.splice(i,1)[0];try{localStorage.setItem(key,JSON.stringify(bag));}catch(e){}
-  box.classList.add('on');pn.classList.add('spin');let t=0;const iv=setInterval(()=>{pn.textContent=all[Math.floor(Math.random()*all.length)];if(++t>10){clearInterval(iv);pn.textContent=name;pn.classList.remove('spin');b.textContent='🎲 '+name;b.title=(bag.length?bag.length+' names left this round':'Everyone had a turn: next pull starts a new round');busy=false;hide=setTimeout(()=>box.classList.remove('on'),500);}},60);}
+const pn=box.querySelector('.pn');
+function note(t){clearTimeout(hide);pn.classList.remove('spin');pn.classList.add('note');pn.textContent=t;box.classList.add('on');hide=setTimeout(()=>{box.classList.remove('on');pn.classList.remove('note')},2200);}
+async function load(){if(all)return true;const j=await staffGet('names');
+ if(!j.ok){note(j.error==='not set up'?'The names are not set up yet':j.error==='no connection'?'No connection to the names':'No names: password needed');return false;}
+ all=(j.names||[]).filter(Boolean);if(!all.length){all=null;note('No names for '+cls+' in the sheet');return false;}
+ try{bag=JSON.parse(localStorage.getItem(key)||'[]').filter(n=>all.includes(n));}catch(e){bag=[];}return true;}
+async function pull(){if(busy)return;busy=true;const ok=await load();if(!ok){busy=false;return;}clearTimeout(hide);pn.classList.remove('note');
+ if(!bag.length)bag=all.slice();const i=Math.floor(Math.random()*bag.length);const name=bag.splice(i,1)[0];try{localStorage.setItem(key,JSON.stringify(bag));}catch(e){}
+ box.classList.add('on');pn.classList.add('spin');let t=0;const iv=setInterval(()=>{pn.textContent=all[Math.floor(Math.random()*all.length)];if(++t>10){clearInterval(iv);pn.textContent=name;pn.classList.remove('spin');b.textContent='🎲 '+name;b.title=(bag.length?bag.length+' names left this round':'Everyone had a turn: next pull starts a new round');busy=false;hide=setTimeout(()=>box.classList.remove('on'),500);}},60);}
 b.onclick=e=>{e.stopPropagation();pull();};})();

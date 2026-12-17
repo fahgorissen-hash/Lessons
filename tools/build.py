@@ -12,7 +12,11 @@ body = re.sub(r'<!--meta.*?-->', '', src, flags=re.S)
 css = open(os.path.join(ROOT, 'kit/lesson.css'), encoding='utf-8').read()
 js = open(os.path.join(ROOT, 'kit/lesson.js'), encoding='utf-8').read()
 plan_path = a.seating or (os.path.join(ROOT, meta['plan']) if meta.get('plan') else None)
-plan = f'<img src="{plan_path}" alt="Seating plan">' if plan_path else ''
+# PRIVACY (Frank 17 Dec): the online build has NO seating plan picture; slide 1 loads it from Frank's private Drive folder
+# through the password-gated Apps Script (kit/lesson.js). Only a teacher build (--seating) embeds a local picture.
+if a.seating: plan = f'<img src="{a.seating}" alt="Seating plan">'
+elif meta.get('plan'): plan = f'<div class="seatwrap" data-plan="{meta["class"]}"><img class="seatplan" alt="Seating plan"><button class="seatbtn">Show the seating plan</button></div>'
+else: plan = ''
 body = body.replace('{{SEATING}}', plan)
 import re as _re
 def _scale(body):
