@@ -221,6 +221,16 @@ main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
 .say{flex:none!important}
 main{min-height:0}
 header.top{flex:none}
+/* fit with every machine setting (Frank 17 Dec, StarBoard photo): steps never run into the buttons */
+.stage{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)!important;gap:16px!important}
+.left{gap:6px!important}
+#task{padding:6px 16px!important;line-height:1.2}
+.tcard{padding:6px 12px!important}
+.tcard input[type=range]{margin-top:2px!important}
+#chain{padding:4px 16px 2px!important;min-height:0!important;border-radius:18px 18px 0 0}
+#steps{padding:2px 16px 6px!important;margin-top:-6px;border-radius:0 0 18px 18px}
+.steps .show{line-height:1.18!important}
+.left>.row .btn{padding-top:8px!important;padding-bottom:8px!important}
 </style>
 <script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
 (function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
