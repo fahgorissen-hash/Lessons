@@ -222,6 +222,11 @@ main{padding-top:10px!important;padding-bottom:6px!important;gap:10px!important}
 .say{flex:none!important}
 main{min-height:0}
 header.top{flex:none}
+/* fit after "Show me" (Frank 17 Dec): wider question column, tighter steps */
+.stage{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)!important}
+.left{gap:10px!important}
+.card.q{padding:10px 20px!important;font-size:34px!important}
+.card.steps{padding:8px 20px!important;line-height:1.25!important}
 </style>
 <script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
 (function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
