@@ -89,13 +89,11 @@ const _r=render;render=function(){_r();obs();};
 /* wall clock in the top bar (Frank 16 Dec) */
 (function(){function tick(){var d=new Date(),s=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');document.querySelectorAll('section.slide>.clock').forEach(function(e){e.textContent=s})}tick();setInterval(tick,5000);})();
 
-/* random name picker (Frank 17 Dec): names from the class seating plan, one per pull, nobody twice until everyone had a turn */
+/* random name picker (Frank 17 Dec): names from the class seating plan, one per pull, nobody twice until everyone had a turn; small card that fades out 0.5 s after the name lands; the last name stays on the button */
 (function(){const b=document.getElementById('bpick');const all=(window.NAMES||{})[window.LESSON_CLASS]||[];if(!b)return;if(!all.length){b.style.display='none';return;}
 const key='pick-'+window.LESSON_CLASS;let bag;try{bag=JSON.parse(localStorage.getItem(key)||'[]').filter(n=>all.includes(n));}catch(e){bag=[];}
-const box=document.createElement('div');box.id='picker';box.innerHTML='<div class="pk"><div class="pn"></div><div class="ph">Click for the next name · Esc closes</div><button class="px" title="Close">×</button></div>';document.body.appendChild(box);
-const pn=box.querySelector('.pn'),ph=box.querySelector('.ph');let busy=false;
-function pull(){if(busy)return;busy=true;if(!bag.length)bag=all.slice();const i=Math.floor(Math.random()*bag.length);const name=bag.splice(i,1)[0];try{localStorage.setItem(key,JSON.stringify(bag));}catch(e){}
-  box.classList.add('on');pn.classList.add('spin');let t=0;const iv=setInterval(()=>{pn.textContent=all[Math.floor(Math.random()*all.length)];if(++t>14){clearInterval(iv);pn.textContent=name;pn.classList.remove('spin');ph.textContent=(bag.length?bag.length+' names left this round':'Everyone had a turn: a new round starts')+' · click for the next name · Esc closes';busy=false;}},60);}
-b.onclick=e=>{e.stopPropagation();pull();};
-box.onclick=e=>{e.stopPropagation();if(e.target.classList.contains('px')){box.classList.remove('on');return;}pull();};
-document.addEventListener('keydown',e=>{if(box.classList.contains('on')&&e.key==='Escape'){box.classList.remove('on');e.stopPropagation();}},true);})();
+const box=document.createElement('div');box.id='picker';box.innerHTML='<div class="pk"><div class="pn"></div></div>';document.body.appendChild(box);
+const pn=box.querySelector('.pn');let busy=false,hide=null;
+function pull(){if(busy)return;busy=true;clearTimeout(hide);if(!bag.length)bag=all.slice();const i=Math.floor(Math.random()*bag.length);const name=bag.splice(i,1)[0];try{localStorage.setItem(key,JSON.stringify(bag));}catch(e){}
+  box.classList.add('on');pn.classList.add('spin');let t=0;const iv=setInterval(()=>{pn.textContent=all[Math.floor(Math.random()*all.length)];if(++t>10){clearInterval(iv);pn.textContent=name;pn.classList.remove('spin');b.textContent='🎲 '+name;b.title=(bag.length?bag.length+' names left this round':'Everyone had a turn: next pull starts a new round');busy=false;hide=setTimeout(()=>box.classList.remove('on'),500);}},60);}
+b.onclick=e=>{e.stopPropagation();pull();};})();

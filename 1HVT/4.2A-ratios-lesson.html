@@ -181,14 +181,12 @@ section.slide[data-title="Homework: what to do"] .t td:first-child{white-space:n
 section.slide[data-title="Homework: what to do"] .t{width:1168px!important}
 section.slide[data-title="Homework: what to do"] .title-box{position:absolute;left:56px;top:10px;margin:0!important;padding:8px 26px;background:#fff}
 section.slide[data-title="Homework: what to do"]{padding-top:92px}
-/* random name picker */
-#picker{position:fixed;inset:0;background:rgba(20,22,50,.55);display:none;align-items:center;justify-content:center;z-index:80}
-#picker.on{display:flex}
-#picker .pk{position:relative;background:#fff;border-radius:22px;padding:40px 90px 26px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);min-width:520px;cursor:pointer}
-#picker .pn{font-size:96px;font-weight:bold;color:var(--navy);line-height:1.1}
+/* random name picker: small card, fades out by itself (Frank 17 Dec) */
+#picker{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:80;pointer-events:none;opacity:0;transition:opacity .4s}
+#picker.on{opacity:1}
+#picker .pk{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:10px 36px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#picker .pn{font-size:56px;font-weight:bold;color:var(--navy);line-height:1.15;white-space:nowrap}
 #picker .pn.spin{color:#9a9cc0}
-#picker .ph{font-size:18px;color:var(--muted);margin-top:14px}
-#picker .px{position:absolute;right:12px;top:8px;border:none;background:none;font-size:34px;color:var(--muted);cursor:pointer}
 @media (max-width:1100px){#bar{gap:4px;padding:5px 6px}#bar button,#bar a{padding:6px 7px}}
 </style></head>
 <body><div id="stage">
@@ -367,14 +365,12 @@ const _r=render;render=function(){_r();obs();};
 /* wall clock in the top bar (Frank 16 Dec) */
 (function(){function tick(){var d=new Date(),s=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');document.querySelectorAll('section.slide>.clock').forEach(function(e){e.textContent=s})}tick();setInterval(tick,5000);})();
 
-/* random name picker (Frank 17 Dec): names from the class seating plan, one per pull, nobody twice until everyone had a turn */
+/* random name picker (Frank 17 Dec): names from the class seating plan, one per pull, nobody twice until everyone had a turn; small card that fades out 0.5 s after the name lands; the last name stays on the button */
 (function(){const b=document.getElementById('bpick');const all=(window.NAMES||{})[window.LESSON_CLASS]||[];if(!b)return;if(!all.length){b.style.display='none';return;}
 const key='pick-'+window.LESSON_CLASS;let bag;try{bag=JSON.parse(localStorage.getItem(key)||'[]').filter(n=>all.includes(n));}catch(e){bag=[];}
-const box=document.createElement('div');box.id='picker';box.innerHTML='<div class="pk"><div class="pn"></div><div class="ph">Click for the next name · Esc closes</div><button class="px" title="Close">×</button></div>';document.body.appendChild(box);
-const pn=box.querySelector('.pn'),ph=box.querySelector('.ph');let busy=false;
-function pull(){if(busy)return;busy=true;if(!bag.length)bag=all.slice();const i=Math.floor(Math.random()*bag.length);const name=bag.splice(i,1)[0];try{localStorage.setItem(key,JSON.stringify(bag));}catch(e){}
-  box.classList.add('on');pn.classList.add('spin');let t=0;const iv=setInterval(()=>{pn.textContent=all[Math.floor(Math.random()*all.length)];if(++t>14){clearInterval(iv);pn.textContent=name;pn.classList.remove('spin');ph.textContent=(bag.length?bag.length+' names left this round':'Everyone had a turn: a new round starts')+' · click for the next name · Esc closes';busy=false;}},60);}
-b.onclick=e=>{e.stopPropagation();pull();};
-box.onclick=e=>{e.stopPropagation();if(e.target.classList.contains('px')){box.classList.remove('on');return;}pull();};
-document.addEventListener('keydown',e=>{if(box.classList.contains('on')&&e.key==='Escape'){box.classList.remove('on');e.stopPropagation();}},true);})();
+const box=document.createElement('div');box.id='picker';box.innerHTML='<div class="pk"><div class="pn"></div></div>';document.body.appendChild(box);
+const pn=box.querySelector('.pn');let busy=false,hide=null;
+function pull(){if(busy)return;busy=true;clearTimeout(hide);if(!bag.length)bag=all.slice();const i=Math.floor(Math.random()*bag.length);const name=bag.splice(i,1)[0];try{localStorage.setItem(key,JSON.stringify(bag));}catch(e){}
+  box.classList.add('on');pn.classList.add('spin');let t=0;const iv=setInterval(()=>{pn.textContent=all[Math.floor(Math.random()*all.length)];if(++t>10){clearInterval(iv);pn.textContent=name;pn.classList.remove('spin');b.textContent='🎲 '+name;b.title=(bag.length?bag.length+' names left this round':'Everyone had a turn: next pull starts a new round');busy=false;hide=setTimeout(()=>box.classList.remove('on'),500);}},60);}
+b.onclick=e=>{e.stopPropagation();pull();};})();
 </script></body></html>
