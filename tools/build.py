@@ -40,6 +40,6 @@ page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{meta["class"]} · {meta["title"]}</title><style>{css}{(':root{--accent:'+meta['accent']+'}') if meta.get('accent') else ''}</style></head>
 <body><div id="stage">{body}</div>
-<script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#{meta['class']}";</script><script>{js}</script></body></html>'''
+<script>window.LESSON_CLASS="{meta['class']}";</script><script>{open(os.path.join(ROOT, 'kit/names.js'), encoding='utf-8').read()}</script><script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#{meta['class']}";</script><script>{js}</script></body></html>'''
 out = a.out or os.path.join(ROOT, meta['out'])
 open(out, 'w', encoding='utf-8').write(page); print(out, len(page))
