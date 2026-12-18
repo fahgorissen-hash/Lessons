@@ -457,5 +457,77 @@
   "ex": "58",
   "href": "3HT/5.4B-solving-quadratic-inequalities-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.5 B",
+  "title": "Periodic relationships",
+  "ex": "78",
+  "href": "3VT/3.5B-periodic-relationships-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.X",
+  "title": "Test prep chapter 3",
+  "ex": "",
+  "href": "3VT/3.X-test-prep-chapter-3-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 5,
+  "lesson": "5.1 A",
+  "title": "Equations with two variables",
+  "ex": "9",
+  "href": "3VT/5.1A-equations-with-two-variables-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 5,
+  "lesson": "5.1 B",
+  "title": "Systems of equations",
+  "ex": "17",
+  "href": "3VT/5.1B-systems-of-equations-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 5,
+  "lesson": "5.2 A",
+  "title": "Quadratic equations",
+  "ex": "29",
+  "href": "3VT/5.2A-quadratic-equations-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 5,
+  "lesson": "5.2 B",
+  "title": "The quadratic formula",
+  "ex": "37",
+  "href": "3VT/5.2B-the-quadratic-formula-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 5,
+  "lesson": "5.3 A",
+  "title": "Linear inequalities",
+  "ex": "48",
+  "href": "3VT/5.3A-linear-inequalities-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 5,
+  "lesson": "5.3 B",
+  "title": "Quadratic inequalities",
+  "ex": "54",
+  "href": "3VT/5.3B-quadratic-inequalities-lesson.html",
+  "kind": "lesson"
  }
 ]
