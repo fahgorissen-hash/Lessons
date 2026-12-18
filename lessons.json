@@ -133,5 +133,113 @@
   "ex": "73",
   "href": "3VT/3.5A-even-and-odd-functions-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.2 B",
+  "title": "Scale",
+  "ex": "32",
+  "href": "1HVT/4.2B-scale-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.3 A",
+  "title": "Percentages",
+  "ex": "43",
+  "href": "1HVT/4.3A-percentages-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.3 B",
+  "title": "Percentages and fractions",
+  "ex": "48",
+  "href": "1HVT/4.3B-percentages-and-fractions-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.3 C",
+  "title": "Calculating with percentages",
+  "ex": "52",
+  "href": "1HVT/4.3C-calculating-with-percentages-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.3 D",
+  "title": "Discount and vat",
+  "ex": "57",
+  "href": "1HVT/4.3D-discount-and-VAT-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.4 A",
+  "title": "Graphs and charts",
+  "ex": "68",
+  "href": "1HVT/4.4A-graphs-and-charts-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.4 B",
+  "title": "Pie charts",
+  "ex": "74",
+  "href": "1HVT/4.4B-pie-charts-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.5 A",
+  "title": "Relationships and graphs",
+  "ex": "82",
+  "href": "1HVT/4.5A-relationships-and-graphs-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.5 B",
+  "title": "Connecting points",
+  "ex": "86",
+  "href": "1HVT/4.5B-connecting-points-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.X",
+  "title": "Test prep chapter 4",
+  "ex": "",
+  "href": "1HVT/4.X-test-prep-chapter-4-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.1 A",
+  "title": "Linear formulas",
+  "ex": "1",
+  "href": "1HVT/6.1A-linear-formulas-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.1 B",
+  "title": "Increasing and decreasing",
+  "ex": "9",
+  "href": "1HVT/6.1B-increasing-and-decreasing-lesson.html",
+  "kind": "lesson"
  }
 ]
