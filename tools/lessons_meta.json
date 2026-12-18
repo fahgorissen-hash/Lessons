@@ -1,0 +1,146 @@
+{
+ "1HVT/4.2B": {
+  "when": [
+   "1",
+   "Wed"
+  ],
+  "motiv": [
+   "Learning never exhausts the mind.",
+   "Leonardo da Vinci",
+   "Learn the conversions by heart: 1 m = 100 cm and 1 km = 1 000 m."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.3A": {
+  "when": [
+   "1",
+   "Thu"
+  ],
+  "motiv": [
+   "The expert in anything was once a beginner.",
+   "Helen Hayes",
+   "Say the new words out loud in English while you do your homework."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.3B": {
+  "when": [
+   "1",
+   "Fri"
+  ],
+  "motiv": [
+   "Mathematics is the music of reason.",
+   "James Joseph Sylvester",
+   "Make one flash card per new word: English on the front, an example on the back."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.3C": {
+  "when": [
+   "2",
+   "Tue"
+  ],
+  "motiv": [
+   "Great things are done by a series of small things brought together.",
+   "Vincent van Gogh",
+   "Write the unit or the % sign after every answer, then check if your answer makes sense."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.3D": {
+  "when": [
+   "2",
+   "Wed"
+  ],
+  "motiv": [
+   "It always seems impossible until it is done.",
+   "Nelson Mandela",
+   "Look for percentages in shops and ads this week, and work out the new price in your head."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.4A": {
+  "when": [
+   "2",
+   "Fri"
+  ],
+  "motiv": [
+   "Do the difficult things while they are easy.",
+   "Lao Tzu",
+   "Always read the title and the labels of a graph first, before you read any numbers."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.4B": {
+  "when": [
+   "3",
+   "Tue"
+  ],
+  "motiv": [
+   "Whether you think you can or you think you can’t, you’re right.",
+   "Henry Ford",
+   "Use a protractor and a sharp pencil when you draw a pie chart, and check that the angles add up to 360°."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.5A": {
+  "when": [
+   "3",
+   "Wed"
+  ],
+  "motiv": [
+   "Go down deep enough into anything and you will find mathematics.",
+   "Dean Schlicter",
+   "Draw graphs on grid paper in pencil, so you can fix a mistake."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.5B": {
+  "when": [
+   "3",
+   "Thu"
+  ],
+  "motiv": [
+   "A journey of a thousand miles begins with a single step.",
+   "Lao Tzu",
+   "Start your test preparation now: make a list of all the words of chapter 4."
+  ],
+  "ch": 4
+ },
+ "1HVT/4.X": {
+  "when": [
+   "4",
+   "Tue"
+  ],
+  "motiv": [
+   "I am always doing that which I cannot do, in order that I may learn how to do it.",
+   "Pablo Picasso",
+   "Before the test, make the test prep exercises without looking at the book, then check them."
+  ],
+  "ch": 4
+ },
+ "1HVT/6.1A": {
+  "when": [
+   "4",
+   "Thu"
+  ],
+  "motiv": [
+   "Mistakes are the portals of discovery.",
+   "James Joyce",
+   "Start a new chapter with a clean page: write the title of 6.1 and the new words at the top."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.1B": {
+  "when": [
+   "4",
+   "Fri"
+  ],
+  "motiv": [
+   "Everything around you is mathematics. Everything around you is numbers.",
+   "Shakuntala Devi",
+   "Check your table: the steps in y must all be the same for a linear formula."
+  ],
+  "ch": 6
+ }
+}
