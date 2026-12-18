@@ -80,6 +80,14 @@ def welcome_hw(t, key):
 # Frank 16 Dec: the screenshot was unreadable from the back -> the study guide is now a REAL HTML block at the
 # slide type scale (26px), the whole chapter in two columns, today's line ringed in red.
 CH = {'1HVT': 4, '2HT': 4, '2VTb': 4, '3VT': 3, '3HT': 5}
+# January 2027 lessons register themselves in tools/lessons_meta.json: {key: {when, motiv, ch}}
+import json as _json
+_MJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lessons_meta.json')
+META = _json.load(open(_MJ)) if os.path.exists(_MJ) else {}
+CHK = {}
+for _k, _v in META.items():
+    WHEN[_k] = tuple(_v['when']); MOTIV[_k] = tuple(_v['motiv'])
+    if 'ch' in _v: CHK[_k] = _v['ch']
 def guide_weeks(cls):
     g = open(f'/home/user/lessons/studyguides/{cls}.html').read()
     weeks = []
@@ -91,11 +99,12 @@ def guide_weeks(cls):
             weeks.append((wk, re.findall(r'<span class="day">(.*?)</span><span class="asg">(.*?)</span></div>', tr), None))
     return weeks
 def guide_block(key):
-    cls = key.split('/')[0]; ch = CH[cls]; wk0, day0 = WHEN[key]
+    cls = key.split('/')[0]; ch = CHK.get(key, CH.get(cls)); wk0, day0 = WHEN[key]
     W = guide_weeks(cls)
     txt = lambda w: ' '.join(a for _, a in (w[1] or [])) + (w[2] or '')
     i0 = next(i for i, w in enumerate(W) if f'Ch{ch}:' in txt(w))
-    i1 = next(i for i, w in enumerate(W) if i >= i0 and f'Test Chapter {ch}' in txt(w))
+    i1 = next((i for i, w in enumerate(W) if i >= i0 and f'Test Chapter {ch}' in txt(w)), None)
+    if i1 is None: i1 = next(i for i, w in enumerate(W) if i >= i0 and 'Test ' in txt(w))
     out = ''
     for wk, lines, brk in W[i0:i1 + 1]:
         if lines is None:
@@ -139,3 +148,5 @@ if __name__ == '__main__':
                    ('3HT/PO1', None), ('3HT/PO2', None), ('3HT/PO3', None), ('3HT/PO4', None), ('3VT/3.4B', '3VT-3.4B'), ('1HVT/4.2A', '1HVT-4.2A'),
                    ('2HT/4.2A', 'x'), ('2VTb/4.2A', 'x'), ('3HT/5.1A', 'x'), ('3VT/3.5A', 'x')]:
         fix(R + f'src/{p}.html', f'img/sg/{img}.png' if img else None, p); print('ok', p)
+    for p in META:
+        if os.path.exists(R + f'src/{p}.html'): fix(R + f'src/{p}.html', 'x', p); print('ok', p)
