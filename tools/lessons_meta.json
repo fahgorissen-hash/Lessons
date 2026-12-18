@@ -346,5 +346,89 @@
    "Always check your solution: substitute it into both sides of the equation."
   ],
   "ch": 6
+ },
+ "3HT/5.1B": {
+  "when": [
+   "2",
+   "Wed"
+  ],
+  "motiv": [
+   "Do not let what you cannot do interfere with what you can do.",
+   "John Wooden",
+   "Circle the sign every time you divide by a negative number."
+  ],
+  "ch": 5
+ },
+ "3HT/5.2A": {
+  "when": [
+   "2",
+   "Fri"
+  ],
+  "motiv": [
+   "The essence of mathematics is not to make simple things complicated, but to make complicated things simple.",
+   "Stan Gudder",
+   "When you take a square root, always ask yourself: did I write both solutions?"
+  ],
+  "ch": 5
+ },
+ "3HT/5.2B": {
+  "when": [
+   "3",
+   "Wed"
+  ],
+  "motiv": [
+   "Mathematics is the most beautiful and most powerful creation of the human spirit.",
+   "Stefan Banach",
+   "Never divide both sides by x: you lose the solution x = 0. Factorise instead."
+  ],
+  "ch": 5
+ },
+ "3HT/5.3A": {
+  "when": [
+   "3",
+   "Thu"
+  ],
+  "motiv": [
+   "God made the integers; all else is the work of man.",
+   "Leopold Kronecker",
+   "Write a = …, b = …, c = … in a column before you use the formula."
+  ],
+  "ch": 5
+ },
+ "3HT/5.3B": {
+  "when": [
+   "4",
+   "Wed"
+  ],
+  "motiv": [
+   "A mathematician is a device for turning coffee into theorems.",
+   "Alfréd Rényi",
+   "Always calculate D first: if D < 0, you are done in one line."
+  ],
+  "ch": 5
+ },
+ "3HT/5.4A": {
+  "when": [
+   "4",
+   "Thu"
+  ],
+  "motiv": [
+   "The only way to do great work is to love what you do.",
+   "Steve Jobs",
+   "Colour the part of the x-axis where the inequality is true, then write the solution."
+  ],
+  "ch": 5
+ },
+ "3HT/5.4B": {
+  "when": [
+   "4",
+   "Fri"
+  ],
+  "motiv": [
+   "For the things we have to learn before we can do them, we learn by doing them.",
+   "Aristotle",
+   "Always make the sketch: it shows you whether the answer is “between” or “outside”."
+  ],
+  "ch": 5
  }
 }
