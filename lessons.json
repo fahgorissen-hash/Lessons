@@ -313,5 +313,86 @@
   "ex": "",
   "href": "2HT/4.X-test-prep-chapter-4-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.2 B",
+  "title": "Systematic listing",
+  "ex": "31",
+  "href": "2VTb/4.2B-systematic-listing-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.3 A",
+  "title": "Probability",
+  "ex": "38",
+  "href": "2VTb/4.3A-probability-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.3 B",
+  "title": "Estimating probabilities",
+  "ex": "45",
+  "href": "2VTb/4.3B-estimating-probabilities-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.4 A",
+  "title": "Frequency trees",
+  "ex": "54",
+  "href": "2VTb/4.4A-frequency-trees-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.4 B",
+  "title": "Probability trees",
+  "ex": "57",
+  "href": "2VTb/4.4B-probability-trees-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.5 A",
+  "title": "With replacement",
+  "ex": "68",
+  "href": "2VTb/4.5A-with-replacement-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.5 B",
+  "title": "Without replacement",
+  "ex": "73",
+  "href": "2VTb/4.5B-without-replacement-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.X",
+  "title": "Test prep chapter 4",
+  "ex": "",
+  "href": "2VTb/4.X-test-prep-chapter-4-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.1 A",
+  "title": "Linear equations",
+  "ex": "7",
+  "href": "2VTb/6.1A-linear-equations-lesson.html",
+  "kind": "lesson"
  }
 ]
