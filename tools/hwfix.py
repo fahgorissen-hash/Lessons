@@ -31,6 +31,10 @@ MOTIV = {
  '2HT/4.1B': ('The essence of mathematics lies in its freedom.', 'Georg Cantor', 'Draw it first: a quick sketch or diagram often shows you the way.'),
  '2VTb/4.1C': ('Nothing in life is to be feared, it is only to be understood.', 'Marie Curie', 'Check your answers with the worked solutions and mark your mistakes in red: mistakes are how you learn.'),
  '1HVT/4.2A': ('The beauty of mathematics only shows itself to more patient followers.', 'Maryam Mirzakhani', 'Make the homework in small steps: do two assignments, check them, then do the next two.'),
+ '2HT/4.2A': ('It is not that I am so smart, it is just that I stay with problems longer.', 'Albert Einstein', 'Count your homework time: work for 25 minutes, then take a 5-minute break.'),
+ '2VTb/4.2A': ('Mathematics is the art of giving the same name to different things.', 'Henri Poincaré', 'Before you start an exercise, write down in one sentence what the question asks.'),
+ '3HT/5.1A': ('Mathematics is not a spectator sport.', 'George Pólya', 'Check every equation you solve: put your x back into the equation and see if both sides are equal.'),
+ '3VT/3.5A': ('Symmetry is what we see at a glance.', 'Blaise Pascal', 'Make a summary card for this chapter: one rule per line, with one small example next to it.'),
  '3VT/3.4B': ('Pure mathematics is, in its way, the poetry of logical ideas.', 'Albert Einstein', 'Explain one exercise out loud to someone at home: if you can explain it, you understand it.'),
 }
 def motiv(sec, key):
@@ -47,7 +51,8 @@ def motiv(sec, key):
 # the previous lesson line in the HTML study guide (studyguides/<class>.html), reviews included.
 WHEN = {'1HVT/4.1B': ('51', 'Wed'), '1HVT/4.1C': ('51', 'Thu'), '1HVT/4.2A': ('1', 'Tue'),
         '2HT/4.1A': ('51', 'Wed'), '2HT/4.1B': ('51', 'Thu'), '2VTb/4.1C': ('51', 'Wed'), '3VT/3.4B': ('51', 'Thu'),
-        '3HT/PO1': ('51', 'Wed'), '3HT/PO2': ('51', 'Thu'), '3HT/PO3': ('1', 'Wed'), '3HT/PO4': ('1', 'Thu')}
+        '3HT/PO1': ('51', 'Wed'), '3HT/PO2': ('51', 'Thu'), '3HT/PO3': ('1', 'Wed'), '3HT/PO4': ('1', 'Thu'),
+        '2HT/4.2A': ('1', 'Wed'), '2VTb/4.2A': ('1', 'Tue'), '3HT/5.1A': ('1', 'Fri'), '3VT/3.5A': ('1', 'Tue')}
 def guide_lines(cls):
     g = open(f'/home/user/lessons/studyguides/{cls}.html').read()
     out = []
@@ -74,7 +79,7 @@ def welcome_hw(t, key):
 
 # Frank 16 Dec: the screenshot was unreadable from the back -> the study guide is now a REAL HTML block at the
 # slide type scale (26px), the whole chapter in two columns, today's line ringed in red.
-CH = {'1HVT': 4, '2HT': 4, '2VTb': 4, '3VT': 3}
+CH = {'1HVT': 4, '2HT': 4, '2VTb': 4, '3VT': 3, '3HT': 5}
 def guide_weeks(cls):
     g = open(f'/home/user/lessons/studyguides/{cls}.html').read()
     weeks = []
@@ -131,5 +136,6 @@ def fix(path, img, key=None):
 if __name__ == '__main__':
     R = '/home/user/lessons/'
     for p, img in [('1HVT/4.1B', '1HVT-4.1B'), ('1HVT/4.1C', '1HVT-4.1C'), ('2HT/4.1A', '2HT-4.1A'), ('2HT/4.1B', '2HT-4.1B'), ('2VTb/4.1C', '2VTb-4.1C'),
-                   ('3HT/PO1', None), ('3HT/PO2', None), ('3HT/PO3', None), ('3HT/PO4', None), ('3VT/3.4B', '3VT-3.4B'), ('1HVT/4.2A', '1HVT-4.2A')]:
+                   ('3HT/PO1', None), ('3HT/PO2', None), ('3HT/PO3', None), ('3HT/PO4', None), ('3VT/3.4B', '3VT-3.4B'), ('1HVT/4.2A', '1HVT-4.2A'),
+                   ('2HT/4.2A', 'x'), ('2VTb/4.2A', 'x'), ('3HT/5.1A', 'x'), ('3VT/3.5A', 'x')]:
         fix(R + f'src/{p}.html', f'img/sg/{img}.png' if img else None, p); print('ok', p)
