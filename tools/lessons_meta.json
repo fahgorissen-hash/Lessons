@@ -238,5 +238,113 @@
    "Make the test prep exercises without looking at the book first, then check them with the answers."
   ],
   "ch": 4
+ },
+ "2VTb/4.2B": {
+  "when": [
+   "1",
+   "Wed"
+  ],
+  "motiv": [
+   "Mathematics is the queen of the sciences.",
+   "Carl Friedrich Gauss",
+   "Before you list, decide on a fixed order, for example from the smallest to the largest first number."
+  ],
+  "ch": 4
+ },
+ "2VTb/4.3A": {
+  "when": [
+   "1",
+   "Fri"
+  ],
+  "motiv": [
+   "Young man, in mathematics you do not understand things. You just get used to them.",
+   "John von Neumann",
+   "Write P(…) = favourable outcomes : total number of outcomes at the top of every probability exercise."
+  ],
+  "ch": 4
+ },
+ "2VTb/4.3B": {
+  "when": [
+   "2",
+   "Tue"
+  ],
+  "motiv": [
+   "Measure what is measurable, and make measurable what is not so.",
+   "Galileo Galilei",
+   "Round relative frequencies to the same number of decimals, so you can compare them easily."
+  ],
+  "ch": 4
+ },
+ "2VTb/4.4A": {
+  "when": [
+   "2",
+   "Wed"
+  ],
+  "motiv": [
+   "There is no royal road to geometry.",
+   "Euclid",
+   "Write the frequencies on every branch before you calculate anything."
+  ],
+  "ch": 4
+ },
+ "2VTb/4.4B": {
+  "when": [
+   "2",
+   "Fri"
+  ],
+  "motiv": [
+   "Like what you do, and then you will do your best.",
+   "Katherine Johnson",
+   "Check every tree: the branches from one node must add up to 1."
+  ],
+  "ch": 4
+ },
+ "2VTb/4.5A": {
+  "when": [
+   "3",
+   "Tue"
+  ],
+  "motiv": [
+   "Knowing is not enough; we must apply. Willing is not enough; we must do.",
+   "Johann Wolfgang von Goethe",
+   "Before you calculate, write “with” or “without replacement” at the top of your answer."
+  ],
+  "ch": 4
+ },
+ "2VTb/4.5B": {
+  "when": [
+   "3",
+   "Wed"
+  ],
+  "motiv": [
+   "Genius is one percent inspiration and ninety-nine percent perspiration.",
+   "Thomas Edison",
+   "Tick off every marble you take out in your sketch, so you know how many are left."
+  ],
+  "ch": 4
+ },
+ "2VTb/4.X": {
+  "when": [
+   "4",
+   "Tue"
+  ],
+  "motiv": [
+   "Success is the sum of small efforts, repeated day in and day out.",
+   "Robert Collier",
+   "Make the test prep exercises without looking at the book first, then check them with the answers."
+  ],
+  "ch": 4
+ },
+ "2VTb/6.1A": {
+  "when": [
+   "4",
+   "Fri"
+  ],
+  "motiv": [
+   "Reserve your right to think, for even to think wrongly is better than not to think at all.",
+   "Hypatia",
+   "Always check your solution: substitute it into both sides of the equation."
+  ],
+  "ch": 6
  }
 }
