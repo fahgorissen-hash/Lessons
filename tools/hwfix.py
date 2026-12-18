@@ -104,7 +104,7 @@ def guide_block(key):
     txt = lambda w: ' '.join(a for _, a in (w[1] or [])) + (w[2] or '')
     i0 = next(i for i, w in enumerate(W) if f'Ch{ch}:' in txt(w))
     i1 = next((i for i, w in enumerate(W) if i >= i0 and f'Test Chapter {ch}' in txt(w)), None)
-    if i1 is None: i1 = next(i for i, w in enumerate(W) if i >= i0 and 'Test ' in txt(w))
+    if i1 is None: i1 = next(i for i, w in enumerate(W) if (i > i0 and 'Test ' in txt(w)) or (i == i0 and 'Test ' in txt(w).split(f'Ch{ch}:', 1)[1]))
     out = ''
     for wk, lines, brk in W[i0:i1 + 1]:
         if lines is None:
