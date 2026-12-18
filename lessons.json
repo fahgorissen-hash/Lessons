@@ -241,5 +241,77 @@
   "ex": "9",
   "href": "1HVT/6.1B-increasing-and-decreasing-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.2 B",
+  "title": "Systematic listing",
+  "ex": "27",
+  "href": "2HT/4.2B-systematic-listing-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.3 A",
+  "title": "Probability",
+  "ex": "37",
+  "href": "2HT/4.3A-probability-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.3 B",
+  "title": "Two dice and estimating",
+  "ex": "42",
+  "href": "2HT/4.3B-two-dice-and-estimating-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.4 A",
+  "title": "Frequency trees",
+  "ex": "53",
+  "href": "2HT/4.4A-frequency-trees-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.4 B",
+  "title": "Probability trees",
+  "ex": "60",
+  "href": "2HT/4.4B-probability-trees-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.5 A",
+  "title": "With replacement",
+  "ex": "70",
+  "href": "2HT/4.5A-with-replacement-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.5 B",
+  "title": "Without replacement",
+  "ex": "73",
+  "href": "2HT/4.5B-without-replacement-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.X",
+  "title": "Test prep chapter 4",
+  "ex": "",
+  "href": "2HT/4.X-test-prep-chapter-4-lesson.html",
+  "kind": "lesson"
  }
 ]

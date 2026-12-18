@@ -142,5 +142,101 @@
    "Check your table: the steps in y must all be the same for a linear formula."
   ],
   "ch": 6
+ },
+ "2HT/4.2B": {
+  "when": [
+   "1",
+   "Thu"
+  ],
+  "motiv": [
+   "It does not matter how slowly you go as long as you do not stop.",
+   "Confucius",
+   "When you list outcomes, always use a fixed order. Then you can check that you did not miss one."
+  ],
+  "ch": 4
+ },
+ "2HT/4.3A": {
+  "when": [
+   "1",
+   "Fri"
+  ],
+  "motiv": [
+   "Probability theory is nothing but common sense reduced to calculation.",
+   "Pierre-Simon Laplace",
+   "Write P(…) = favourable outcomes : total number of outcomes at the top of every probability exercise."
+  ],
+  "ch": 4
+ },
+ "2HT/4.3B": {
+  "when": [
+   "2",
+   "Wed"
+  ],
+  "motiv": [
+   "Luck is what happens when preparation meets opportunity.",
+   "Seneca",
+   "Draw the sample space diagram of two dice once, very neatly, and keep it in the front of your notebook."
+  ],
+  "ch": 4
+ },
+ "2HT/4.4A": {
+  "when": [
+   "2",
+   "Fri"
+  ],
+  "motiv": [
+   "If I have seen further, it is by standing on the shoulders of giants.",
+   "Isaac Newton",
+   "Write the frequencies on every branch before you calculate anything."
+  ],
+  "ch": 4
+ },
+ "2HT/4.4B": {
+  "when": [
+   "3",
+   "Wed"
+  ],
+  "motiv": [
+   "Start where you are. Use what you have. Do what you can.",
+   "Arthur Ashe",
+   "Check every tree: the branches from one node must add up to 1."
+  ],
+  "ch": 4
+ },
+ "2HT/4.5A": {
+  "when": [
+   "3",
+   "Thu"
+  ],
+  "motiv": [
+   "An investment in knowledge pays the best interest.",
+   "Benjamin Franklin",
+   "Before you calculate, write “with” or “without replacement” at the top of your answer."
+  ],
+  "ch": 4
+ },
+ "2HT/4.5B": {
+  "when": [
+   "4",
+   "Wed"
+  ],
+  "motiv": [
+   "The future belongs to those who prepare for it today.",
+   "Malcolm X",
+   "Tick off every marble you take out in your sketch, so you know how many are left."
+  ],
+  "ch": 4
+ },
+ "2HT/4.X": {
+  "when": [
+   "4",
+   "Thu"
+  ],
+  "motiv": [
+   "Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.",
+   "Samuel Beckett",
+   "Make the test prep exercises without looking at the book first, then check them with the answers."
+  ],
+  "ch": 4
  }
 }
