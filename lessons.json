@@ -394,5 +394,68 @@
   "ex": "7",
   "href": "2VTb/6.1A-linear-equations-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 5,
+  "lesson": "5.1 B",
+  "title": "Linear inequalities",
+  "ex": "11",
+  "href": "3HT/5.1B-linear-inequalities-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 5,
+  "lesson": "5.2 A",
+  "title": "Quadratic equations",
+  "ex": "20",
+  "href": "3HT/5.2A-quadratic-equations-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 5,
+  "lesson": "5.2 B",
+  "title": "Zero product property",
+  "ex": "27",
+  "href": "3HT/5.2B-zero-product-property-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 5,
+  "lesson": "5.3 A",
+  "title": "The quadratic formula",
+  "ex": "37",
+  "href": "3HT/5.3A-the-quadratic-formula-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 5,
+  "lesson": "5.3 B",
+  "title": "The discriminant",
+  "ex": "43",
+  "href": "3HT/5.3B-the-discriminant-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 5,
+  "lesson": "5.4 A",
+  "title": "Quadratic inequalities",
+  "ex": "55",
+  "href": "3HT/5.4A-quadratic-inequalities-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 5,
+  "lesson": "5.4 B",
+  "title": "Solving quadratic inequalities",
+  "ex": "58",
+  "href": "3HT/5.4B-solving-quadratic-inequalities-lesson.html",
+  "kind": "lesson"
  }
 ]
