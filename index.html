@@ -30,6 +30,9 @@
   li a .now{background:#ffd54a;color:#26285e}
   .tag.now+.tag{margin-left:8px}
   .modes button.on{background:#fff;color:#3c4090}
+  li a.today{background:#ffd54a;border-color:#e0a800;font-weight:bold;box-shadow:0 0 0 4px #ffe58f}
+  li a.today .tag.today{background:#26285e;color:#fff}
+  nav button.hastoday::after{content:' • today';font-size:14px;color:#c0392b}
 </style>
 </head>
 <body>
@@ -48,12 +51,15 @@ const CH={'1HVT':['Numbers','Plane figures','Relations','Processing data','Geome
 CH['2VTb']=CH['2HT'];
 function prac(cls,ch){return PRACTICE+(cls==='2VTb'?'2vt':cls.toLowerCase())+'-chapter-'+ch+'/';}
 function key(l){return l.lesson.replace(/\s/g,'');}
+// Frank 19 Dec: highlight TODAY's lesson (date from lessons.json, checked against the computer's date on every visit)
+const d0=new Date(), TODAY=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
 fetch('lessons.json').then(r=>r.json()).then(all=>{
   const nav=document.getElementById('nav'), list=document.getElementById('list');
   let mode='L';
   function show(cls){
     if(mode==='P')return practice(cls);
     [...nav.children].forEach(b=>b.classList.toggle('on',b.textContent===cls));
+    [...nav.children].forEach(b=>b.classList.toggle('hastoday',mode==='L'&&all.some(l=>l.class===b.textContent&&l.date===TODAY)));
     history.replaceState(null,'','#'+cls);
     const mine=all.filter(l=>l.class===cls);
     const chapters=[...new Set(mine.map(l=>l.chapter))].sort((a,b)=>a-b);
@@ -61,8 +67,9 @@ fetch('lessons.json').then(r=>r.json()).then(all=>{
     for(const ch of chapters){
       const ls=mine.filter(l=>l.chapter===ch).sort((a,b)=>key(a).localeCompare(key(b),undefined,{numeric:true}));
       list.insertAdjacentHTML('beforeend','<h3>Chapter '+ch+(ls[0].chapterTitle?' · '+ls[0].chapterTitle:'')+' <a class="prac" target="_blank" href="'+prac(cls,ch)+'">Practice chapter '+ch+' ↗</a></h3><ul>'+
-        ls.map(l=>'<li><a href="'+l.href+'"><span class="nr">'+l.lesson+'</span><span>'+l.title+(l.ex?' <small>('+l.ex+')</small>':'')+'</span></a></li>').join('')+'</ul>');
+        ls.map(l=>'<li><a'+(l.date===TODAY?' class="today"':'')+' href="'+l.href+'"><span class="nr">'+l.lesson+'</span><span>'+l.title+(l.ex?' <small>('+l.ex+')</small>':'')+'</span>'+(l.date===TODAY?'<span class="tag today">today</span>':'')+'</a></li>').join('')+'</ul>');
     }
+    const td=list.querySelector('a.today');if(td)td.scrollIntoView({block:'nearest'});
   }
   CLASSES.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);nav.appendChild(b);});
   const intro=document.querySelector('p.intro'), mL=document.getElementById('mL'), mG=document.getElementById('mG'), mP=document.getElementById('mP');
@@ -86,7 +93,7 @@ fetch('lessons.json').then(r=>r.json()).then(all=>{
   }
   mL.onclick=()=>lessons();mG.onclick=guides;mP.onclick=()=>practice();
   const h=decodeURIComponent(location.hash.slice(1));
-  if(h==='guides')guides();else if(h.startsWith('practice'))practice(CLASSES.includes(h.slice(9))?h.slice(9):CLASSES[0]);else lessons(CLASSES.includes(h)?h:CLASSES[0]);
+  if(h==='guides')guides();else if(h.startsWith('practice'))practice(CLASSES.includes(h.slice(9))?h.slice(9):CLASSES[0]);else lessons(CLASSES.includes(h)?h:CLASSES.find(c=>all.some(l=>l.class===c&&l.date===TODAY)));
 });
 </script>
 <p style="text-align:center;font-size:12px;color:#888;margin:30px 0 12px">Some pictures: <a href="https://github.com/jdecked/twemoji" style="color:#888">Twemoji</a>, CC-BY 4.0.</p>
