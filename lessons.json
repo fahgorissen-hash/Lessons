@@ -6,7 +6,8 @@
   "title": "Averages and rounding",
   "ex": "10",
   "href": "1HVT/4.1B-averages-and-rounding-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-16"
  },
  {
   "class": "1HVT",
@@ -15,7 +16,8 @@
   "title": "Rounding in real life",
   "ex": "15",
   "href": "1HVT/4.1C-rounding-in-real-life-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-17"
  },
  {
   "class": "2HT",
@@ -24,7 +26,8 @@
   "title": "Sample space",
   "ex": "1",
   "href": "2HT/4.1A-sample-space-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-16"
  },
  {
   "class": "2HT",
@@ -33,7 +36,8 @@
   "title": "Tree diagrams",
   "ex": "8",
   "href": "2HT/4.1B-tree-diagrams-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-17"
  },
  {
   "class": "2VTb",
@@ -42,7 +46,8 @@
   "title": "Big trees and Venn diagrams",
   "ex": "17",
   "href": "2VTb/4.1C-big-trees-and-Venn-diagrams-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-16"
  },
  {
   "class": "3HT",
@@ -51,7 +56,8 @@
   "title": "Research question and raw data",
   "ex": "",
   "href": "3HT/PO-1-research-question-and-raw-data-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-16"
  },
  {
   "class": "3HT",
@@ -60,7 +66,8 @@
   "title": "Classes and frequency table",
   "ex": "",
   "href": "3HT/PO-2-classes-and-frequency-table-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-17"
  },
  {
   "class": "3VT",
@@ -69,7 +76,8 @@
   "title": "Combining transformations",
   "ex": "64",
   "href": "3VT/3.4B-combining-transformations-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-17"
  },
  {
   "class": "3HT",
@@ -78,7 +86,8 @@
   "title": "Charts, measures and boxplot",
   "ex": "",
   "href": "3HT/PO-3-charts-measures-and-boxplot-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-06"
  },
  {
   "class": "3HT",
@@ -87,7 +96,8 @@
   "title": "Poster and hand-in",
   "ex": "",
   "href": "3HT/PO-4-poster-and-hand-in-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-07"
  },
  {
   "class": "1HVT",
@@ -96,7 +106,8 @@
   "title": "Ratios",
   "ex": "25",
   "href": "1HVT/4.2A-ratios-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-05"
  },
  {
   "class": "2HT",
@@ -105,7 +116,8 @@
   "title": "Network diagrams",
   "ex": "21",
   "href": "2HT/4.2A-network-diagrams-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-06"
  },
  {
   "class": "2VTb",
@@ -114,7 +126,8 @@
   "title": "Network diagrams and systematic listing",
   "ex": "23",
   "href": "2VTb/4.2A-network-diagrams-and-systematic-listing-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-05"
  },
  {
   "class": "3HT",
@@ -123,7 +136,8 @@
   "title": "Linear equations",
   "ex": "5",
   "href": "3HT/5.1A-linear-equations-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-08"
  },
  {
   "class": "3VT",
@@ -132,7 +146,8 @@
   "title": "Even and odd functions",
   "ex": "73",
   "href": "3VT/3.5A-even-and-odd-functions-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-05"
  },
  {
   "class": "1HVT",
@@ -141,7 +156,8 @@
   "title": "Scale",
   "ex": "32",
   "href": "1HVT/4.2B-scale-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-06"
  },
  {
   "class": "1HVT",
@@ -150,7 +166,8 @@
   "title": "Percentages",
   "ex": "43",
   "href": "1HVT/4.3A-percentages-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-07"
  },
  {
   "class": "1HVT",
@@ -159,7 +176,8 @@
   "title": "Percentages and fractions",
   "ex": "48",
   "href": "1HVT/4.3B-percentages-and-fractions-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-08"
  },
  {
   "class": "1HVT",
@@ -168,7 +186,8 @@
   "title": "Calculating with percentages",
   "ex": "52",
   "href": "1HVT/4.3C-calculating-with-percentages-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-12"
  },
  {
   "class": "1HVT",
@@ -177,7 +196,8 @@
   "title": "Discount and vat",
   "ex": "57",
   "href": "1HVT/4.3D-discount-and-VAT-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-13"
  },
  {
   "class": "1HVT",
@@ -186,7 +206,8 @@
   "title": "Graphs and charts",
   "ex": "68",
   "href": "1HVT/4.4A-graphs-and-charts-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-15"
  },
  {
   "class": "1HVT",
@@ -195,7 +216,8 @@
   "title": "Pie charts",
   "ex": "74",
   "href": "1HVT/4.4B-pie-charts-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-19"
  },
  {
   "class": "1HVT",
@@ -204,7 +226,8 @@
   "title": "Relationships and graphs",
   "ex": "82",
   "href": "1HVT/4.5A-relationships-and-graphs-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-20"
  },
  {
   "class": "1HVT",
@@ -213,7 +236,8 @@
   "title": "Connecting points",
   "ex": "86",
   "href": "1HVT/4.5B-connecting-points-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-21"
  },
  {
   "class": "1HVT",
@@ -222,7 +246,8 @@
   "title": "Test prep chapter 4",
   "ex": "",
   "href": "1HVT/4.X-test-prep-chapter-4-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-26"
  },
  {
   "class": "1HVT",
@@ -231,7 +256,8 @@
   "title": "Linear formulas",
   "ex": "1",
   "href": "1HVT/6.1A-linear-formulas-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-28"
  },
  {
   "class": "1HVT",
@@ -240,7 +266,8 @@
   "title": "Increasing and decreasing",
   "ex": "9",
   "href": "1HVT/6.1B-increasing-and-decreasing-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-29"
  },
  {
   "class": "2HT",
@@ -249,7 +276,8 @@
   "title": "Systematic listing",
   "ex": "27",
   "href": "2HT/4.2B-systematic-listing-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-07"
  },
  {
   "class": "2HT",
@@ -258,7 +286,8 @@
   "title": "Probability",
   "ex": "37",
   "href": "2HT/4.3A-probability-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-08"
  },
  {
   "class": "2HT",
@@ -267,7 +296,8 @@
   "title": "Two dice and estimating",
   "ex": "42",
   "href": "2HT/4.3B-two-dice-and-estimating-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-13"
  },
  {
   "class": "2HT",
@@ -276,7 +306,8 @@
   "title": "Frequency trees",
   "ex": "53",
   "href": "2HT/4.4A-frequency-trees-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-15"
  },
  {
   "class": "2HT",
@@ -285,7 +316,8 @@
   "title": "Probability trees",
   "ex": "60",
   "href": "2HT/4.4B-probability-trees-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-20"
  },
  {
   "class": "2HT",
@@ -294,7 +326,8 @@
   "title": "With replacement",
   "ex": "70",
   "href": "2HT/4.5A-with-replacement-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-21"
  },
  {
   "class": "2HT",
@@ -303,7 +336,8 @@
   "title": "Without replacement",
   "ex": "73",
   "href": "2HT/4.5B-without-replacement-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-27"
  },
  {
   "class": "2HT",
@@ -312,7 +346,8 @@
   "title": "Test prep chapter 4",
   "ex": "",
   "href": "2HT/4.X-test-prep-chapter-4-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-28"
  },
  {
   "class": "2VTb",
@@ -321,7 +356,8 @@
   "title": "Systematic listing",
   "ex": "31",
   "href": "2VTb/4.2B-systematic-listing-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-06"
  },
  {
   "class": "2VTb",
@@ -330,7 +366,8 @@
   "title": "Probability",
   "ex": "38",
   "href": "2VTb/4.3A-probability-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-08"
  },
  {
   "class": "2VTb",
@@ -339,7 +376,8 @@
   "title": "Estimating probabilities",
   "ex": "45",
   "href": "2VTb/4.3B-estimating-probabilities-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-12"
  },
  {
   "class": "2VTb",
@@ -348,7 +386,8 @@
   "title": "Frequency trees",
   "ex": "54",
   "href": "2VTb/4.4A-frequency-trees-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-13"
  },
  {
   "class": "2VTb",
@@ -357,7 +396,8 @@
   "title": "Probability trees",
   "ex": "57",
   "href": "2VTb/4.4B-probability-trees-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-15"
  },
  {
   "class": "2VTb",
@@ -366,7 +406,8 @@
   "title": "With replacement",
   "ex": "68",
   "href": "2VTb/4.5A-with-replacement-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-19"
  },
  {
   "class": "2VTb",
@@ -375,7 +416,8 @@
   "title": "Without replacement",
   "ex": "73",
   "href": "2VTb/4.5B-without-replacement-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-20"
  },
  {
   "class": "2VTb",
@@ -384,7 +426,8 @@
   "title": "Test prep chapter 4",
   "ex": "",
   "href": "2VTb/4.X-test-prep-chapter-4-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-26"
  },
  {
   "class": "2VTb",
@@ -393,7 +436,8 @@
   "title": "Linear equations",
   "ex": "7",
   "href": "2VTb/6.1A-linear-equations-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-29"
  },
  {
   "class": "3HT",
@@ -402,7 +446,8 @@
   "title": "Linear inequalities",
   "ex": "11",
   "href": "3HT/5.1B-linear-inequalities-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-13"
  },
  {
   "class": "3HT",
@@ -411,7 +456,8 @@
   "title": "Quadratic equations",
   "ex": "20",
   "href": "3HT/5.2A-quadratic-equations-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-15"
  },
  {
   "class": "3HT",
@@ -420,7 +466,8 @@
   "title": "Zero product property",
   "ex": "27",
   "href": "3HT/5.2B-zero-product-property-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-20"
  },
  {
   "class": "3HT",
@@ -429,7 +476,8 @@
   "title": "The quadratic formula",
   "ex": "37",
   "href": "3HT/5.3A-the-quadratic-formula-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-21"
  },
  {
   "class": "3HT",
@@ -438,7 +486,8 @@
   "title": "The discriminant",
   "ex": "43",
   "href": "3HT/5.3B-the-discriminant-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-27"
  },
  {
   "class": "3HT",
@@ -447,7 +496,8 @@
   "title": "Quadratic inequalities",
   "ex": "55",
   "href": "3HT/5.4A-quadratic-inequalities-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-28"
  },
  {
   "class": "3HT",
@@ -456,7 +506,8 @@
   "title": "Solving quadratic inequalities",
   "ex": "58",
   "href": "3HT/5.4B-solving-quadratic-inequalities-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-29"
  },
  {
   "class": "3VT",
@@ -465,7 +516,8 @@
   "title": "Periodic relationships",
   "ex": "78",
   "href": "3VT/3.5B-periodic-relationships-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-07"
  },
  {
   "class": "3VT",
@@ -474,7 +526,8 @@
   "title": "Test prep chapter 3",
   "ex": "",
   "href": "3VT/3.X-test-prep-chapter-3-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-08"
  },
  {
   "class": "3VT",
@@ -483,7 +536,8 @@
   "title": "Equations with two variables",
   "ex": "9",
   "href": "3VT/5.1A-equations-with-two-variables-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-15"
  },
  {
   "class": "3VT",
@@ -492,7 +546,8 @@
   "title": "Systems of equations",
   "ex": "17",
   "href": "3VT/5.1B-systems-of-equations-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-19"
  },
  {
   "class": "3VT",
@@ -501,7 +556,8 @@
   "title": "Quadratic equations",
   "ex": "29",
   "href": "3VT/5.2A-quadratic-equations-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-21"
  },
  {
   "class": "3VT",
@@ -510,7 +566,8 @@
   "title": "The quadratic formula",
   "ex": "37",
   "href": "3VT/5.2B-the-quadratic-formula-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-26"
  },
  {
   "class": "3VT",
@@ -519,7 +576,8 @@
   "title": "Linear inequalities",
   "ex": "48",
   "href": "3VT/5.3A-linear-inequalities-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-28"
  },
  {
   "class": "3VT",
@@ -528,6 +586,7 @@
   "title": "Quadratic inequalities",
   "ex": "54",
   "href": "3VT/5.3B-quadratic-inequalities-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-01-29"
  }
 ]
