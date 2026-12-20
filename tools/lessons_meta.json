@@ -526,5 +526,89 @@
    "Always make the sketch: it takes ten seconds and tells you between or outside."
   ],
   "ch": 5
+ },
+ "1HVT/4.XR": {
+  "when": [
+   "4",
+   "Tue"
+  ],
+  "motiv": [
+   "Little by little, one travels far.",
+   "J. R. R. Tolkien",
+   "Start with your red paragraphs tonight: that is where you win the most points."
+  ],
+  "ch": 4
+ },
+ "2HT/4.XR": {
+  "when": [
+   "4",
+   "Thu"
+  ],
+  "motiv": [
+   "Strength does not come from winning. Your struggles develop your strengths.",
+   "Arnold Schwarzenegger",
+   "Redo the check-in questions of your orange paragraphs without looking at the answers."
+  ],
+  "ch": 4
+ },
+ "2VTb/4.XR": {
+  "when": [
+   "4",
+   "Tue"
+  ],
+  "motiv": [
+   "You miss 100% of the shots you don’t take.",
+   "Wayne Gretzky",
+   "Write the worked answer of every check-in question you coloured red in your notebook and redo it tomorrow morning."
+  ],
+  "ch": 4
+ },
+ "3VT/3.XR": {
+  "when": [
+   "1",
+   "Fri"
+  ],
+  "motiv": [
+   "Opportunities don’t happen. You create them.",
+   "Chris Grosser",
+   "Over the weekend, do one red paragraph per day instead of everything on Monday night."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.XR": {
+  "when": [
+   "50",
+   "Thu"
+  ],
+  "motiv": [
+   "It always seems impossible until it is done.",
+   "Nelson Mandela",
+   "Practise your red paragraphs first: that is where you win the most points."
+  ],
+  "ch": 3
+ },
+ "2HT/3.XR": {
+  "when": [
+   "50",
+   "Thu"
+  ],
+  "motiv": [
+   "Do not watch the clock; do what it does. Keep going.",
+   "Sam Levenson",
+   "Redo the check-in questions of your orange paragraphs without looking at the answers."
+  ],
+  "ch": 3
+ },
+ "3HT/3.XR": {
+  "when": [
+   "50",
+   "Thu"
+  ],
+  "motiv": [
+   "The secret of getting ahead is getting started.",
+   "Mark Twain",
+   "Explain one exercise of each paragraph out loud to someone at home."
+  ],
+  "ch": 3
  }
 }

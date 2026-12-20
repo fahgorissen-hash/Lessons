@@ -251,6 +251,16 @@
  },
  {
   "class": "1HVT",
+  "chapter": 4,
+  "lesson": "4.X",
+  "title": "Test prep chapter 4 (route card)",
+  "ex": "",
+  "href": "1HVT/4.XR-test-prep-route-card-chapter-4-lesson.html",
+  "kind": "lesson",
+  "date": "2027-01-26"
+ },
+ {
+  "class": "1HVT",
   "chapter": 6,
   "lesson": "6.1 A",
   "title": "Linear formulas",
@@ -350,6 +360,16 @@
   "date": "2027-01-28"
  },
  {
+  "class": "2HT",
+  "chapter": 4,
+  "lesson": "4.X",
+  "title": "Test prep chapter 4 (route card)",
+  "ex": "",
+  "href": "2HT/4.XR-test-prep-route-card-chapter-4-lesson.html",
+  "kind": "lesson",
+  "date": "2027-01-28"
+ },
+ {
   "class": "2VTb",
   "chapter": 4,
   "lesson": "4.2 B",
@@ -426,6 +446,16 @@
   "title": "Test prep chapter 4",
   "ex": "",
   "href": "2VTb/4.X-test-prep-chapter-4-lesson.html",
+  "kind": "lesson",
+  "date": "2027-01-26"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 4,
+  "lesson": "4.X",
+  "title": "Test prep chapter 4 (route card)",
+  "ex": "",
+  "href": "2VTb/4.XR-test-prep-route-card-chapter-4-lesson.html",
   "kind": "lesson",
   "date": "2027-01-26"
  },
@@ -531,6 +561,16 @@
  },
  {
   "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.X",
+  "title": "Test prep chapter 3 (route card)",
+  "ex": "",
+  "href": "3VT/3.XR-test-prep-route-card-chapter-3-lesson.html",
+  "kind": "lesson",
+  "date": "2027-01-08"
+ },
+ {
+  "class": "3VT",
   "chapter": 5,
   "lesson": "5.1 A",
   "title": "Equations with two variables",
@@ -588,5 +628,32 @@
   "href": "3VT/5.3B-quadratic-inequalities-lesson.html",
   "kind": "lesson",
   "date": "2027-01-29"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.X",
+  "title": "Test prep chapter 3 (route card)",
+  "ex": "",
+  "href": "1HVT/3.XR-test-prep-route-card-chapter-3-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.X",
+  "title": "Test prep chapter 3 (route card)",
+  "ex": "",
+  "href": "2HT/3.XR-test-prep-route-card-chapter-3-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.X",
+  "title": "Test prep chapter 3 (route card)",
+  "ex": "",
+  "href": "3HT/3.XR-test-prep-route-card-chapter-3-lesson.html",
+  "kind": "lesson"
  }
 ]
