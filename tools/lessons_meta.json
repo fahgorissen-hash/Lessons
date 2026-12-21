@@ -706,5 +706,125 @@
    "Write the transformation above the arrow every time. Then you never forget a step."
   ],
   "ch": 3
+ },
+ "2HT/3.1A": {
+  "when": [
+   "46",
+   "Thu"
+  ],
+  "motiv": [
+   "Give me a place to stand, and I shall move the earth.",
+   "Archimedes",
+   "Start with b: put a dot on the y-axis. Then use the gradient to find the next point."
+  ],
+  "ch": 3
+ },
+ "2HT/3.1B": {
+  "when": [
+   "46",
+   "Fri"
+  ],
+  "motiv": [
+   "We must know. We will know.",
+   "David Hilbert",
+   "Check your formula with the point that you did not use to calculate b."
+  ],
+  "ch": 3
+ },
+ "2HT/3.2A": {
+  "when": [
+   "47",
+   "Thu"
+  ],
+  "motiv": [
+   "Chance favours only the prepared mind.",
+   "Louis Pasteur",
+   "Always check x = 0 first. If y is not 0, the relationship is not directly proportional."
+  ],
+  "ch": 3
+ },
+ "2HT/3.2B": {
+  "when": [
+   "47",
+   "Fri"
+  ],
+  "motiv": [
+   "We can only see a short distance ahead, but we can see plenty there that needs to be done.",
+   "Alan Turing",
+   "Write the scale factor above the arrow in your table. Then nobody has to guess what you did."
+  ],
+  "ch": 3
+ },
+ "2HT/3.3A": {
+  "when": [
+   "48",
+   "Thu"
+  ],
+  "motiv": [
+   "It is not knowledge, but the act of learning, which grants the greatest enjoyment.",
+   "Carl Friedrich Gauss",
+   "Write down a, b and c before you do anything else. Do not forget the minus signs."
+  ],
+  "ch": 3
+ },
+ "2HT/3.3B": {
+  "when": [
+   "48",
+   "Fri"
+  ],
+  "motiv": [
+   "One never notices what has been done; one can only see what remains to be done.",
+   "Marie Curie",
+   "A sketch does not need a ruler, but it does need the vertex and the point on the y-axis."
+  ],
+  "ch": 3
+ },
+ "2HT/3.3C": {
+  "when": [
+   "49",
+   "Wed"
+  ],
+  "motiv": [
+   "Truth is ever to be found in simplicity, and not in the multiplicity and confusion of things.",
+   "Isaac Newton",
+   "Make a tiny sketch with only the vertex and the direction. It gives you the answer."
+  ],
+  "ch": 3
+ },
+ "2HT/3.3D": {
+  "when": [
+   "49",
+   "Thu"
+  ],
+  "motiv": [
+   "All truths are easy to understand once they are discovered; the point is to discover them.",
+   "Galileo Galilei",
+   "Ask yourself: which x makes the brackets 0? That is the x of the vertex."
+  ],
+  "ch": 3
+ },
+ "2HT/3.4A": {
+  "when": [
+   "49",
+   "Fri"
+  ],
+  "motiv": [
+   "Mathematics knows no races or geographic boundaries; for mathematics, the cultural world is one country.",
+   "David Hilbert",
+   "Two columns are not enough. Check the product x · y in every column of the table."
+  ],
+  "ch": 3
+ },
+ "2HT/3.X": {
+  "when": [
+   "50",
+   "Thu"
+  ],
+  "motiv": [
+   "Well begun is half done.",
+   "Aristotle",
+   "Which question was the hardest today? Make that type of question again tonight."
+  ],
+  "ch": 3
  }
 }

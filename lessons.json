@@ -645,7 +645,8 @@
   "title": "Test prep chapter 3 (route card)",
   "ex": "",
   "href": "2HT/3.XR-test-prep-route-card-chapter-3-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-10"
  },
  {
   "class": "3HT",
@@ -735,5 +736,105 @@
   "href": "3VT/3.4A-translating-and-multiplying-graphs-lesson.html",
   "kind": "lesson",
   "date": "2026-12-15"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.1 A",
+  "title": "Linear relationships",
+  "ex": "5",
+  "href": "2HT/3.1A-linear-relationships-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-12"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.1 B",
+  "title": "Formula of a line",
+  "ex": "12",
+  "href": "2HT/3.1B-formula-of-a-line-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-13"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.2 A",
+  "title": "Directly proportional",
+  "ex": "23",
+  "href": "2HT/3.2A-directly-proportional-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-19"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.2 B",
+  "title": "Ratio tables",
+  "ex": "30",
+  "href": "2HT/3.2B-ratio-tables-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-20"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.3 A",
+  "title": "Quadratics: vertex and graph",
+  "ex": "42",
+  "href": "2HT/3.3A-vertex-and-graph-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-26"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.3 B",
+  "title": "Sketching parabolas",
+  "ex": "46",
+  "href": "2HT/3.3B-sketching-parabolas-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-27"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.3 C",
+  "title": "Points of intersection with the axes",
+  "ex": "50",
+  "href": "2HT/3.3C-intersection-with-the-axes-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-02"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.3 D",
+  "title": "Vertex form",
+  "ex": "52",
+  "href": "2HT/3.3D-vertex-form-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.4 A",
+  "title": "Inversely proportional relationships",
+  "ex": "61",
+  "href": "2HT/3.4A-inversely-proportional-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-04"
+ },
+ {
+  "class": "2HT",
+  "chapter": 3,
+  "lesson": "3.X",
+  "title": "Test prep puzzle",
+  "ex": "",
+  "href": "2HT/3.X-test-prep-puzzle-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-10"
  }
 ]
