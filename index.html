@@ -20,19 +20,24 @@
   li a{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #d9d8ea;border-radius:10px;padding:14px 18px;color:#26285e;text-decoration:none;font-size:20px}
   li a:hover{border-color:#3c4090}
   .nr{font-weight:bold;min-width:52px}
-  .tag{margin-left:auto;font-size:14px;border-radius:12px;padding:2px 10px;background:#eceaf7;color:#3c4090}
+  .tag{margin-left:auto;white-space:nowrap;font-size:14px;border-radius:12px;padding:2px 10px;background:#eceaf7;color:#3c4090}
   .tag.lesson{background:#3c4090;color:#fff}
   small{color:#6b6e96;font-size:15px}
   .modes{margin-top:14px;display:flex;gap:10px}
   .modes button{font-family:inherit;font-weight:bold;font-size:20px;border:2px solid #fff;background:transparent;color:#fff;border-radius:10px;padding:8px 22px;cursor:pointer}
   .modes a.ext{font-weight:bold;font-size:20px;border:2px solid #ffd54a;color:#ffd54a;border-radius:10px;padding:8px 22px;text-decoration:none}
-  h3 a.prac{float:right;font-size:16px;font-weight:bold;color:#26285e;background:#ffd54a;border-radius:14px;padding:3px 12px;text-decoration:none}
+  .pracline{margin:0 0 14px}
+  a.back{color:#3c4090;font-weight:bold;text-decoration:none}
+  a.back:hover{text-decoration:underline}
+  .nr.ch{min-width:96px;white-space:nowrap}
+  a.prac{display:inline-block;font-size:16px;font-weight:bold;color:#26285e;background:#ffd54a;border-radius:14px;padding:3px 12px;text-decoration:none}
   li a .now{background:#ffd54a;color:#26285e}
   .tag.now+.tag{margin-left:8px}
   .modes button.on{background:#fff;color:#3c4090}
   li a.today{background:#ffd54a;border-color:#e0a800;font-weight:bold;box-shadow:0 0 0 4px #ffe58f}
   li a.today .tag.today{background:#26285e;color:#fff}
   nav button.hastoday::after{content:' • today';font-size:14px;color:#c0392b}
+  @media(max-width:600px){header{padding:20px}main{padding:12px 20px}li a{padding:12px;gap:10px}.modes button{padding:8px 14px;font-size:18px}.nr.ch{min-width:86px}}
 </style>
 </head>
 <body>
@@ -56,44 +61,56 @@ const d0=new Date(), TODAY=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart
 fetch('lessons.json').then(r=>r.json()).then(all=>{
   const nav=document.getElementById('nav'), list=document.getElementById('list');
   let mode='L';
-  function show(cls){
-    if(mode==='P')return practice(cls);
-    [...nav.children].forEach(b=>b.classList.toggle('on',b.textContent===cls));
-    [...nav.children].forEach(b=>b.classList.toggle('hastoday',mode==='L'&&all.some(l=>l.class===b.textContent&&l.date===TODAY)));
-    history.replaceState(null,'','#'+cls);
-    const mine=all.filter(l=>l.class===cls);
-    const chapters=[...new Set(mine.map(l=>l.chapter))].sort((a,b)=>a-b);
-    list.innerHTML='<h2>'+cls+'</h2>'+(mine.length?'':'<p>No lessons yet.</p>');
-    for(const ch of chapters){
-      const ls=mine.filter(l=>l.chapter===ch).sort((a,b)=>key(a).localeCompare(key(b),undefined,{numeric:true}));
-      list.insertAdjacentHTML('beforeend','<h3>Chapter '+ch+(ls[0].chapterTitle?' · '+ls[0].chapterTitle:'')+' <a class="prac" target="_blank" href="'+prac(cls,ch)+'">Practice chapter '+ch+' ↗</a></h3><ul>'+
-        ls.map(l=>'<li><a'+(l.date===TODAY?' class="today"':'')+' href="'+l.href+'"><span class="nr">'+l.lesson+'</span><span>'+l.title+(l.ex?' <small>('+l.ex+')</small>':'')+'</span>'+(l.date===TODAY?'<span class="tag today">today</span>':'')+'</a></li>').join('')+'</ul>');
-    }
-    const td=list.querySelector('a.today');if(td)td.scrollIntoView({block:'nearest'});
+  // Frank 21 Dec: first the chapters of a class (#1HVT), then the lessons of the chosen chapter (#1HVT-4)
+  const today=l=>l.date===TODAY;
+  const lessonLi=l=>'<li><a'+(today(l)?' class="today"':'')+' href="'+l.href+'"><span class="nr">'+l.lesson+'</span><span>'+l.title+(l.ex?' <small>('+l.ex+')</small>':'')+'</span>'+(today(l)?'<span class="tag today">today</span>':'')+'</a></li>';
+  function markClass(cls){
+    [...nav.children].forEach(b=>{const c=b.textContent;b.classList.toggle('on',c===cls);b.classList.toggle('hastoday',mode==='L'&&all.some(l=>l.class===c&&today(l)));});
   }
-  CLASSES.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);nav.appendChild(b);});
+  function chapters(cls){
+    setMode('L');markClass(cls);
+    intro.textContent='Choose your class, then your chapter.';
+    const mine=all.filter(l=>l.class===cls), now=mine.filter(today);
+    const chs=[...new Set(mine.map(l=>l.chapter))].sort((a,b)=>a-b);
+    list.innerHTML='<h2>'+cls+'</h2>'+(mine.length?'':'<p>No lessons yet.</p>')+
+      (now.length?'<ul>'+now.map(lessonLi).join('')+'</ul><h3>All chapters</h3>':'')+
+      '<ul>'+chs.map(ch=>{const n=mine.filter(l=>l.chapter===ch).length;
+        return '<li><a href="#'+cls+'-'+ch+'"><span class="nr ch">Chapter '+ch+'</span><span>'+CH[cls][ch-1]+'</span><span class="tag">'+n+(n===1?' lesson':' lessons')+'</span></a></li>';}).join('')+'</ul>';
+  }
+  function lessons(cls,ch){
+    setMode('L');markClass(cls);
+    intro.innerHTML='<a class="back" href="#'+cls+'">← All chapters of '+cls+'</a>';
+    const ls=all.filter(l=>l.class===cls&&l.chapter===ch).sort((a,b)=>key(a).localeCompare(key(b),undefined,{numeric:true}));
+    list.innerHTML='<h2>'+cls+' · Chapter '+ch+': '+CH[cls][ch-1]+'</h2><p class="pracline"><a class="prac" target="_blank" href="'+prac(cls,ch)+'">Practice chapter '+ch+' ↗</a></p><ul>'+ls.map(lessonLi).join('')+'</ul>';
+  }
+  CLASSES.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{location.hash=(mode==='P'?'practice-':'')+c;};nav.appendChild(b);});
   const intro=document.querySelector('p.intro'), mL=document.getElementById('mL'), mG=document.getElementById('mG'), mP=document.getElementById('mP');
   function setMode(m){mode=m;mL.classList.toggle('on',m==='L');mG.classList.toggle('on',m==='G');mP.classList.toggle('on',m==='P');nav.style.display=m==='G'?'none':'';}
   function practice(cls){
-    setMode('P');cls=cls||CLASSES[0];
-    [...nav.children].forEach(b=>b.classList.toggle('on',b.textContent===cls));
-    history.replaceState(null,'','#practice-'+cls);
+    setMode('P');markClass(cls);
     intro.innerHTML='Choose your class, then your chapter. Your practice opens in a new tab. <a target="_blank" href="'+PRACTICE+'">Open all practice pages ↗</a>';
     const now=new Set(all.filter(l=>l.class===cls).map(l=>l.chapter));
     list.innerHTML='<h2>Practice · '+cls+'</h2><ul>'+CH[cls].map((t,i)=>'<li><a target="_blank" href="'+prac(cls,i+1)+'"><span class="nr">Ch '+(i+1)+'</span><span>'+t+'</span>'+(now.has(i+1)?'<span class="tag now">now in class</span>':'')+'<span class="tag">practise ↗</span></a></li>').join('')+'</ul>';
   }
   function guides(){
-    setMode('G');history.replaceState(null,'','#guides');
+    setMode('G');
     intro.textContent='Choose your class to open its study guide: every lesson with its homework.';
     list.innerHTML='<h2>Study guides · trimester 2</h2><ul>'+CLASSES.map(c=>'<li><a href="studyguides/'+c+'.html"><span class="nr">'+c+'</span><span>Study guide '+c+'</span></a></li>').join('')+'</ul>';
   }
-  function lessons(cls){
-    setMode('L');
-    intro.textContent='Choose your class, then your lesson. Everything opens in your browser.';show(cls||CLASSES[0]);
+  const start=()=>CLASSES.find(c=>all.some(l=>l.class===c&&today(l)))||CLASSES[0];
+  mL.onclick=()=>{location.hash=start();};
+  mG.onclick=()=>{location.hash='guides';};
+  mP.onclick=()=>{location.hash='practice-'+CLASSES[0];};
+  function route(){
+    const h=decodeURIComponent(location.hash.slice(1));
+    if(h==='guides')return guides();
+    if(h.startsWith('practice'))return practice(CLASSES.includes(h.slice(9))?h.slice(9):CLASSES[0]);
+    const [cls,c]=h.split('-'), ch=Number(c);
+    if(!CLASSES.includes(cls))return chapters(start());
+    if(all.some(l=>l.class===cls&&l.chapter===ch))lessons(cls,ch);else chapters(cls);
   }
-  mL.onclick=()=>lessons();mG.onclick=guides;mP.onclick=()=>practice();
-  const h=decodeURIComponent(location.hash.slice(1));
-  if(h==='guides')guides();else if(h.startsWith('practice'))practice(CLASSES.includes(h.slice(9))?h.slice(9):CLASSES[0]);else lessons(CLASSES.includes(h)?h:CLASSES.find(c=>all.some(l=>l.class===c&&l.date===TODAY)));
+  window.addEventListener('hashchange',()=>{route();scrollTo(0,0);});
+  route();
 });
 </script>
 <p style="text-align:center;font-size:12px;color:#888;margin:30px 0 12px">Some pictures: <a href="https://github.com/jdecked/twemoji" style="color:#888">Twemoji</a>, CC-BY 4.0.</p>
