@@ -655,5 +655,85 @@
   "ex": "",
   "href": "3HT/3.XR-test-prep-route-card-chapter-3-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.1 A",
+  "title": "Function notation",
+  "ex": "7",
+  "href": "3VT/3.1A-function-notation-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-26"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.1 B",
+  "title": "Linear functions",
+  "ex": "13",
+  "href": "3VT/3.1B-linear-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-27"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.2 A",
+  "title": "Quadratic functions",
+  "ex": "23",
+  "href": "3VT/3.2A-quadratic-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.2 B",
+  "title": "Finding the formula",
+  "ex": "28",
+  "href": "3VT/3.2B-finding-the-formula-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-04"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.3 A",
+  "title": "Power functions",
+  "ex": "39",
+  "href": "3VT/3.3A-power-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-08"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.3 B",
+  "title": "Rational functions",
+  "ex": "45",
+  "href": "3VT/3.3B-rational-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-10"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.3 C",
+  "title": "Root functions",
+  "ex": "48",
+  "href": "3VT/3.3C-root-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-11"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.4 A",
+  "title": "Translating and multiplying graphs",
+  "ex": "57",
+  "href": "3VT/3.4A-translating-and-multiplying-graphs-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-15"
  }
 ]

@@ -610,5 +610,101 @@
    "Explain one exercise of each paragraph out loud to someone at home."
   ],
   "ch": 3
+ },
+ "3VT/3.1A": {
+  "when": [
+   "48",
+   "Thu"
+  ],
+  "motiv": [
+   "Algebra is generous; she often gives more than is asked of her.",
+   "Jean le Rond d’Alembert",
+   "Read f(4) out loud as “f of 4”. That helps you remember that 4 is the input."
+  ],
+  "ch": 3
+ },
+ "3VT/3.1B": {
+  "when": [
+   "48",
+   "Fri"
+  ],
+  "motiv": [
+   "Each problem that I solved became a rule, which served afterwards to solve other problems.",
+   "René Descartes",
+   "After you set up a function, check it with the point that you did not use."
+  ],
+  "ch": 3
+ },
+ "3VT/3.2A": {
+  "when": [
+   "49",
+   "Thu"
+  ],
+  "motiv": [
+   "In mathematics the art of asking questions is more valuable than solving problems.",
+   "Georg Cantor",
+   "Before you start, ask: which form do I have, and what can I read from it?"
+  ],
+  "ch": 3
+ },
+ "3VT/3.2B": {
+  "when": [
+   "49",
+   "Fri"
+  ],
+  "motiv": [
+   "If you can’t solve a problem, then there is an easier problem you can solve: find it.",
+   "George Pólya",
+   "Make a sketch with the given points first. Then you know whether a is positive or negative."
+  ],
+  "ch": 3
+ },
+ "3VT/3.3A": {
+  "when": [
+   "50",
+   "Tue"
+  ],
+  "motiv": [
+   "Science is a way of thinking much more than it is a body of knowledge.",
+   "Carl Sagan",
+   "Put brackets round a negative number before you calculate a power: (−3)² is 9, but −3² is −9."
+  ],
+  "ch": 3
+ },
+ "3VT/3.3B": {
+  "when": [
+   "50",
+   "Thu"
+  ],
+  "motiv": [
+   "The important thing is not to stop questioning.",
+   "Albert Einstein",
+   "Always write an asymptote as an equation: x = 3 or y = 2, never only the number."
+  ],
+  "ch": 3
+ },
+ "3VT/3.3C": {
+  "when": [
+   "50",
+   "Fri"
+  ],
+  "motiv": [
+   "What we know is a drop, what we don’t know is an ocean.",
+   "Isaac Newton",
+   "Start your table a few steps before the endpoint, so you can see where the root begins to exist."
+  ],
+  "ch": 3
+ },
+ "3VT/3.4A": {
+  "when": [
+   "51",
+   "Tue"
+  ],
+  "motiv": [
+   "I was taught that the way of progress was neither swift nor easy.",
+   "Marie Curie",
+   "Write the transformation above the arrow every time. Then you never forget a step."
+  ],
+  "ch": 3
  }
 }

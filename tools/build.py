@@ -37,10 +37,12 @@ LOGO = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(os.path.dir
 foot = f'<div class="foot">St. Nicolaas Lyceum · {meta["class"]} · {meta.get("foot", meta["name"])}</div>'
 body = re.sub(r'(<section class="slide[^>]*>)', r'\1<div class="bar"></div><div class="clock"></div><div class="school"><img src="' + LOGO + '" alt="St. Nicolaas Lyceum"></div>' + foot.replace('\\', '\\\\'), body)
 depth = meta['out'].count('/')
+# meta 'private: yes' = no student names in the page (Frank 17 Dec: names may not be public)
+names = '' if meta.get('private') else open(os.path.join(ROOT, 'kit/names.js'), encoding='utf-8').read()
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="{FAV}"><title>{meta["class"]} · {meta["title"]}</title><style>{css}{(':root{--accent:'+meta['accent']+'}') if meta.get('accent') else ''}</style></head>
 <body><div id="stage">{body}</div>
-<script>window.LESSON_CLASS="{meta['class']}";</script><script>{open(os.path.join(ROOT, 'kit/names.js'), encoding='utf-8').read()}</script><script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#{meta['class']}";</script><script>{js}</script></body></html>'''
+<script>window.LESSON_CLASS="{meta['class']}";</script><script>{names}</script><script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#{meta['class']}";</script><script>{js}</script></body></html>'''
 out = a.out or os.path.join(ROOT, meta['out'])
 open(out, 'w', encoding='utf-8').write(page); print(out, len(page))
