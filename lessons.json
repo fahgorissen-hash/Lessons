@@ -1417,5 +1417,85 @@
   "href": "3VT/2.X-mock-test-lesson.html",
   "kind": "lesson",
   "date": "2026-10-30"
+ },
+ {
+  "class": "3HT",
+  "chapter": 2,
+  "lesson": "2.1 A",
+  "title": "Similarity revision",
+  "ex": "8",
+  "href": "3HT/2.1A-similarity-revision-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-30"
+ },
+ {
+  "class": "3HT",
+  "chapter": 2,
+  "lesson": "2.2 A",
+  "title": "Similarity in triangles",
+  "ex": "20",
+  "href": "3HT/2.2A-similarity-in-triangles-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-02"
+ },
+ {
+  "class": "3HT",
+  "chapter": 2,
+  "lesson": "2.2 B",
+  "title": "Postulates aa and sss",
+  "ex": "26",
+  "href": "3HT/2.2B-aa-and-sss-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-07"
+ },
+ {
+  "class": "3HT",
+  "chapter": 2,
+  "lesson": "2.3 A",
+  "title": "Angle bisector",
+  "ex": "36",
+  "href": "3HT/2.3A-angle-bisector-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-08"
+ },
+ {
+  "class": "3HT",
+  "chapter": 2,
+  "lesson": "2.3 B",
+  "title": "Perpendicular bisector",
+  "ex": "41",
+  "href": "3HT/2.3B-perpendicular-bisector-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-09"
+ },
+ {
+  "class": "3HT",
+  "chapter": 2,
+  "lesson": "2.4 A",
+  "title": "Altitude",
+  "ex": "50",
+  "href": "3HT/2.4A-altitude-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-28"
+ },
+ {
+  "class": "3HT",
+  "chapter": 2,
+  "lesson": "2.5 B",
+  "title": "Circumscribed circle",
+  "ex": "67",
+  "href": "3HT/2.5B-circumscribed-circle-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-29"
+ },
+ {
+  "class": "3HT",
+  "chapter": 2,
+  "lesson": "2.X",
+  "title": "Test prep chapters 1 and 2",
+  "ex": "",
+  "href": "3HT/2.X-test-prep-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-30"
  }
 ]

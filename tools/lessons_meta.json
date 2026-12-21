@@ -1522,5 +1522,101 @@
    "Do the mistakes from this mock test again tomorrow, without looking at the solutions."
   ],
   "ch": 2
+ },
+ "3HT/2.1A": {
+  "when": [
+   "40",
+   "Wed"
+  ],
+  "motiv": [
+   "Birds of a feather flock together.",
+   "English proverb",
+   "Write the letters of similar triangles in the same order. Then you can see the corresponding sides."
+  ],
+  "ch": 2
+ },
+ "3HT/2.2A": {
+  "when": [
+   "40",
+   "Fri"
+  ],
+  "motiv": [
+   "Do not judge a book by its cover.",
+   "English proverb",
+   "Is there an angle missing? First calculate it with 180°."
+  ],
+  "ch": 2
+ },
+ "3HT/2.2B": {
+  "when": [
+   "41",
+   "Wed"
+  ],
+  "motiv": [
+   "First things first.",
+   "English proverb",
+   "Give a reason in brackets after every line of a proof, for example (alternate angles)."
+  ],
+  "ch": 2
+ },
+ "3HT/2.3A": {
+  "when": [
+   "41",
+   "Thu"
+  ],
+  "motiv": [
+   "Half a loaf is better than none.",
+   "English proverb",
+   "Use a sharp pencil and check: the two new angles must be equal."
+  ],
+  "ch": 2
+ },
+ "3HT/2.3B": {
+  "when": [
+   "41",
+   "Fri"
+  ],
+  "motiv": [
+   "It takes two to tango.",
+   "English proverb",
+   "Two things must be right: the midpoint and the angle of 90°."
+  ],
+  "ch": 2
+ },
+ "3HT/2.4A": {
+  "when": [
+   "44",
+   "Wed"
+  ],
+  "motiv": [
+   "Pride comes before a fall.",
+   "English proverb",
+   "Turn your page so that the side is horizontal. Then the altitude goes straight up."
+  ],
+  "ch": 2
+ },
+ "3HT/2.5B": {
+  "when": [
+   "44",
+   "Thu"
+  ],
+  "motiv": [
+   "All roads lead to Rome.",
+   "English proverb",
+   "Two perpendicular bisectors are enough. Draw the third one to check your work."
+  ],
+  "ch": 2
+ },
+ "3HT/2.X": {
+  "when": [
+   "44",
+   "Fri"
+  ],
+  "motiv": [
+   "Tomorrow is another day.",
+   "English proverb",
+   "Do the mistakes from this mock test again tomorrow, without looking at the solutions."
+  ],
+  "ch": 2
  }
 }
