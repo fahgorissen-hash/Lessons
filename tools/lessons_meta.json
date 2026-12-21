@@ -1738,5 +1738,221 @@
    "Prepare with the test prep on pages 76 and 77: assignments 92 to 100, 102 and 103."
   ],
   "ch": 2
+ },
+ "2HT/1.3A": {
+  "when": [
+   "35",
+   "Fri"
+  ],
+  "motiv": [
+   "Great minds think alike.",
+   "English proverb",
+   "Learn the squares of 1 to 15 by heart. Then you also know their square roots."
+  ],
+  "ch": 1
+ },
+ "2HT/1.3B": {
+  "when": [
+   "36",
+   "Wed"
+  ],
+  "motiv": [
+   "Easy does it.",
+   "English saying",
+   "Write the whole expression again on every line. Change only one thing at a time."
+  ],
+  "ch": 1
+ },
+ "2HT/1.4A": {
+  "when": [
+   "36",
+   "Thu"
+  ],
+  "motiv": [
+   "Do not compare apples and oranges.",
+   "English saying",
+   "Underline the like roots in the same colour before you add them."
+  ],
+  "ch": 1
+ },
+ "2HT/1.4B": {
+  "when": [
+   "36",
+   "Fri"
+  ],
+  "motiv": [
+   "No pain, no gain.",
+   "English proverb",
+   "Do you see a square outside the brackets? Square the number and the root."
+  ],
+  "ch": 1
+ },
+ "2HT/1.5A": {
+  "when": [
+   "37",
+   "Thu"
+  ],
+  "motiv": [
+   "The sky is the limit.",
+   "English saying",
+   "Count the zeros with your pencil. Then write the exponent."
+  ],
+  "ch": 1
+ },
+ "2HT/1.5B": {
+  "when": [
+   "37",
+   "Fri"
+  ],
+  "motiv": [
+   "Good things come in small packages.",
+   "English proverb",
+   "Check your answer: a small number has a negative exponent."
+  ],
+  "ch": 1
+ },
+ "2HT/1.X": {
+  "when": [
+   "39",
+   "Wed"
+  ],
+  "motiv": [
+   "Practise what you preach.",
+   "English proverb",
+   "Do the questions of this mock test that went wrong again tomorrow."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.3A": {
+  "when": [
+   "36",
+   "Tue"
+  ],
+  "motiv": [
+   "Curiosity is the best teacher.",
+   "Proverb",
+   "Learn the squares of 1 to 20 by heart. Then you also know their square roots."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.3B": {
+  "when": [
+   "36",
+   "Wed"
+  ],
+  "motiv": [
+   "One step at a time.",
+   "English saying",
+   "Is there more than one thing under the root? Calculate that first."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.4A": {
+  "when": [
+   "36",
+   "Fri"
+  ],
+  "motiv": [
+   "Like attracts like.",
+   "Proverb",
+   "Think of the root as a letter: 2a + 3a = 5a."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.4B": {
+  "when": [
+   "37",
+   "Wed"
+  ],
+  "motiv": [
+   "Every rose has its thorn.",
+   "English proverb",
+   "Always multiply the numerator AND the denominator by the same root."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.5A": {
+  "when": [
+   "38",
+   "Tue"
+  ],
+  "motiv": [
+   "Think big, start small.",
+   "Proverb",
+   "Check your answer: a number smaller than 1 has a negative exponent."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.X": {
+  "when": [
+   "38",
+   "Wed"
+  ],
+  "motiv": [
+   "Forewarned is forearmed.",
+   "English proverb",
+   "Make a list of the rules for roots and powers. Learn it tonight."
+  ],
+  "ch": 1
+ },
+ "3VT/1.3A": {
+  "when": [
+   "36",
+   "Tue"
+  ],
+  "motiv": [
+   "Old habits die hard.",
+   "English proverb",
+   "Look at the radicand first: is there a square number in it, such as 4, 9, 16 or 25?"
+  ],
+  "ch": 1
+ },
+ "3VT/1.3B": {
+  "when": [
+   "36",
+   "Thu"
+  ],
+  "motiv": [
+   "Still waters run deep.",
+   "English proverb",
+   "Learn the powers of 2, 3 and 5 by heart. Then you recognise the roots."
+  ],
+  "ch": 1
+ },
+ "3VT/1.3C": {
+  "when": [
+   "36",
+   "Fri"
+  ],
+  "motiv": [
+   "A little knowledge is a dangerous thing.",
+   "Alexander Pope",
+   "Between which two whole numbers is your answer? Check that before you use a calculator."
+  ],
+  "ch": 1
+ },
+ "3VT/1.5A": {
+  "when": [
+   "37",
+   "Tue"
+  ],
+  "motiv": [
+   "Divide and conquer.",
+   "Proverb",
+   "Always check your prime factorisation: multiply all the primes again."
+  ],
+  "ch": 1
+ },
+ "3VT/1.5B": {
+  "when": [
+   "37",
+   "Thu"
+  ],
+  "motiv": [
+   "Rules are made to be followed.",
+   "Saying",
+   "Stop when the remainder is 0. The last number you divided by is the HCF."
+  ],
+  "ch": 1
  }
 }
