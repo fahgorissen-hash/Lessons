@@ -1426,5 +1426,101 @@
    "Make a list of all the formulas of this chapter and learn them by heart."
   ],
   "ch": 2
+ },
+ "3VT/2.3A": {
+  "when": [
+   "40",
+   "Thu"
+  ],
+  "motiv": [
+   "A rolling stone gathers no moss.",
+   "English proverb",
+   "Colour the opposite side and the adjacent side before you write the ratio."
+  ],
+  "ch": 2
+ },
+ "3VT/2.3B": {
+  "when": [
+   "40",
+   "Fri"
+  ],
+  "motiv": [
+   "Little strokes fell great oaks.",
+   "Benjamin Franklin",
+   "Write SOH CAH TOA at the top of your page before you start."
+  ],
+  "ch": 2
+ },
+ "3VT/2.3C": {
+  "when": [
+   "41",
+   "Tue"
+  ],
+  "motiv": [
+   "A chain is only as strong as its weakest link.",
+   "English proverb",
+   "Round to 3 decimals in the ratios. Rounding too early gives a wrong answer."
+  ],
+  "ch": 2
+ },
+ "3VT/2.4A": {
+  "when": [
+   "41",
+   "Thu"
+  ],
+  "motiv": [
+   "We will cross that bridge when we come to it.",
+   "English proverb",
+   "Compare with 3 = 6 : 2. Is the unknown on top? Multiply. Is it at the bottom? Divide."
+  ],
+  "ch": 2
+ },
+ "3VT/2.4B": {
+  "when": [
+   "41",
+   "Fri"
+  ],
+  "motiv": [
+   "Constant dripping wears away the stone.",
+   "English proverb",
+   "Is the angle unknown? Use the ⁻¹ button. Is a side unknown? Do not use it."
+  ],
+  "ch": 2
+ },
+ "3VT/2.5A": {
+  "when": [
+   "44",
+   "Tue"
+  ],
+  "motiv": [
+   "You cannot see the wood for the trees.",
+   "English proverb",
+   "Did you calculate half of the side or half of the angle? Then do not forget to double it."
+  ],
+  "ch": 2
+ },
+ "3VT/2.5B": {
+  "when": [
+   "44",
+   "Thu"
+  ],
+  "motiv": [
+   "The proof of the pudding is in the eating.",
+   "English proverb",
+   "Always sketch the triangle flat, with its letters. A triangle in 3D is hard to read."
+  ],
+  "ch": 2
+ },
+ "3VT/2.X": {
+  "when": [
+   "44",
+   "Fri"
+  ],
+  "motiv": [
+   "Do not put all your eggs in one basket.",
+   "English proverb",
+   "Do the mistakes from this mock test again tomorrow, without looking at the solutions."
+  ],
+  "ch": 2
  }
 }

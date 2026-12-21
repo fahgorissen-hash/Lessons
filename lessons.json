@@ -1337,5 +1337,85 @@
   "href": "2VTb/2.X-test-prep-lesson.html",
   "kind": "lesson",
   "date": "2026-10-30"
+ },
+ {
+  "class": "3VT",
+  "chapter": 2,
+  "lesson": "2.3 A",
+  "title": "Tangent",
+  "ex": "41",
+  "href": "3VT/2.3A-tangent-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-01"
+ },
+ {
+  "class": "3VT",
+  "chapter": 2,
+  "lesson": "2.3 B",
+  "title": "SOH CAH TOA",
+  "ex": "46",
+  "href": "3VT/2.3B-soh-cah-toa-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-02"
+ },
+ {
+  "class": "3VT",
+  "chapter": 2,
+  "lesson": "2.3 C",
+  "title": "Sine, cosine and tangent explored",
+  "ex": "52",
+  "href": "3VT/2.3C-sine-cosine-tangent-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-06"
+ },
+ {
+  "class": "3VT",
+  "chapter": 2,
+  "lesson": "2.4 A",
+  "title": "Calculating sides with trigonometry",
+  "ex": "61",
+  "href": "3VT/2.4A-calculating-sides-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-08"
+ },
+ {
+  "class": "3VT",
+  "chapter": 2,
+  "lesson": "2.4 B",
+  "title": "Calculating angles with trigonometry",
+  "ex": "68",
+  "href": "3VT/2.4B-calculating-angles-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-09"
+ },
+ {
+  "class": "3VT",
+  "chapter": 2,
+  "lesson": "2.5 A",
+  "title": "Slopes and auxiliary lines",
+  "ex": "78",
+  "href": "3VT/2.5A-slopes-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-27"
+ },
+ {
+  "class": "3VT",
+  "chapter": 2,
+  "lesson": "2.5 B",
+  "title": "Trigonometry in solids",
+  "ex": "85",
+  "href": "3VT/2.5B-trigonometry-in-solids-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-29"
+ },
+ {
+  "class": "3VT",
+  "chapter": 2,
+  "lesson": "2.X",
+  "title": "Mock test chapters 1 and 2",
+  "ex": "",
+  "href": "3VT/2.X-mock-test-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-30"
  }
 ]
