@@ -1177,5 +1177,165 @@
   "href": "1HVT/3.4D-linear-and-quadratic-lesson.html",
   "kind": "lesson",
   "date": "2026-12-08"
+ },
+ {
+  "class": "2HT",
+  "chapter": 2,
+  "lesson": "2.2 A",
+  "title": "Volumes of cuboids",
+  "ex": "21",
+  "href": "2HT/2.2A-volumes-of-cuboids-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-30"
+ },
+ {
+  "class": "2HT",
+  "chapter": 2,
+  "lesson": "2.2 B",
+  "title": "Volumes of prisms and cylinders",
+  "ex": "23",
+  "href": "2HT/2.2B-volumes-of-prisms-and-cylinders-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-01"
+ },
+ {
+  "class": "2HT",
+  "chapter": 2,
+  "lesson": "2.2 C",
+  "title": "Volume of a pyramid",
+  "ex": "27",
+  "href": "2HT/2.2C-volume-of-a-pyramid-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-02"
+ },
+ {
+  "class": "2HT",
+  "chapter": 2,
+  "lesson": "2.2 D",
+  "title": "Volume of a sphere",
+  "ex": "30",
+  "href": "2HT/2.2D-volume-of-a-sphere-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-07"
+ },
+ {
+  "class": "2HT",
+  "chapter": 2,
+  "lesson": "2.3 A",
+  "title": "Types of lines",
+  "ex": "44",
+  "href": "2HT/2.3A-types-of-lines-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-08"
+ },
+ {
+  "class": "2HT",
+  "chapter": 2,
+  "lesson": "2.5 A",
+  "title": "Nets",
+  "ex": "71",
+  "href": "2HT/2.5A-nets-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-09"
+ },
+ {
+  "class": "2HT",
+  "chapter": 2,
+  "lesson": "2.5 B",
+  "title": "Surface area",
+  "ex": "76",
+  "href": "2HT/2.5B-surface-area-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-28"
+ },
+ {
+  "class": "2HT",
+  "chapter": 2,
+  "lesson": "2.X",
+  "title": "Test prep",
+  "ex": "",
+  "href": "2HT/2.X-test-prep-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-29"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 2,
+  "lesson": "2.2 A",
+  "title": "Volumes",
+  "ex": "22",
+  "href": "2VTb/2.2A-volumes-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-29"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 2,
+  "lesson": "2.2 B",
+  "title": "Volume of a pyramid",
+  "ex": "27",
+  "href": "2VTb/2.2B-volume-of-a-pyramid-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-30"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 2,
+  "lesson": "2.2 C",
+  "title": "Volume of a sphere",
+  "ex": "31",
+  "href": "2VTb/2.2C-volume-of-a-sphere-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-02"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 2,
+  "lesson": "2.2 D",
+  "title": "Composite solids",
+  "ex": "34",
+  "href": "2VTb/2.2D-composite-solids-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-06"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 2,
+  "lesson": "2.3 A",
+  "title": "Types of lines",
+  "ex": "45",
+  "href": "2VTb/2.3A-types-of-lines-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-07"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 2,
+  "lesson": "2.5 A",
+  "title": "Nets",
+  "ex": "71",
+  "href": "2VTb/2.5A-nets-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-09"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 2,
+  "lesson": "2.5 B",
+  "title": "Surface area",
+  "ex": "76",
+  "href": "2VTb/2.5B-surface-area-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-28"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 2,
+  "lesson": "2.X",
+  "title": "Test prep",
+  "ex": "",
+  "href": "2VTb/2.X-test-prep-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-30"
  }
 ]

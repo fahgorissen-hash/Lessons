@@ -53,9 +53,12 @@ WHEN = {'1HVT/4.1B': ('51', 'Wed'), '1HVT/4.1C': ('51', 'Thu'), '1HVT/4.2A': ('1
         '2HT/4.1A': ('51', 'Wed'), '2HT/4.1B': ('51', 'Thu'), '2VTb/4.1C': ('51', 'Wed'), '3VT/3.4B': ('51', 'Thu'),
         '3HT/PO1': ('51', 'Wed'), '3HT/PO2': ('51', 'Thu'), '3HT/PO3': ('1', 'Wed'), '3HT/PO4': ('1', 'Thu'),
         '2HT/4.2A': ('1', 'Wed'), '2VTb/4.2A': ('1', 'Tue'), '3HT/5.1A': ('1', 'Fri'), '3VT/3.5A': ('1', 'Tue')}
+# Trimester 1 study guides (weeks 34-45, chapters 1 and 2): Frank's P1 Word guides, for the lessons already taught
+import json as _j1
+P1 = _j1.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides_p1.json')))
 def guide_lines(cls):
     g = open(f'/home/user/lessons/studyguides/{cls}.html').read()
-    out = []
+    out = [(w, d, a) for w, L in P1.get(cls, []) if isinstance(L, list) for d, a in L]
     for wk, body in re.findall(r'<tr data-week="([^"]+)"><td class="wk">.*?</td><td colspan="2" class="lines">(.*?)</td>', g, re.S):
         for d, a in re.findall(r'<span class="day">(.*?)</span><span class="asg">(.*?)</span></div>', body):
             out.append((wk, d, a.strip()))
@@ -90,7 +93,7 @@ for _k, _v in META.items():
     if 'ch' in _v: CHK[_k] = _v['ch']
 def guide_weeks(cls):
     g = open(f'/home/user/lessons/studyguides/{cls}.html').read()
-    weeks = []
+    weeks = [(w, [tuple(x) for x in L], None) if isinstance(L, list) else (w, None, L) for w, L in P1.get(cls, [])]
     for tr in re.findall(r'<tr[^>]*data-week="[^"]*">.*?</tr>', g, re.S):
         wk = re.search(r'data-week="([^"]*)"', tr).group(1)
         if 'class="full"' in tr:
@@ -103,7 +106,7 @@ def guide_block(key):
     W = guide_weeks(cls)
     txt = lambda w: ' '.join(a for _, a in (w[1] or [])) + (w[2] or '')
     i0 = next(i for i, w in enumerate(W) if f'Ch{ch}:' in txt(w))
-    i1 = next((i for i, w in enumerate(W) if i >= i0 and f'Test Chapter {ch}' in txt(w)), None)
+    i1 = next((i for i, w in enumerate(W) if i >= i0 and re.search(rf'Test (week \d: )?(Chapter {ch}\b|Chapters \d.*{ch}\b)', re.sub('<[^>]+>', '', txt(w)))), None)
     if i1 is None: i1 = next(i for i, w in enumerate(W) if (i > i0 and 'Test ' in txt(w)) or (i == i0 and 'Test ' in txt(w).split(f'Ch{ch}:', 1)[1]))
     out = ''
     for wk, lines, brk in W[i0:i1 + 1]:

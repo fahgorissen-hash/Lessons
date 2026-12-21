@@ -1234,5 +1234,197 @@
    "Make one card with the rules for lines and parabolas. Use it to prepare for the test."
   ],
   "ch": 3
+ },
+ "2HT/2.2A": {
+  "when": [
+   "40",
+   "Wed"
+  ],
+  "motiv": [
+   "The whole is greater than the part.",
+   "Euclid",
+   "Always write the unit: cm for a length, cm² for an area and cm³ for a volume."
+  ],
+  "ch": 2
+ },
+ "2HT/2.2B": {
+  "when": [
+   "40",
+   "Thu"
+  ],
+  "motiv": [
+   "A picture is worth a thousand words.",
+   "English proverb",
+   "Make a sketch of every solid and colour the base."
+  ],
+  "ch": 2
+ },
+ "2HT/2.2C": {
+  "when": [
+   "40",
+   "Fri"
+  ],
+  "motiv": [
+   "Eureka! I have found it!",
+   "Archimedes",
+   "Do you see one apex? Then you need <span class=\"frac\"><span>1</span><span>3</span></span> in your formula."
+  ],
+  "ch": 2
+ },
+ "2HT/2.2D": {
+  "when": [
+   "41",
+   "Wed"
+  ],
+  "motiv": [
+   "Mighty oaks from little acorns grow.",
+   "English proverb",
+   "Is the diameter given? Then first write down r = d : 2."
+  ],
+  "ch": 2
+ },
+ "2HT/2.3A": {
+  "when": [
+   "41",
+   "Thu"
+  ],
+  "motiv": [
+   "Geometry is knowledge of the eternally existent.",
+   "Plato",
+   "Use two pens to see it: hold them in the air like the two lines."
+  ],
+  "ch": 2
+ },
+ "2HT/2.5A": {
+  "when": [
+   "41",
+   "Fri"
+  ],
+  "motiv": [
+   "Actions speak louder than words.",
+   "English proverb",
+   "Not sure? Draw the net on paper, cut it out and fold it."
+  ],
+  "ch": 2
+ },
+ "2HT/2.5B": {
+  "when": [
+   "44",
+   "Wed"
+  ],
+  "motiv": [
+   "Better late than never.",
+   "English proverb",
+   "Count the faces first. Check that you have an area for every face."
+  ],
+  "ch": 2
+ },
+ "2HT/2.X": {
+  "when": [
+   "44",
+   "Thu"
+  ],
+  "motiv": [
+   "Everything should be made as simple as possible, but not simpler.",
+   "Attributed to Albert Einstein",
+   "Make a list of all the formulas of this chapter and learn them by heart."
+  ],
+  "ch": 2
+ },
+ "2VTb/2.2A": {
+  "when": [
+   "40",
+   "Tue"
+  ],
+  "motiv": [
+   "Let no one ignorant of geometry enter.",
+   "Above the door of Plato’s Academy",
+   "Make a sketch of every solid and colour the base."
+  ],
+  "ch": 2
+ },
+ "2VTb/2.2B": {
+  "when": [
+   "40",
+   "Wed"
+  ],
+  "motiv": [
+   "Two heads are better than one.",
+   "English proverb",
+   "Write down the formula before you fill in the numbers. Then you do not forget <span class=\"frac\"><span>1</span><span>3</span></span>."
+  ],
+  "ch": 2
+ },
+ "2VTb/2.2C": {
+  "when": [
+   "40",
+   "Fri"
+  ],
+  "motiv": [
+   "Look before you leap.",
+   "English proverb",
+   "Underline the word radius or diameter in every question."
+  ],
+  "ch": 2
+ },
+ "2VTb/2.2D": {
+  "when": [
+   "41",
+   "Tue"
+  ],
+  "motiv": [
+   "Energy and persistence conquer all things.",
+   "Attributed to Benjamin Franklin",
+   "Write “plus” or “minus” next to your sketch before you calculate."
+  ],
+  "ch": 2
+ },
+ "2VTb/2.3A": {
+  "when": [
+   "41",
+   "Wed"
+  ],
+  "motiv": [
+   "Nature uses only the longest threads to weave her patterns.",
+   "Richard Feynman",
+   "Use two pens to see it: hold them in the air like the two lines."
+  ],
+  "ch": 2
+ },
+ "2VTb/2.5A": {
+  "when": [
+   "41",
+   "Fri"
+  ],
+  "motiv": [
+   "Every cloud has a silver lining.",
+   "English proverb",
+   "Not sure? Draw the net on paper, cut it out and fold it."
+  ],
+  "ch": 2
+ },
+ "2VTb/2.5B": {
+  "when": [
+   "44",
+   "Wed"
+  ],
+  "motiv": [
+   "The early bird catches the worm.",
+   "English proverb",
+   "Count the faces first. Check that you have an area for every face."
+  ],
+  "ch": 2
+ },
+ "2VTb/2.X": {
+  "when": [
+   "44",
+   "Fri"
+  ],
+  "motiv": [
+   "I think, therefore I am.",
+   "René Descartes",
+   "Make a list of all the formulas of this chapter and learn them by heart."
+  ],
+  "ch": 2
  }
 }
