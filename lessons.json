@@ -659,86 +659,6 @@
   "date": "2026-12-10"
  },
  {
-  "class": "3VT",
-  "chapter": 3,
-  "lesson": "3.1 A",
-  "title": "Function notation",
-  "ex": "7",
-  "href": "3VT/3.1A-function-notation-lesson.html",
-  "kind": "lesson",
-  "date": "2026-11-26"
- },
- {
-  "class": "3VT",
-  "chapter": 3,
-  "lesson": "3.1 B",
-  "title": "Linear functions",
-  "ex": "13",
-  "href": "3VT/3.1B-linear-functions-lesson.html",
-  "kind": "lesson",
-  "date": "2026-11-27"
- },
- {
-  "class": "3VT",
-  "chapter": 3,
-  "lesson": "3.2 A",
-  "title": "Quadratic functions",
-  "ex": "23",
-  "href": "3VT/3.2A-quadratic-functions-lesson.html",
-  "kind": "lesson",
-  "date": "2026-12-03"
- },
- {
-  "class": "3VT",
-  "chapter": 3,
-  "lesson": "3.2 B",
-  "title": "Finding the formula",
-  "ex": "28",
-  "href": "3VT/3.2B-finding-the-formula-lesson.html",
-  "kind": "lesson",
-  "date": "2026-12-04"
- },
- {
-  "class": "3VT",
-  "chapter": 3,
-  "lesson": "3.3 A",
-  "title": "Power functions",
-  "ex": "39",
-  "href": "3VT/3.3A-power-functions-lesson.html",
-  "kind": "lesson",
-  "date": "2026-12-08"
- },
- {
-  "class": "3VT",
-  "chapter": 3,
-  "lesson": "3.3 B",
-  "title": "Rational functions",
-  "ex": "45",
-  "href": "3VT/3.3B-rational-functions-lesson.html",
-  "kind": "lesson",
-  "date": "2026-12-10"
- },
- {
-  "class": "3VT",
-  "chapter": 3,
-  "lesson": "3.3 C",
-  "title": "Root functions",
-  "ex": "48",
-  "href": "3VT/3.3C-root-functions-lesson.html",
-  "kind": "lesson",
-  "date": "2026-12-11"
- },
- {
-  "class": "3VT",
-  "chapter": 3,
-  "lesson": "3.4 A",
-  "title": "Translating and multiplying graphs",
-  "ex": "57",
-  "href": "3VT/3.4A-translating-and-multiplying-graphs-lesson.html",
-  "kind": "lesson",
-  "date": "2026-12-15"
- },
- {
   "class": "2HT",
   "chapter": 3,
   "lesson": "3.1 A",
@@ -1047,5 +967,215 @@
   "href": "3HT/3.X-mock-test-lesson.html",
   "kind": "lesson",
   "date": "2026-12-10"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.1 A",
+  "title": "Function notation",
+  "ex": "7",
+  "href": "3VT/3.1A-function-notation-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-26"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.1 B",
+  "title": "Linear functions",
+  "ex": "13",
+  "href": "3VT/3.1B-linear-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-27"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.2 A",
+  "title": "Quadratic functions",
+  "ex": "23",
+  "href": "3VT/3.2A-quadratic-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.2 B",
+  "title": "Finding the formula",
+  "ex": "28",
+  "href": "3VT/3.2B-finding-the-formula-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-04"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.3 A",
+  "title": "Power functions",
+  "ex": "39",
+  "href": "3VT/3.3A-power-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-08"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.3 B",
+  "title": "Rational functions",
+  "ex": "45",
+  "href": "3VT/3.3B-rational-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-10"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.3 C",
+  "title": "Root functions",
+  "ex": "48",
+  "href": "3VT/3.3C-root-functions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-11"
+ },
+ {
+  "class": "3VT",
+  "chapter": 3,
+  "lesson": "3.4 A",
+  "title": "Translating and multiplying graphs",
+  "ex": "57",
+  "href": "3VT/3.4A-translating-and-multiplying-graphs-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-15"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.1 A",
+  "title": "Coordinates",
+  "ex": "5",
+  "href": "1HVT/3.1A-coordinates-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-11"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.1 B",
+  "title": "Quadrants",
+  "ex": "10",
+  "href": "1HVT/3.1B-quadrants-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-12"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.1 C",
+  "title": "Exploring coordinates",
+  "ex": "16",
+  "href": "1HVT/3.1C-exploring-coordinates-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-13"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.2 B",
+  "title": "Substituting in formulas",
+  "ex": "27",
+  "href": "1HVT/3.2B-substituting-in-formulas-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-18"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.2 C",
+  "title": "Slope-intercept form",
+  "ex": "29",
+  "href": "1HVT/3.2C-slope-intercept-form-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-19"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.2 D",
+  "title": "Exploring linear formulae",
+  "ex": "35",
+  "href": "1HVT/3.2D-exploring-linear-formulae-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-20"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.3 B",
+  "title": "Substituting and tables",
+  "ex": "41",
+  "href": "1HVT/3.3B-substituting-and-tables-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-25"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.3 C",
+  "title": "Graphs that meet",
+  "ex": "44",
+  "href": "1HVT/3.3C-graphs-that-meet-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-26"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.3 D",
+  "title": "Choosing a scale",
+  "ex": "47",
+  "href": "1HVT/3.3D-choosing-a-scale-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-27"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.4 A",
+  "title": "Linear relationships",
+  "ex": "54",
+  "href": "1HVT/3.4A-linear-relationships-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-02"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.4 B",
+  "title": "Lines up and down",
+  "ex": "58",
+  "href": "1HVT/3.4B-lines-up-and-down-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.4 C",
+  "title": "Parabolas up and down",
+  "ex": "61",
+  "href": "1HVT/3.4C-parabolas-up-and-down-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-04"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 3,
+  "lesson": "3.4 D",
+  "title": "Linear and quadratic relationships",
+  "ex": "65",
+  "href": "1HVT/3.4D-linear-and-quadratic-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-08"
  }
 ]

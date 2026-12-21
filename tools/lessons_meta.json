@@ -1078,5 +1078,161 @@
    "Make the questions that went wrong again tonight, without the solutions."
   ],
   "ch": 3
+ },
+ "1HVT/3.1A": {
+  "when": [
+   "46",
+   "Wed"
+  ],
+  "motiv": [
+   "Rome was not built in a day.",
+   "French proverb",
+   "Say it out loud when you plot a point: first left or right, then up or down."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.1B": {
+  "when": [
+   "46",
+   "Thu"
+  ],
+  "motiv": [
+   "Better to ask the way than go astray.",
+   "Proverb",
+   "Draw a big C from top right to bottom right. That is the order of the quadrants."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.1C": {
+  "when": [
+   "46",
+   "Fri"
+  ],
+  "motiv": [
+   "Number rules the universe.",
+   "Attributed to Pythagoras",
+   "Test your rule with every point, not only with the first one."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.2B": {
+  "when": [
+   "47",
+   "Wed"
+  ],
+  "motiv": [
+   "Practice makes perfect.",
+   "English proverb",
+   "Always put brackets around a negative number when you substitute it."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.2C": {
+  "when": [
+   "47",
+   "Thu"
+  ],
+  "motiv": [
+   "Whatever is worth doing at all, is worth doing well.",
+   "Lord Chesterfield",
+   "Look at x = 0 first. Then you know where the line starts on the y‑axis."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.2D": {
+  "when": [
+   "47",
+   "Fri"
+  ],
+  "motiv": [
+   "Nothing great was ever achieved without enthusiasm.",
+   "Ralph Waldo Emerson",
+   "Use a sharp pencil and a ruler for lines. Draw a curve without a ruler."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.3B": {
+  "when": [
+   "48",
+   "Wed"
+  ],
+  "motiv": [
+   "Measure twice, cut once.",
+   "English proverb",
+   "Write brackets first, then put the number in: y = ( )² − 6."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.3C": {
+  "when": [
+   "48",
+   "Thu"
+  ],
+  "motiv": [
+   "Many hands make light work.",
+   "English proverb",
+   "Write the two tables under each other. Then you see quickly where y is the same."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.3D": {
+  "when": [
+   "48",
+   "Fri"
+  ],
+  "motiv": [
+   "Knowledge is power.",
+   "Francis Bacon",
+   "Use nice steps, such as 1, 2, 5, 10, 20 or 50. They are easy to count with."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.4A": {
+  "when": [
+   "49",
+   "Wed"
+  ],
+  "motiv": [
+   "Fall seven times, stand up eight.",
+   "Japanese proverb",
+   "Draw the arrows with the steps under every table. Then you see it immediately."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.4B": {
+  "when": [
+   "49",
+   "Thu"
+  ],
+  "motiv": [
+   "Where there is a will, there is a way.",
+   "English proverb",
+   "Always check your formula with the last column of the table."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.4C": {
+  "when": [
+   "49",
+   "Fri"
+  ],
+  "motiv": [
+   "No act of kindness, no matter how small, is ever wasted.",
+   "Aesop",
+   "Calculate only x = 0, 1, 2 and 3. The mirror gives you the other side."
+  ],
+  "ch": 3
+ },
+ "1HVT/3.4D": {
+  "when": [
+   "50",
+   "Tue"
+  ],
+  "motiv": [
+   "The roots of education are bitter, but the fruit is sweet.",
+   "Aristotle",
+   "Make one card with the rules for lines and parabolas. Use it to prepare for the test."
+  ],
+  "ch": 3
  }
 }
