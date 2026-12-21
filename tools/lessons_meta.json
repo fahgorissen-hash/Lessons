@@ -958,5 +958,125 @@
    "Practise your red paragraphs first tonight and go to sleep on time!"
   ],
   "ch": 3
+ },
+ "3HT/3.1A": {
+  "when": [
+   "46",
+   "Wed"
+  ],
+  "motiv": [
+   "Algebra is but written geometry and geometry is but figured algebra.",
+   "Sophie Germain",
+   "Look at the steps of x first. Only when they are equal, you can compare the steps of y."
+  ],
+  "ch": 3
+ },
+ "3HT/3.1B": {
+  "when": [
+   "46",
+   "Thu"
+  ],
+  "motiv": [
+   "Small opportunities are often the beginning of great enterprises.",
+   "Demosthenes",
+   "Always check your formula with the point that you did not substitute."
+  ],
+  "ch": 3
+ },
+ "3HT/3.3A": {
+  "when": [
+   "47",
+   "Fri"
+  ],
+  "motiv": [
+   "There is no branch of mathematics, however abstract, which may not some day be applied to phenomena of the real world.",
+   "Nikolai Lobachevsky",
+   "Calculate y : x and x · y for every column. One of them constant? Then you know the relationship."
+  ],
+  "ch": 3
+ },
+ "3HT/3.3B": {
+  "when": [
+   "48",
+   "Wed"
+  ],
+  "motiv": [
+   "Success is dependent on effort.",
+   "Sophocles",
+   "Choose x-values that give 0, 1, 4 or 9 under the root. Then you need no calculator."
+  ],
+  "ch": 3
+ },
+ "3HT/3.4A": {
+  "when": [
+   "48",
+   "Thu"
+  ],
+  "motiv": [
+   "There is nothing permanent except change.",
+   "Heraclitus",
+   "Write the formula after every arrow, not only at the end."
+  ],
+  "ch": 3
+ },
+ "3HT/3.4B": {
+  "when": [
+   "48",
+   "Fri"
+  ],
+  "motiv": [
+   "The universe is change; our life is what our thoughts make it.",
+   "Marcus Aurelius",
+   "Check with one point: x stays the same and y is multiplied by the factor."
+  ],
+  "ch": 3
+ },
+ "3HT/3.5A": {
+  "when": [
+   "49",
+   "Thu"
+  ],
+  "motiv": [
+   "Mathematics compares the most diverse phenomena and discovers the secret analogies that unite them.",
+   "Joseph Fourier",
+   "Write the big number as: number of periods · period + rest."
+  ],
+  "ch": 3
+ },
+ "3HT/3.5B": {
+  "when": [
+   "49",
+   "Fri"
+  ],
+  "motiv": [
+   "Mathematics is the door and the key to the sciences.",
+   "Roger Bacon",
+   "Check your answer: the equilibrium plus the amplitude must be the highest value."
+  ],
+  "ch": 3
+ },
+ "3HT/3.5C": {
+  "when": [
+   "50",
+   "Wed"
+  ],
+  "motiv": [
+   "There is geometry in the humming of the strings, there is music in the spacing of the spheres.",
+   "Pythagoras",
+   "Change milliseconds to seconds before you calculate the frequency."
+  ],
+  "ch": 3
+ },
+ "3HT/3.X": {
+  "when": [
+   "50",
+   "Thu"
+  ],
+  "motiv": [
+   "First say to yourself what you would be; and then do what you have to do.",
+   "Epictetus",
+   "Make the questions that went wrong again tonight, without the solutions."
+  ],
+  "ch": 3
  }
 }

@@ -655,7 +655,8 @@
   "title": "Test prep chapter 3 (route card)",
   "ex": "",
   "href": "3HT/3.XR-test-prep-route-card-chapter-3-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2026-12-10"
  },
  {
   "class": "3VT",
@@ -946,5 +947,105 @@
   "href": "2VTb/3.X-test-prep-route-lesson.html",
   "kind": "lesson",
   "date": "2026-12-08"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.1 A",
+  "title": "Formula of a line",
+  "ex": "9",
+  "href": "3HT/3.1A-formula-of-a-line-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-11"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.1 B",
+  "title": "Line through two points",
+  "ex": "14",
+  "href": "3HT/3.1B-line-through-two-points-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-12"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.3 A",
+  "title": "Direct and inverse proportion",
+  "ex": "37",
+  "href": "3HT/3.3A-direct-and-inverse-proportion-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-20"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.3 B",
+  "title": "Square root relationships",
+  "ex": "43",
+  "href": "3HT/3.3B-square-root-relationships-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-25"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.4 A",
+  "title": "Transformations",
+  "ex": "52",
+  "href": "3HT/3.4A-transformations-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-26"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.4 B",
+  "title": "Multiplying graphs",
+  "ex": "56",
+  "href": "3HT/3.4B-multiplying-graphs-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-27"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.5 A",
+  "title": "Periodic relationships",
+  "ex": "67",
+  "href": "3HT/3.5A-periodic-relationships-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-03"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.5 B",
+  "title": "Equilibrium and amplitude",
+  "ex": "71",
+  "href": "3HT/3.5B-equilibrium-and-amplitude-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-04"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.5 C",
+  "title": "Period and frequency",
+  "ex": "75",
+  "href": "3HT/3.5C-period-and-frequency-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-09"
+ },
+ {
+  "class": "3HT",
+  "chapter": 3,
+  "lesson": "3.X",
+  "title": "Mock test",
+  "ex": "",
+  "href": "3HT/3.X-mock-test-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-10"
  }
 ]
