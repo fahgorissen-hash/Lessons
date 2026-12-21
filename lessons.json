@@ -836,5 +836,115 @@
   "href": "2HT/3.X-test-prep-puzzle-lesson.html",
   "kind": "lesson",
   "date": "2026-12-10"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.1 A",
+  "title": "Linear relationships",
+  "ex": "7",
+  "href": "2VTb/3.1A-linear-relationships-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-11"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.1 B",
+  "title": "Formula of a line",
+  "ex": "12",
+  "href": "2VTb/3.1B-formula-of-a-line-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-13"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.2 A",
+  "title": "Directly proportional",
+  "ex": "18",
+  "href": "2VTb/3.2A-directly-proportional-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-17"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.2 B",
+  "title": "Ratio tables",
+  "ex": "26",
+  "href": "2VTb/3.2B-ratio-tables-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-18"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.2 C",
+  "title": "Prices and percentages",
+  "ex": "34",
+  "href": "2VTb/3.2C-prices-and-percentages-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-20"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.3 A",
+  "title": "Quadratics: vertex and graph",
+  "ex": "43",
+  "href": "2VTb/3.3A-vertex-and-graph-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-24"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.3 B",
+  "title": "Sketching parabolas",
+  "ex": "49",
+  "href": "2VTb/3.3B-sketching-parabolas-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-25"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.4 A",
+  "title": "Inversely proportional relationships",
+  "ex": "62",
+  "href": "2VTb/3.4A-inversely-proportional-lesson.html",
+  "kind": "lesson",
+  "date": "2026-11-27"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.4 B",
+  "title": "The hyperbola",
+  "ex": "68",
+  "href": "2VTb/3.4B-the-hyperbola-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-02"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.5",
+  "title": "Square root relationships",
+  "ex": "80",
+  "href": "2VTb/3.5-square-root-relationships-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-04"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 3,
+  "lesson": "3.X",
+  "title": "Test prep with your route card",
+  "ex": "",
+  "href": "2VTb/3.X-test-prep-route-lesson.html",
+  "kind": "lesson",
+  "date": "2026-12-08"
  }
 ]

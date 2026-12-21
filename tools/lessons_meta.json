@@ -826,5 +826,137 @@
    "Which question was the hardest today? Make that type of question again tonight."
   ],
   "ch": 3
+ },
+ "2VTb/3.1A": {
+  "when": [
+   "46",
+   "Wed"
+  ],
+  "motiv": [
+   "They can, because they think they can.",
+   "Virgil",
+   "Say the formula out loud: “y equals the gradient times x plus the y-intercept.”"
+  ],
+  "ch": 3
+ },
+ "2VTb/3.1B": {
+  "when": [
+   "46",
+   "Fri"
+  ],
+  "motiv": [
+   "I attribute my success to this: I never gave or took any excuse.",
+   "Florence Nightingale",
+   "Write y = mx + b first, every time. The rest of the calculation follows."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.2A": {
+  "when": [
+   "47",
+   "Tue"
+  ],
+  "motiv": [
+   "There is no permanent place in the world for ugly mathematics.",
+   "G. H. Hardy",
+   "Divide y by x in every column. Is it always the same number? Then it is directly proportional."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.2B": {
+  "when": [
+   "47",
+   "Wed"
+  ],
+  "motiv": [
+   "Dripping water hollows out a stone.",
+   "Ovid",
+   "Try a second method to check your answer. Both methods must give the same number."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.2C": {
+  "when": [
+   "47",
+   "Fri"
+  ],
+  "motiv": [
+   "If numbers aren’t beautiful, I don’t know what is.",
+   "Paul Erdős",
+   "Write the unit above your table: %, ml, euros or grams. Then you never mix up the rows."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.3A": {
+  "when": [
+   "48",
+   "Tue"
+  ],
+  "motiv": [
+   "It is impossible to be a mathematician without being a poet in soul.",
+   "Sofya Kovalevskaya",
+   "Put brackets round negative numbers when you substitute them. It saves you many mistakes."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.3B": {
+  "when": [
+   "48",
+   "Wed"
+  ],
+  "motiv": [
+   "Mathematics, rightly viewed, possesses not only truth, but supreme beauty.",
+   "Bertrand Russell",
+   "Before you sketch, write down the vertex and the point on the y-axis."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.4A": {
+  "when": [
+   "48",
+   "Fri"
+  ],
+  "motiv": [
+   "Civilization advances by extending the number of important operations which we can perform without thinking about them.",
+   "Alfred North Whitehead",
+   "Multiply x and y in every column. Is it always the same number? Then it is inversely proportional."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.4B": {
+  "when": [
+   "49",
+   "Wed"
+  ],
+  "motiv": [
+   "It is by logic that we prove, but by intuition that we discover.",
+   "Henri Poincaré",
+   "Look at the bottom of the fraction first. Which x makes it 0? That x is not allowed."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.5": {
+  "when": [
+   "49",
+   "Fri"
+  ],
+  "motiv": [
+   "Practice is the best of all instructors.",
+   "Publilius Syrus",
+   "Start your table with a small x. When the radical exists for the first time, you have found the endpoint."
+  ],
+  "ch": 3
+ },
+ "2VTb/3.X": {
+  "when": [
+   "50",
+   "Tue"
+  ],
+  "motiv": [
+   "Fortune favours the bold.",
+   "Virgil",
+   "Practise your red paragraphs first tonight and go to sleep on time!"
+  ],
+  "ch": 3
  }
 }
