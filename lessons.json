@@ -1876,5 +1876,185 @@
   "href": "3HT/1.X-mock-test-lesson.html",
   "kind": "lesson",
   "date": "2026-09-23"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.1 A",
+  "title": "Positive and negative numbers",
+  "ex": "10",
+  "href": "1HVT/1.1A-positive-and-negative-numbers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-21"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.1 B",
+  "title": "Calculating with negative numbers",
+  "ex": "15",
+  "href": "1HVT/1.1B-calculating-with-negative-numbers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-25"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.1 C",
+  "title": "Exploring negative numbers",
+  "ex": "25",
+  "href": "1HVT/1.1C-exploring-negative-numbers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-26"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.2 A",
+  "title": "Multiplying negative numbers",
+  "ex": "30",
+  "href": "1HVT/1.2A-multiplying-negative-numbers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-27"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.2 B",
+  "title": "Order of operations",
+  "ex": "39",
+  "href": "1HVT/1.2B-order-of-operations-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-28"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.2 C",
+  "title": "Exploring the order of operations",
+  "ex": "45",
+  "href": "1HVT/1.2C-exploring-the-order-of-operations-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-01"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.3 A",
+  "title": "Adding and subtracting fractions",
+  "ex": "50",
+  "href": "1HVT/1.3A-adding-and-subtracting-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-02"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.3 B",
+  "title": "More fractions",
+  "ex": "60",
+  "href": "1HVT/1.3B-more-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-08"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.3 C",
+  "title": "Exploring fractions",
+  "ex": "67",
+  "href": "1HVT/1.3C-exploring-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-09"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.4 A",
+  "title": "Multiplying fractions",
+  "ex": "71",
+  "href": "1HVT/1.4A-multiplying-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-10"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.4 B",
+  "title": "Dividing by fractions",
+  "ex": "78",
+  "href": "1HVT/1.4B-dividing-by-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-11"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.4 C",
+  "title": "Exploring fractions",
+  "ex": "86",
+  "href": "1HVT/1.4C-exploring-multiplying-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-15"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.5 A",
+  "title": "Powers",
+  "ex": "91",
+  "href": "1HVT/1.5A-powers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-16"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.5 B",
+  "title": "Order of operations with powers",
+  "ex": "101",
+  "href": "1HVT/1.5B-order-of-operations-with-powers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-17"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.5 C",
+  "title": "How to study mathematics",
+  "ex": "106",
+  "href": "1HVT/1.5C-how-to-study-mathematics-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-18"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.5 D",
+  "title": "Writing every step",
+  "ex": "112",
+  "href": "1HVT/1.5D-writing-every-step-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-22"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.X",
+  "title": "Formative test",
+  "ex": "",
+  "href": "1HVT/1.X-formative-test-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-23"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 1,
+  "lesson": "1.X",
+  "title": "Extra test prep",
+  "ex": "",
+  "href": "1HVT/1.XE-extra-test-prep-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-23"
  }
 ]

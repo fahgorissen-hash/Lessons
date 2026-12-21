@@ -2074,5 +2074,221 @@
    "Do the questions of this mock test that went wrong again tonight."
   ],
   "ch": 1
+ },
+ "1HVT/1.1A": {
+  "when": [
+   "34",
+   "Fri"
+  ],
+  "motiv": [
+   "A good beginning is half the battle.",
+   "English proverb",
+   "Check your homework with the solutions. Use another colour."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.1B": {
+  "when": [
+   "35",
+   "Tue"
+  ],
+  "motiv": [
+   "Every coin has two sides.",
+   "English proverb",
+   "Two minus signs next to each other? Change them into a plus."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.1C": {
+  "when": [
+   "35",
+   "Wed"
+  ],
+  "motiv": [
+   "What goes up must come down.",
+   "English saying",
+   "Make a small number line next to a difficult question."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.2A": {
+  "when": [
+   "35",
+   "Thu"
+  ],
+  "motiv": [
+   "Two wrongs don’t make a right.",
+   "English proverb",
+   "But two negatives do make a positive! First find the sign, then multiply."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.2B": {
+  "when": [
+   "35",
+   "Fri"
+  ],
+  "motiv": [
+   "Do not put the cart before the horse.",
+   "English proverb",
+   "Underline the part that you calculate next."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.2C": {
+  "when": [
+   "36",
+   "Tue"
+  ],
+  "motiv": [
+   "Leave no stone unturned.",
+   "English saying",
+   "Stuck on a sum? Do another one first and come back later."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.3A": {
+  "when": [
+   "36",
+   "Wed"
+  ],
+  "motiv": [
+   "A piece of cake!",
+   "English saying",
+   "Different denominators? Make like fractions first."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.3B": {
+  "when": [
+   "37",
+   "Tue"
+  ],
+  "motiv": [
+   "Opposites attract.",
+   "English saying",
+   "Always ask at the end: can I simplify my answer?"
+  ],
+  "ch": 1
+ },
+ "1HVT/1.3C": {
+  "when": [
+   "37",
+   "Wed"
+  ],
+  "motiv": [
+   "If at first you don’t succeed, try, try again.",
+   "English proverb",
+   "Learn the tables from 1 to 10 well. They make fractions much easier."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.4A": {
+  "when": [
+   "37",
+   "Thu"
+  ],
+  "motiv": [
+   "Less is more.",
+   "Saying",
+   "Write a mixed number as an improper fraction before you multiply."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.4B": {
+  "when": [
+   "37",
+   "Fri"
+  ],
+  "motiv": [
+   "There is no place like home.",
+   "English proverb",
+   "The first fraction stays at home. Only the second one flips."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.4C": {
+  "when": [
+   "38",
+   "Tue"
+  ],
+  "motiv": [
+   "A stitch in time saves nine.",
+   "English proverb",
+   "Cancel early. Then your numbers stay small."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.5A": {
+  "when": [
+   "38",
+   "Wed"
+  ],
+  "motiv": [
+   "Mind your own business.",
+   "English saying",
+   "Does the minus sign belong to the power? Look at the brackets: (−3)<span style=\"font-size:25px;vertical-align:10px;line-height:0\">2</span> or −3<span style=\"font-size:25px;vertical-align:10px;line-height:0\">2</span>."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.5B": {
+  "when": [
+   "38",
+   "Thu"
+  ],
+  "motiv": [
+   "Keep it simple.",
+   "Saying",
+   "Do one step per line. Copy everything that you do not change."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.5C": {
+  "when": [
+   "38",
+   "Fri"
+  ],
+  "motiv": [
+   "Honesty is the best policy.",
+   "English proverb",
+   "Do not compare your grade with others. Compare it with your own last grade."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.5D": {
+  "when": [
+   "39",
+   "Tue"
+  ],
+  "motiv": [
+   "Look at the whole picture.",
+   "English saying",
+   "Write the whole expression again on every line."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.X": {
+  "when": [
+   "39",
+   "Wed"
+  ],
+  "motiv": [
+   "All’s well that ends well.",
+   "William Shakespeare",
+   "Do the questions that went wrong again tonight, without looking at the answers."
+  ],
+  "ch": 1
+ },
+ "1HVT/1.XE": {
+  "when": [
+   "39",
+   "Wed"
+  ],
+  "motiv": [
+   "Keep calm and carry on.",
+   "British poster, 1939",
+   "Go to bed early before a test. A rested brain makes fewer mistakes."
+  ],
+  "ch": 1
  }
 }
