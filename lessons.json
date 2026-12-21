@@ -1497,5 +1497,105 @@
   "href": "3HT/2.X-test-prep-lesson.html",
   "kind": "lesson",
   "date": "2026-10-30"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.1",
+  "title": "Lines and angles",
+  "ex": "5",
+  "href": "1HVT/2.1-lines-and-angles-lesson.html",
+  "kind": "lesson",
+  "date": "2026-09-30"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.2 A",
+  "title": "Measuring angles",
+  "ex": "21",
+  "href": "1HVT/2.2A-measuring-angles-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-02"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.2 B",
+  "title": "Drawing angles",
+  "ex": "26",
+  "href": "1HVT/2.2B-drawing-angles-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-06"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.3 A",
+  "title": "Triangles",
+  "ex": "36",
+  "href": "1HVT/2.3A-triangles-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-07"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.3 B",
+  "title": "Quadrilaterals and circles",
+  "ex": "43",
+  "href": "1HVT/2.3B-quadrilaterals-and-circles-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-08"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.4 A",
+  "title": "Triangles with a compass",
+  "ex": "54",
+  "href": "1HVT/2.4A-triangles-with-a-compass-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-09"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.4 B",
+  "title": "Constructing with a compass",
+  "ex": "57",
+  "href": "1HVT/2.4B-constructing-with-a-compass-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-27"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.4 C",
+  "title": "Reflecting in a point",
+  "ex": "62",
+  "href": "1HVT/2.4C-reflecting-in-a-point-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-28"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.4 D",
+  "title": "Reflecting in a line",
+  "ex": "66",
+  "href": "1HVT/2.4D-reflecting-in-a-line-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-29"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 2,
+  "lesson": "2.X",
+  "title": "Formative test",
+  "ex": "",
+  "href": "1HVT/2.X-formative-test-lesson.html",
+  "kind": "lesson",
+  "date": "2026-10-30"
  }
 ]

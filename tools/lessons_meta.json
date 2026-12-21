@@ -1618,5 +1618,125 @@
    "Do the mistakes from this mock test again tomorrow, without looking at the solutions."
   ],
   "ch": 2
+ },
+ "1HVT/2.1": {
+  "when": [
+   "40",
+   "Wed"
+  ],
+  "motiv": [
+   "You must learn to walk before you can run.",
+   "English proverb",
+   "Make a small drawing next to every new word in your PIF."
+  ],
+  "ch": 2
+ },
+ "1HVT/2.2A": {
+  "when": [
+   "40",
+   "Fri"
+  ],
+  "motiv": [
+   "Look on the bright side.",
+   "English proverb",
+   "First look: is the angle acute or obtuse? Then you know which number to read."
+  ],
+  "ch": 2
+ },
+ "1HVT/2.2B": {
+  "when": [
+   "41",
+   "Tue"
+  ],
+  "motiv": [
+   "Slow and steady wins the race.",
+   "Aesop",
+   "Use a sharp pencil. A thick line makes your angle 2° wrong!"
+  ],
+  "ch": 2
+ },
+ "1HVT/2.3A": {
+  "when": [
+   "41",
+   "Wed"
+  ],
+  "motiv": [
+   "Good things come in threes.",
+   "English saying",
+   "Always make a small sketch first. Write the numbers in the sketch."
+  ],
+  "ch": 2
+ },
+ "1HVT/2.3B": {
+  "when": [
+   "41",
+   "Thu"
+  ],
+  "motiv": [
+   "What goes around comes around.",
+   "English proverb",
+   "Hold the compass at the top. Then the width does not change."
+  ],
+  "ch": 2
+ },
+ "1HVT/2.4A": {
+  "when": [
+   "41",
+   "Fri"
+  ],
+  "motiv": [
+   "A good workman never blames his tools.",
+   "English proverb",
+   "Do not erase the arcs. They show how you made the triangle."
+  ],
+  "ch": 2
+ },
+ "1HVT/2.4B": {
+  "when": [
+   "44",
+   "Tue"
+  ],
+  "motiv": [
+   "Patience is a virtue.",
+   "English proverb",
+   "Check with your ruler: are the sides really equal?"
+  ],
+  "ch": 2
+ },
+ "1HVT/2.4C": {
+  "when": [
+   "44",
+   "Wed"
+  ],
+  "motiv": [
+   "There are two sides to every story.",
+   "English proverb",
+   "Use a ruler: A, P and A′ are always on one line."
+  ],
+  "ch": 2
+ },
+ "1HVT/2.4D": {
+  "when": [
+   "44",
+   "Thu"
+  ],
+  "motiv": [
+   "Seeing is believing.",
+   "English proverb",
+   "Fold your paper on the mirror line. The figure and the image must fit."
+  ],
+  "ch": 2
+ },
+ "1HVT/2.X": {
+  "when": [
+   "44",
+   "Fri"
+  ],
+  "motiv": [
+   "Every little helps.",
+   "English proverb",
+   "Prepare with the test prep on pages 76 and 77: assignments 92 to 100, 102 and 103."
+  ],
+  "ch": 2
  }
 }

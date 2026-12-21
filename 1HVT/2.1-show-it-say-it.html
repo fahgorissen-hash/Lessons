@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><title>Show it, say it</title><style>:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:24px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:24px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.stage{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;flex:1;min-height:0}
+#gwrap{background:#fff;border:2px solid var(--line);border-radius:18px;display:flex;flex-direction:column;padding:8px 12px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:24px;font-weight:700;min-height:34px}
+#graph{flex:1;min-height:0;display:flex}
+#msg{font-size:28px}
+#graph svg{width:100%;height:100%}
+.chain{font-size:28px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;min-height:60px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px}
+.chain .arr small{font-size:24px;font-weight:700;color:var(--navy)}
+.chain .arr span{font-size:38px;color:var(--navy)}
+.chain .g{color:#E39B12;font-weight:700}.chain .h{color:var(--navy);font-weight:700}.chain .f{color:#7d7f99}
+.mach{display:flex;gap:12px;align-items:stretch}
+.tcard{flex:1;border-radius:16px;border:3px solid var(--navy);background:#fff;padding:8px 14px;font-size:24px;display:flex;flex-direction:column;gap:4px;transition:transform .5s}
+.tcard b{font-size:24px;color:var(--muted)}
+.tcard .lbl{font-size:24px;font-weight:700}
+.tcard input[type=range]{width:100%;accent-color:var(--navy)}
+.swap{align-self:center;font-size:30px;padding:10px 16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2px solid var(--navy);color:var(--ink)}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0}
+.left .card{padding:10px 16px}
+.ok{color:var(--green);font-weight:800}
+.steps{font-size:26px}
+#chain:empty{display:none}
+.tcard{display:block!important}
+.tcard b{display:inline}
+.tcard b::after{content:' · '}
+.tcard .lbl{display:inline}
+.tcard input[type=range]{display:block;margin-top:6px}
+.steps .show{line-height:1.2}
+.hbtn.tb{padding:6px 12px;min-width:40px}
+</style><style>
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+header.top{min-height:56px;padding:6px 26px;flex:none}
+main{padding:10px 26px 6px;gap:10px;min-height:0}
+.say{margin-bottom:10px;flex:none}.say b{font-size:24px}.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.stage{grid-template-columns:minmax(0,1fr) 610px;gap:20px}
+.left{gap:10px}.left .card,.card{padding:10px 18px}
+#task{font-size:26px;font-weight:700;line-height:1.25}
+#g{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:0;position:relative}
+#g svg{width:100%;height:100%;display:block}
+.w{font-size:26px;line-height:1.35}.w div.ln{padding:2px 0}
+.w.steps div{opacity:1;transform:none}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.rt{border-top:2px solid currentColor;padding-top:1px}
+.bar2{display:flex;gap:12px;align-items:center;margin-top:auto}
+.bar2 .btn{padding:8px 20px;white-space:nowrap;flex:none}.bar2 .dots{flex:none}#msg{white-space:nowrap}
+.sl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;font-size:28px;font-weight:700}
+.sl input{width:100%;height:34px;accent-color:var(--navy)}
+.ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+.chain{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 8px;min-height:0;font-size:28px;font-weight:700;padding-top:6px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.chain .arr small{font-size:24px}.chain .arr span{font-size:34px;line-height:.8}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.new{animation:pop .4s}
+.w div.ln{padding:5px 0}</style></head><body><header class="top"><h1>Show it, say it</h1><span class="cls">1HVT · 2.1</span>
+<div class="timer" data-min="10"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">10:00</span></div><button class="hbtn tb" data-d="-1" title="One minute less">−</button><button class="hbtn tb" data-d="1" title="One minute more">+</button><button class="hbtn tb" data-d="0" title="Reset">R</button>
+<button class="hbtn" data-fs>⛶ Full screen</button></header>
+<main><div class="tabs" style="display:flex;gap:10px"><button class="btn">1 · Make the gesture</button><button class="btn ghost">2 · Say the word</button><button class="btn ghost">3 · Repeat if it is true</button></div><div class="stage"><div class="left"><div class="card" id="task"></div><div class="card w" id="w" style="flex:1;min-height:0"></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div></div><div id="g"></div></div></main><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“That is a ___ .” · “I think that is a ___ .”<br>“Those lines are ___ .”</span></div>
+<script>// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector('.t'), arc=el.querySelector('circle.a');
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle('done',left<=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left<=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener('click',e=>{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();left=total;run=false;draw()});
+  el.title='Click: start / pause.';
+  document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(!d){left=total=(+el.dataset.min||10)*60;run=false;}else{left=Math.max(0,left+60*d);total=Math.max(total,left);}draw();});
+  draw();
+})();
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.classList.add('show'),(delay||700)*i)) }
+</script>
+<script>
+const MM=v=>String(+(+v).toFixed(4)).replace('-','−');
+const X=v=>`<span class="xv">${MM(v)}</span>`,Y=v=>`<span class="yv">${MM(v)}</span>`,PX=v=>v<0?`(${X(v)})`:X(v),PM=v=>v<0?`(${MM(v)})`:MM(v);
+const pm=v=>v===0?'':(v<0?' − ':' + ')+MM(Math.abs(v));
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`,rt=s=>`√<span class="rt">${s}</span>`;
+const co=a=>a===1?'':a===-1?'−':MM(a);
+const lines=a=>a.map(t=>`<div class="ln new">${t}</div>`).join('');
+// graph: every axis number and the origin 0, no boxes behind labels
+function plot(el,o){const W=o.W||610,H=o.H||520,p=26,{x0,x1,y0,y1}=o,xs=o.xs||1,ys=o.ys||1;
+ const sx=x=>p+(x-x0)/(x1-x0)*(W-2*p),sy=y=>H-p-(y-y0)/(y1-y0)*(H-2*p),fs=o.fs||20,ink=o.ink||'#333',gr=o.grid||'#e6e6f0';
+ let s=`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${ink}"/></marker><clipPath id="cp"><rect x="${p-14}" y="${p-14}" width="${W-2*p+28}" height="${H-2*p+28}"/></clipPath></defs>`;
+ if(o.bg)s+=`<rect width="${W}" height="${H}" fill="${o.bg}"/>`;
+ const xt=[],yt=[];for(let i=Math.ceil(x0/xs-1e-9);i*xs<=x1+1e-9;i++)xt.push(+(i*xs).toFixed(6));for(let i=Math.ceil(y0/ys-1e-9);i*ys<=y1+1e-9;i++)yt.push(+(i*ys).toFixed(6));
+ xt.forEach(x=>s+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${p-10}" y2="${H-p+10}" stroke="${gr}"/>`);yt.forEach(y=>s+=`<line x1="${p-10}" x2="${W-p+10}" y1="${sy(y)}" y2="${sy(y)}" stroke="${gr}"/>`);
+ s+=`<line x1="${p-14}" x2="${W-6}" y1="${sy(0)}" y2="${sy(0)}" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/><line x1="${sx(0)}" x2="${sx(0)}" y1="${H-p+14}" y2="6" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/>`;
+ xt.forEach(x=>{if(x)s+=`<text x="${sx(x)-(x<0?4:0)}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="middle" fill="${ink}">${MM(x)}</text>`});
+ yt.forEach(y=>{if(y)s+=`<text x="${sx(0)-7}" y="${sy(y)+fs*.33}" font-size="${fs}" text-anchor="end" fill="${ink}">${MM(y)}</text>`});
+ s+=`<text x="${sx(0)-7}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="end" fill="${ink}">0</text><text x="${W-16}" y="${sy(0)-10}" font-size="24" font-style="italic" fill="${ink}">x</text><text x="${sx(0)+12}" y="24" font-size="24" font-style="italic" fill="${ink}">y</text><g clip-path="url(#cp)">`;
+ const A=[];
+ (o.items||[]).forEach(t=>{const c=t.col||'#3C4090',da=t.dash?'stroke-dasharray="10 7"':'';
+  if(t.fn){const N=1400,a=t.from??(x0-(x1-x0)*.05),b=t.to??(x1+(x1-x0)*.05);let d='',pen=0,py=null;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=t.fn(x);
+    if(!isFinite(y)||(t.cut!==undefined&&py!==null&&(x-(b-a)/N-t.cut)*(x-t.cut)<=0)){pen=0;py=isFinite(y)?y:null;if(!isFinite(y))continue}
+    const yy=Math.max(-900,Math.min(H+900,sy(y)));d+=(pen?'L':'M')+sx(x).toFixed(1)+','+yy.toFixed(1);pen=1;py=y}
+   s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${t.w||4.5}" ${da}/>`}
+  if(t.v!==undefined)s+=`<line x1="${sx(t.v)}" x2="${sx(t.v)}" y1="0" y2="${H}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.h!==undefined)s+=`<line y1="${sy(t.h)}" y2="${sy(t.h)}" x1="0" x2="${W}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.seg)s+=`<line x1="${sx(t.seg[0][0])}" y1="${sy(t.seg[0][1])}" x2="${sx(t.seg[1][0])}" y2="${sy(t.seg[1][1])}" stroke="${c}" stroke-width="${t.w||4}" ${da}/>`;
+  if(t.raw)s+=t.raw(sx,sy);
+  if(t.pt)A.push(`<circle cx="${sx(t.pt[0])}" cy="${sy(t.pt[1])}" r="${t.r||8}" fill="${c}" ${t.id?`data-id="${t.id}" style="cursor:grab"`:''}/>`);
+  if(t.label){const q=t.at||t.pt;A.push(`<text x="${sx(q[0])+(t.dx??12)}" y="${sy(q[1])+(t.dy??-12)}" font-size="${t.fs||24}" font-weight="bold" fill="${c}" text-anchor="${t.anchor||'start'}">${t.label}</text>`)}
+ });
+ s+='</g>'+A.join('')+'</svg>';el.innerHTML=s;return {sx,sy,W,H,ix:X=>x0+(X-p)/(W-2*p)*(x1-x0),iy:Y=>y0+(H-p-Y)/(H-2*p)*(y1-y0)}}
+let raf=0;function tween(ms,f,done){cancelAnimationFrame(raf);const t0=performance.now();(function st(){let u=Math.min(1,(performance.now()-t0)/ms);f(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);if(u<1)raf=requestAnimationFrame(st);else if(done)done()})()}
+// question navigation: load(i) shows question i, reveal(i,k) shows click k and returns the number of clicks of question i
+let Qi=0,Qk=0,Qn=1,Qh={};
+function nav(h){Qh=h;Qn=h.n;Qi=0;$('#show').onclick=()=>{if(Qk<Qh.clicks(Qi)){Qk++;Qh.reveal(Qi,Qk)}navd()};$('#next').onclick=()=>goq((Qi+1)%Qn);goq(0)}
+function goq(i){cancelAnimationFrame(raf);Qi=i;Qk=0;Qh.load(i);navd()}
+function navd(){$('#dots').innerHTML=Qn>1?[...Array(Qn)].map((_,j)=>`<i class="${j==Qi?'on':j<Qi?'done':''}" data-j="${j}"></i>`).join(''):'';$$('#dots i').forEach(d=>d.onclick=()=>goq(+d.dataset.j));$('#show').disabled=Qk>=Qh.clicks(Qi);$('#next').style.display=Qn>1?'':'none';$('#next').textContent=Qi==Qn-1?'Start again':'Next ▶'}
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();$('#show').disabled?$('#next').click():$('#show').click()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();goq((Qi+Qn-1)%Qn)}});
+function tabs(fs){$$('.tabs .btn').forEach((b,i)=>b.onclick=()=>{$$('.tabs .btn').forEach((c,j)=>c.classList.toggle('ghost',i!=j));fs[i]()});fs[0]()}
+
+
+const RD='#D7263D',BU='#1E63C6',GN='#0F8A80',NV='#26285E',PU='#A63D95',GY='#8a8cb0',PI=Math.PI,CM=40;
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k],len=v=>Math.hypot(v[0],v[1]),dst=(a,b)=>len(sub(a,b)),un=v=>{const l=len(v)||1;return [v[0]/l,v[1]/l]},nor=v=>[-v[1],v[0]],mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+const foot=(p,a,b)=>{const u=un(sub(b,a));return add(a,u,dot(sub(p,a),u))},isec=(a,u,b,v)=>{const d=u[0]*v[1]-u[1]*v[0],w=sub(b,a);return add(a,u,(w[0]*v[1]-w[1]*v[0])/d)},angl=(v,a,b)=>{const p=un(sub(a,v)),q=un(sub(b,v));return Math.acos(Math.max(-1,Math.min(1,dot(p,q))))*180/PI};
+const cm=v=>(v/CM).toFixed(1),d1=v=>v.toFixed(1);
+const ln=(a,b,c=NV,w=4,ds='')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${ds?`stroke-dasharray="${ds===1?'10 8':ds}"`:''}/>`;
+const lng=(a,b,c,w,ds)=>{const u=un(sub(b,a));return ln(add(a,u,-900),add(b,u,900),c,w,ds)};
+const tx=(p,t,c=NV,s=27,x='')=>`<text x="${p[0]}" y="${p[1]+9}" font-size="${s}" font-weight="bold" text-anchor="middle" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="5" ${x}>${t}</text>`;
+const pg=(ps,f='#EEF0FB',c=NV,w=4)=>`<polygon points="${ps.map(p=>p.join()).join(' ')}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const dt=(p,c=NV,r=7)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${c}"/>`,hd=(p,k,c=PU)=>`<circle cx="${p[0]}" cy="${p[1]}" r="24" fill="${c}" fill-opacity=".16" data-d="${k}" style="cursor:grab"/><circle cx="${p[0]}" cy="${p[1]}" r="10" fill="${c}" pointer-events="none"/>`;
+const ra=(v,a,b,c=NV,s=17)=>{const p=add(v,un(sub(a,v)),s),q=add(v,un(sub(b,v)),s);return `<path d="M${p} L${add(p,sub(q,v))} L${q}" fill="none" stroke="${c}" stroke-width="2.5"/>`};
+const arc=(v,a,b,o={})=>{const r=o.r||46,p=add(v,un(sub(a,v)),r),q=add(v,un(sub(b,v)),r),s=sub(p,v)[0]*sub(q,v)[1]-sub(p,v)[1]*sub(q,v)[0]>0?1:0,m=add(v,un(add(un(sub(a,v)),un(sub(b,v)))),r+(o.d??28));return `<path d="M${v} L${p} A${r},${r} 0 0,${s} ${q} Z" fill="${o.c||PU}" fill-opacity=".18" stroke="${o.c||PU}" stroke-width="3"/>`+(o.t?tx(m,o.t,o.c||PU,26):'')};
+const tk=(a,b,n=1,c=NV)=>{const u=un(sub(b,a)),m=mid(a,b);let s='';for(let i=0;i<n;i++){const p=add(m,u,(i-(n-1)/2)*9);s+=ln(add(p,nor(u),-11),add(p,nor(u),11),c,3)}return s};
+const nmz=(o,skip=[])=>{const K=Object.keys(o),c=K.reduce((s,k)=>add(s,o[k],1/K.length),[0,0]);return K.filter(k=>!skip.includes(k)).map(k=>tx(add(o[k],un(sub(o[k],c)),30),k,NV,30,'font-style="italic"')).join('')};
+// label of side ab, on the side away from the point c
+const sd=(a,b,c,t,col=NV,d=26)=>{const u=nor(un(sub(b,a))),g=dot(u,sub(mid(a,b),c))>0?1:-1;return tx(add(mid(a,b),u,g*(d+Math.abs(u[0])*String(t).length*5)),t,col)};
+const G=s=>$('#g').innerHTML=`<svg id="sv" viewBox="0 0 610 540" font-family="Calibri,Carlito,sans-serif" style="touch-action:none">${s}</svg>`;
+const head=(i,t)=>$('#task').innerHTML=(i==null?'':`<span class="qnum">${i+1}</span>`)+t,note=t=>$('#w').innerHTML=`<div class="ln">${t}</div>`,put=(S,k,n=9)=>$('#w').innerHTML=lines(S.slice(Math.max(0,k-n),k));
+let DR=null,onDrag=null;(()=>{const g=$('#g');g.addEventListener('pointerdown',e=>{const k=e.target.dataset&&e.target.dataset.d;if(k&&onDrag){DR=k;g.setPointerCapture(e.pointerId);e.preventDefault()}});g.addEventListener('pointermove',e=>{if(!DR||!onDrag)return;const r=$('#sv').getBoundingClientRect(),s=Math.min(r.width/610,r.height/540),x=(e.clientX-r.left-(r.width-610*s)/2)/s,y=(e.clientY-r.top-(r.height-540*s)/2)/s;onDrag(DR,[Math.max(28,Math.min(582,x)),Math.max(34,Math.min(506,y))])});['pointerup','pointercancel'].forEach(t=>g.addEventListener(t,()=>DR=null))})();
+const circum=(A,B,C)=>isec(mid(A,B),nor(sub(B,A)),mid(B,C),nor(sub(C,B))),ortho=(A,B,C)=>isec(A,nor(sub(C,B)),B,nor(sub(C,A)));
+const kind=(A,B,C)=>{const m=Math.max(angl(A,B,C),angl(B,A,C),angl(C,A,B));return m>91?'obtuse':m<89?'acute':'right-angled'};
+
+const rd=d=>d*PI/180,po=(c,r,d)=>[c[0]+r*Math.cos(rd(d)),c[1]-r*Math.sin(rd(d))];
+// arc of a circle from angle a to b (degrees, anticlockwise)
+const ac=(c,r,a,b,col=PU,w=4,ds='')=>{const p=po(c,r,a),q=po(c,r,b);return `<path d="M${p} A${r},${r} 0 ${b-a>180?1:0},0 ${q}" fill="none" stroke="${col}" stroke-width="${w}" ${ds?'stroke-dasharray="10 8"':''}/>`};
+const sec=(v,a,b,r,t='',c=PU,d=30)=>{if(b-a>=359.9)return `<circle cx="${v[0]}" cy="${v[1]}" r="${r}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="3"/>`+(t?tx(po(v,r+d,200),t,c,27):'');const p=po(v,r,a),q=po(v,r,b);return `<path d="M${v} L${p} A${r},${r} 0 ${b-a>180?1:0},0 ${q} Z" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="3"/>`+(t?tx(po(v,r+d,(a+b)/2),t,c,27):'')};
+// protractor with 0 on v, long side in direction d
+const pro=(v,d=0,R=185)=>{let s=`<g transform="translate(${v[0]},${v[1]}) rotate(${-d})"><path d="M${-R-18},0 A${R+18},${R+18} 0 0,1 ${R+18},0 Z" fill="#FFF3C9" fill-opacity=".72" stroke="#C99A1E" stroke-width="2.5"/>`;for(let a=0;a<=180;a+=5){const b=a%10==0,p=po([0,0],R+14,a),q=po([0,0],R-(b?2:-4),a);s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#7a5b0a" stroke-width="${b?2.4:1.3}"/>`}for(let a=0;a<=180;a+=20){const p=po([0,0],R-20,a),q=po([0,0],R-50,a);if(a>0&&a<180||1)s+=`<text x="${p[0]}" y="${p[1]+(a%180?7:-5)}" font-size="19" font-weight="bold" text-anchor="middle" fill="#7a5b0a">${a}</text><text x="${q[0]}" y="${q[1]+(a%180?7:-5)}" font-size="17" text-anchor="middle" fill="#a78a45">${180-a}</text>`}return s+`<circle r="4" fill="#7a5b0a"/></g>`};
+const kn=a=>a<1?'':a<90?'acute angle':a==90?'right angle':a<180?'obtuse angle':a==180?'straight angle':a<360?'reflex angle':'full angle';
+// construction: S = [[text, svg], ...] drawn on top of each other
+const con=(S,k,bg='',n=5)=>{G(bg+S.slice(0,k).map(s=>s[1]).join(''));if(k)$('#w').innerHTML=S.slice(0,k).map((s,i)=>i<k-n?'':`<div class="ln${i==k-1?' new':''}"><b>${i+1}.</b> ${s[0]}</div>`).join('')};
+const nm=(p,t,dx,dy)=>tx([p[0]+dx,p[1]+dy],t,NV,30,'font-style="italic"');
+const GR=(()=>{let s='';for(let i=0;i<=15;i++)s+=`<line x1="${5+i*40}" y1="10" x2="${5+i*40}" y2="530" stroke="#D5D8EE" stroke-width="1.6"/>`;for(let j=0;j<=13;j++)s+=`<line x1="5" y1="${10+j*40}" x2="605" y2="${10+j*40}" stroke="#D5D8EE" stroke-width="1.6"/>`;return s})(),gp=(x,y)=>[5+x*40,530-y*40],sn=p=>{const x=Math.max(0,Math.min(15,Math.round((p[0]-5)/40))),y=Math.max(0,Math.min(13,Math.round((530-p[1])/40)));return [x,y]};
+const mv=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],S=[];if(x)S.push(`${Math.abs(x)} ${x>0?'right':'left'}`);if(y)S.push(`${Math.abs(y)} ${y>0?'up':'down'}`);return S.join(' and ')||'0'};
+
+const C=[305,270],F={point:()=>dt(C,NV,12)+nm(C,'A',30,-16),segment:()=>ln([140,330],[470,210],NV,6)+dt([140,330],NV,11)+dt([470,210],NV,11),ray:()=>ln([140,330],[600,163],NV,6)+dt([140,330],NV,11),line:()=>ln([10,377],[600,163],NV,6),intersecting:()=>ln([60,400],[560,170],NV,6)+ln([120,120],[470,470],NV,6),parallel:()=>ln([40,330],[540,130],NV,6)+ln([80,440],[580,240],NV,6),perpendicular:()=>ln([60,330],[560,210],NV,6)+(()=>{const p=[310,270],u=un([500,-120]),n=nor(u);return ln(add(p,n,-220),add(p,n,220),NV,6)+ra(p,add(p,u,50),add(p,n,-50),RD,28)})(),'right angle':()=>ln([170,420],[470,420],NV,6)+ln([170,420],[170,120],NV,6)+ra([170,420],[470,420],[170,120],RD,34),'acute angle':()=>ln([150,410],[500,410],NV,6)+ln([150,410],po([150,410],340,42),NV,6)+sec([150,410],0,42,80,'',RD),'obtuse angle':()=>ln([300,410],[570,410],NV,6)+ln([300,410],po([300,410],310,135),NV,6)+sec([300,410],0,135,70,'',RD)};
+// stick person: arms as lists of points
+const man=(L,R,x='')=>{const p=(a)=>`<polyline points="${a.map(q=>q.join()).join(' ')}" fill="none" stroke="${BU}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>`;return `<circle cx="305" cy="130" r="42" fill="${BU}"/>`+p([[305,190],[305,350]])+p([[305,350],[255,480]])+p([[305,350],[355,480]])+p([[305,205],...L])+p([[305,205],...R])+x};
+const M={point:[[[240,280]],[[380,170],[420,110]]],segment:[[[215,190],[215,60]],[[395,190],[395,60]],ln([215,48],[395,48],RD,9)+dt([215,48],RD,12)+dt([395,48],RD,12)],ray:[[[235,270],[290,300]],[[520,205]]],line:[[[90,205]],[[520,205]]],intersecting:[[[240,260],[380,150]],[[370,260],[230,150]]],parallel:[[[210,250],[210,110]],[[400,250],[400,110]]],perpendicular:[[[225,285],[250,240]],[[395,275],[312,320]],ln([240,240],[370,240],RD,13)+ln([305,246],[305,325],RD,13)],'right angle':[[[180,205],[180,75]],[[380,300]]],'acute angle':[[[190,230],[240,110]],[[380,300]]],'obtuse angle':[[[120,250]],[[500,110]]]};
+const K=Object.keys(F),art=w=>/^[aeiou]/.test(w)?'an ':'a ',ful=w=>['intersecting','parallel','perpendicular'].includes(w)?`Those lines are <b>${w}</b>.`:`That is ${art(w)}<b>${w}</b>.`,O=[3,7,0,5,9,2,4,8,1,6];
+const T={point:'A place. It has a name with a capital letter.',segment:'It has two endpoints.',ray:'It starts at a point and goes on forever.',line:'It goes on forever in two directions.',intersecting:'They cross each other.',parallel:'They never cross each other.',perpendicular:'They cross at 90°.','right angle':'It is exactly 90°.','acute angle':'It is smaller than 90°.','obtuse angle':'It is between 90° and 180°.'};
+function t1(){nav({n:10,clicks:()=>2,load(i){const w=K[i];head(i,`<span style="font-size:36px">${w}</span>`);note('Stand up and make the gesture.');G('')},reveal(i,k){const w=K[i];if(k==1){G(man(...M[w]));note('This is one good gesture. Is your gesture the same?')}else{G(F[w]());note(`${ful(w)}<br>${T[w]}`)}}})}
+function t2(){nav({n:10,clicks:()=>1,load(i){head(i,'What is this?');note('Say a full sentence.');G(F[K[O[i]]]())},reveal(i){const w=K[O[i]];note(`${ful(w)}<br>${T[w]}`)}})}
+const R=[['parallel','Those lines are parallel.',1],['ray','That is a segment.',0,'It is a ray: it has only one endpoint.'],['obtuse angle','That is an obtuse angle.',1],['intersecting','Those lines are perpendicular.',0,'They are intersecting, but not at 90°.'],['line','That is a line.',1],['right angle','That is an acute angle.',0,'It is a right angle: exactly 90°.']];
+function t3(){nav({n:6,clicks:()=>1,load(i){head(i,'“'+R[i][1]+'”');note('Is it true? Then repeat the sentence.<br>Is it not true? Then be quiet.');G(F[R[i][0]]())},reveal(i){note(R[i][2]?'<b class="ok">True.</b> Repeat it!':'<b style="color:#D7263D">Not true.</b> '+R[i][3])}})}
+tabs([t1,t2,t3]);
+</script>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
+</script></body></html>
