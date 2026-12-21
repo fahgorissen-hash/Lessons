@@ -1954,5 +1954,125 @@
    "Stop when the remainder is 0. The last number you divided by is the HCF."
   ],
   "ch": 1
+ },
+ "3HT/1.3A": {
+  "when": [
+   "35",
+   "Fri"
+  ],
+  "motiv": [
+   "Strike while the iron is hot.",
+   "English proverb",
+   "Not sure about a power? Write it out: (3a)² = 3a · 3a."
+  ],
+  "ch": 1
+ },
+ "3HT/1.3B": {
+  "when": [
+   "36",
+   "Wed"
+  ],
+  "motiv": [
+   "The devil is in the details.",
+   "English saying",
+   "Look at the exponents first. Are they the same? Then you can add the terms."
+  ],
+  "ch": 1
+ },
+ "3HT/1.3C": {
+  "when": [
+   "36",
+   "Thu"
+  ],
+  "motiv": [
+   "Rules are rules.",
+   "English saying",
+   "Write the three laws on one card. Keep it next to your homework."
+  ],
+  "ch": 1
+ },
+ "3HT/1.3D": {
+  "when": [
+   "36",
+   "Fri"
+  ],
+  "motiv": [
+   "Haste makes waste.",
+   "English proverb",
+   "Look at the brackets: (−3)² = 9, but −3² = −9."
+  ],
+  "ch": 1
+ },
+ "3HT/1.4A": {
+  "when": [
+   "37",
+   "Wed"
+  ],
+  "motiv": [
+   "Better safe than sorry.",
+   "English proverb",
+   "Is there a minus in front? Keep the brackets for one more line."
+  ],
+  "ch": 1
+ },
+ "3HT/1.4B": {
+  "when": [
+   "37",
+   "Thu"
+  ],
+  "motiv": [
+   "Third time lucky.",
+   "English saying",
+   "Do not forget the middle term: 2 times a times b."
+  ],
+  "ch": 1
+ },
+ "3HT/1.5A": {
+  "when": [
+   "38",
+   "Wed"
+  ],
+  "motiv": [
+   "Two birds with one stone.",
+   "English saying",
+   "Cross out only factors, never terms."
+  ],
+  "ch": 1
+ },
+ "3HT/1.5B": {
+  "when": [
+   "38",
+   "Thu"
+  ],
+  "motiv": [
+   "Make hay while the sun shines.",
+   "English proverb",
+   "Can you already cancel something before you multiply? Then the numbers stay small."
+  ],
+  "ch": 1
+ },
+ "3HT/1.5C": {
+  "when": [
+   "38",
+   "Fri"
+  ],
+  "motiv": [
+   "Turn over a new leaf.",
+   "English saying",
+   "Say it out loud: keep, flip, change. Flip only the second fraction."
+  ],
+  "ch": 1
+ },
+ "3HT/1.X": {
+  "when": [
+   "39",
+   "Wed"
+  ],
+  "motiv": [
+   "Learn from yesterday.",
+   "Saying",
+   "Do the questions of this mock test that went wrong again tonight."
+  ],
+  "ch": 1
  }
 }
