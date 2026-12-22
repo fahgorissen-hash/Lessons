@@ -13,7 +13,7 @@ This repository is public: never add last names, grades or other private student
 - `src/<class>/<lesson>.html`: lesson content (slides as `<section class="slide">`, reveal steps with `class="step"`, teacher notes in `<div class="notes">`).
 - `python3 tools/build.py src/<class>/<lesson>.html` writes the self-contained page (activities are embedded, so it also works offline).
 - `lessons.json` lists every page for the landing page.
-- Seating plans (first names only, Frank's OK 15 Dec 2026) are in `img/plans/<class>.png`; a lesson uses one with `plan:` in its meta block.
+- Student names and seating plans are NOT in this public repo. Slide 1 and the 🎲 Name button load them from Frank's private sheet and Drive folder through `tools/NamePicker.gs` (staff password, asked once per computer). A lesson shows its class's plan when its meta block has a `plan:` line. Never commit names or plans.
 
 ## Credits
 
