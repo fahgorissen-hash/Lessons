@@ -89,7 +89,8 @@ _MJ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lessons_meta.jso
 META = _json.load(open(_MJ)) if os.path.exists(_MJ) else {}
 CHK = {}
 for _k, _v in META.items():
-    WHEN[_k] = tuple(_v['when']); MOTIV[_k] = tuple(_v['motiv'])
+    MOTIV[_k] = tuple(_v['motiv'])
+    if _v.get('when'): WHEN[_k] = tuple(_v['when'])
     if 'ch' in _v: CHK[_k] = _v['ch']
 def guide_weeks(cls):
     g = open(f'/home/user/lessons/studyguides/{cls}.html').read()
@@ -131,6 +132,9 @@ def fix(path, img, key=None):
     hws = [j for j, s in enumerate(secs) if 'data-hw="1"' in s]
     if key in WHEN and key.split('/')[0] in CH:
         blk = guide_block(key)
+        for j in hws: secs[j] = hw2(blk, lines_of(secs[j]))
+    elif key in META and META[key].get('hw'):  # no date yet: the study guide does not have this lesson
+        blk = f'<div class="sgb"><div class="sgw"><div class="ls"><div class="l today"><span class="a">{META[key]["hw"]}</span></div></div></div></div>'
         for j in hws: secs[j] = hw2(blk, lines_of(secs[j]))
     if len(hws) > 1:  # Frank 15 Dec: the FIRST homework slide only says: write the homework in your Plenda
         secs[hws[0]] = re.sub(r'<ul class="goals hwl">.*?</ul>', '<ul class="goals hwl"><li>Write the homework in your Plenda.</li></ul>', secs[hws[0]], flags=re.S)

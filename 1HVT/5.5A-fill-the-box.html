@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><title>Volume</title><style>:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:24px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:24px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.stage{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;flex:1;min-height:0}
+#gwrap{background:#fff;border:2px solid var(--line);border-radius:18px;display:flex;flex-direction:column;padding:8px 12px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:24px;font-weight:700;min-height:34px}
+#graph{flex:1;min-height:0;display:flex}
+#msg{font-size:28px}
+#graph svg{width:100%;height:100%}
+.chain{font-size:28px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;min-height:60px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px}
+.chain .arr small{font-size:24px;font-weight:700;color:var(--navy)}
+.chain .arr span{font-size:38px;color:var(--navy)}
+.chain .g{color:#E39B12;font-weight:700}.chain .h{color:var(--navy);font-weight:700}.chain .f{color:#7d7f99}
+.mach{display:flex;gap:12px;align-items:stretch}
+.tcard{flex:1;border-radius:16px;border:3px solid var(--navy);background:#fff;padding:8px 14px;font-size:24px;display:flex;flex-direction:column;gap:4px;transition:transform .5s}
+.tcard b{font-size:24px;color:var(--muted)}
+.tcard .lbl{font-size:24px;font-weight:700}
+.tcard input[type=range]{width:100%;accent-color:var(--navy)}
+.swap{align-self:center;font-size:30px;padding:10px 16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2px solid var(--navy);color:var(--ink)}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0}
+.left .card{padding:10px 16px}
+.ok{color:var(--green);font-weight:800}
+.steps{font-size:26px}
+#chain:empty{display:none}
+.tcard{display:block!important}
+.tcard b{display:inline}
+.tcard b::after{content:' · '}
+.tcard .lbl{display:inline}
+.tcard input[type=range]{display:block;margin-top:6px}
+.steps .show{line-height:1.2}
+.hbtn.tb{padding:6px 12px;min-width:40px}
+</style><style>
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+header.top{min-height:56px;padding:6px 26px;flex:none}
+main{padding:10px 26px 6px;gap:10px;min-height:0}
+.say{margin-bottom:10px;flex:none}.say b{font-size:24px}.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.stage{grid-template-columns:minmax(0,1fr) 610px;gap:20px}
+.left{gap:10px}.left .card,.card{padding:10px 18px}
+#task{font-size:26px;font-weight:700;line-height:1.25}
+#g{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:0;position:relative}
+#g svg{width:100%;height:100%;display:block}
+.w{font-size:26px;line-height:1.35}.w div.ln{padding:2px 0}
+.w.steps div{opacity:1;transform:none}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}.rbig{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px}.rbig svg{width:18px;flex:none}.rin{border-top:2px solid currentColor;padding:3px 3px 1px}.rw{white-space:nowrap}
+.rt{border-top:2px solid currentColor;padding-top:1px}
+.bar2{display:flex;gap:12px;align-items:center;margin-top:auto}
+.bar2 .btn{padding:8px 20px;white-space:nowrap;flex:none}.bar2 .dots{flex:none}#msg{white-space:nowrap}
+.sl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;font-size:28px;font-weight:700}
+.sl input{width:100%;height:34px;accent-color:var(--navy)}
+.ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+.chain{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 8px;min-height:0;font-size:28px;font-weight:700;padding-top:6px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.chain .arr small{font-size:24px}.chain .arr span{font-size:34px;line-height:.8}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.new{animation:pop .4s}
+
+.frac>span:last-child{padding-top:4px}.frac>span:first-child{padding:3px 4px 0}.qn{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:0 11px;margin-right:8px}
+sup{font-size:24px;line-height:0;vertical-align:.45em}.ix{font-size:24px;line-height:0;vertical-align:.55em;margin-right:-5px}
+.left .card,.card{font-size:28px}#cs{flex:1;min-height:0}#task{font-size:28px}.w{font-size:28px;line-height:1.5}.w .frac{font-size:26px}
+.stage{flex:1;min-height:0}.big{font-size:38px;font-weight:700;line-height:1.5;color:var(--navy)}.ph{font-weight:800;color:var(--navy);font-size:26px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+main{display:flex;flex-direction:column}
+.duo+#cs{flex:none;min-height:60px}
+.cell{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid #c9cbe6;border-radius:12px;cursor:pointer;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.cell.ok2{border-color:#1d8a4e;background:#e9f6ee}.cell.bad{border-color:#D7263D;background:#fdecee}.cell.on{border-color:var(--navy);border-width:4px}
+.st{border:2px solid #c9cbe6;background:#fff;border-radius:10px;padding:8px 16px;margin-bottom:8px;cursor:pointer;font-size:30px;line-height:1.3;color:var(--navy);font-weight:700}
+.st.ok2{border-color:#1d8a4e;background:#e9f6ee;cursor:default}.st.bad{border-color:#D7263D;background:#fdecee}
+.fl .cell{flex-direction:row;gap:12px;white-space:nowrap}
+.duo .w{font-size:32px}.duo .w .frac{font-size:30px}.duo .big{font-size:42px}.q5{font-size:40px;font-weight:700;color:var(--navy);white-space:nowrap}.t5{font-size:30px;border-collapse:collapse}.t5 td,.t5 th{border:2px solid #c9cbe6;padding:12px 26px;text-align:center}.t5 th{background:var(--navy);color:#fff}.duo .big{font-size:34px;line-height:1.3}sup{font-size:.66em}</style></head><body><header class="top"><h1>Volume</h1><span class="cls">1HVT · 5.5 A</span>
+<div class="timer" data-min="10"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">10:00</span></div><button class="hbtn tb" data-d="-1" title="One minute less">−</button><button class="hbtn tb" data-d="1" title="One minute more">+</button><button class="hbtn tb" data-d="0" title="Reset">R</button>
+<button class="hbtn" data-fs>⛶ Full screen</button></header>
+<main><div class="tabs row"><button class="btn">1 · Fill the box</button><button class="btn ghost">2 · True or false?</button><button class="btn ghost">3 · Units of volume</button><button class="btn ghost">4 · Litres</button></div><div class="stage"><div class="left"><div class="card"><div id="task"></div><div id="nt" class="w"></div></div><div class="card" id="cs"><div class="w" id="w"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div></div><div id="g"></div></div></main><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The volume is length times width times height.”<br>“From ___ to ___ takes ___ steps of 1000.”</span></div>
+<script>// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector('.t'), arc=el.querySelector('circle.a');
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle('done',left<=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left<=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener('click',e=>{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();left=total;run=false;draw()});
+  el.title='Click: start / pause.';
+  document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(!d){left=total=(+el.dataset.min||10)*60;run=false;}else{left=Math.max(0,left+60*d);total=Math.max(total,left);}draw();});
+  draw();
+})();
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.classList.add('show'),(delay||700)*i)) }
+</script>
+<script>
+const MM=v=>String(+(+v).toFixed(4)).replace('-','−');
+const X=v=>`<span class="xv">${MM(v)}</span>`,Y=v=>`<span class="yv">${MM(v)}</span>`,PX=v=>v<0?`(${X(v)})`:X(v),PM=v=>v<0?`(${MM(v)})`:MM(v);
+const pm=v=>v===0?'':(v<0?' − ':' + ')+MM(Math.abs(v));
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`,rt=s=>String(s).includes('class="frac"')?`<span class="rbig"><svg viewBox="0 0 20 60" preserveAspectRatio="none"><path d="M1,37 L6,33 L12,58 L19,2" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg><span class="rin">${s}</span></span>`:`<span class="rw">√<span class="rt">${s}</span></span>`;
+const co=a=>a===1?'':a===-1?'−':MM(a);
+const lines=a=>a.map(t=>`<div class="ln new">${t}</div>`).join('');
+// graph: every axis number and the origin 0, no boxes behind labels
+function plot(el,o){const W=o.W||610,H=o.H||520,p=26,{x0,x1,y0,y1}=o,xs=o.xs||1,ys=o.ys||1;
+ const sx=x=>p+(x-x0)/(x1-x0)*(W-2*p),sy=y=>H-p-(y-y0)/(y1-y0)*(H-2*p),fs=o.fs||20,ink=o.ink||'#333',gr=o.grid||'#e6e6f0';
+ let s=`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${ink}"/></marker><clipPath id="cp"><rect x="${p-14}" y="${p-14}" width="${W-2*p+28}" height="${H-2*p+28}"/></clipPath></defs>`;
+ if(o.bg)s+=`<rect width="${W}" height="${H}" fill="${o.bg}"/>`;
+ const xt=[],yt=[];for(let i=Math.ceil(x0/xs-1e-9);i*xs<=x1+1e-9;i++)xt.push(+(i*xs).toFixed(6));for(let i=Math.ceil(y0/ys-1e-9);i*ys<=y1+1e-9;i++)yt.push(+(i*ys).toFixed(6));
+ xt.forEach(x=>s+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${p-10}" y2="${H-p+10}" stroke="${gr}"/>`);yt.forEach(y=>s+=`<line x1="${p-10}" x2="${W-p+10}" y1="${sy(y)}" y2="${sy(y)}" stroke="${gr}"/>`);
+ s+=`<line x1="${p-14}" x2="${W-6}" y1="${sy(0)}" y2="${sy(0)}" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/><line x1="${sx(0)}" x2="${sx(0)}" y1="${H-p+14}" y2="6" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/>`;
+ xt.forEach(x=>{if(x)s+=`<text x="${sx(x)-(x<0?4:0)}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="middle" fill="${ink}">${MM(x)}</text>`});
+ yt.forEach(y=>{if(y)s+=`<text x="${sx(0)-7}" y="${sy(y)+fs*.33}" font-size="${fs}" text-anchor="end" fill="${ink}">${MM(y)}</text>`});
+ s+=`<text x="${sx(0)-7}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="end" fill="${ink}">0</text><text x="${W-16}" y="${sy(0)-10}" font-size="24" font-style="italic" fill="${ink}">x</text><text x="${sx(0)+12}" y="24" font-size="24" font-style="italic" fill="${ink}">y</text><g clip-path="url(#cp)">`;
+ const A=[];
+ (o.items||[]).forEach(t=>{const c=t.col||'#3C4090',da=t.dash?'stroke-dasharray="10 7"':'';
+  if(t.fn){const N=1400,a=t.from??(x0-(x1-x0)*.05),b=t.to??(x1+(x1-x0)*.05);let d='',pen=0,py=null;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=t.fn(x);
+    if(!isFinite(y)||(t.cut!==undefined&&py!==null&&(x-(b-a)/N-t.cut)*(x-t.cut)<=0)){pen=0;py=isFinite(y)?y:null;if(!isFinite(y))continue}
+    const yy=Math.max(-900,Math.min(H+900,sy(y)));d+=(pen?'L':'M')+sx(x).toFixed(1)+','+yy.toFixed(1);pen=1;py=y}
+   s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${t.w||4.5}" ${da}/>`}
+  if(t.v!==undefined)s+=`<line x1="${sx(t.v)}" x2="${sx(t.v)}" y1="0" y2="${H}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.h!==undefined)s+=`<line y1="${sy(t.h)}" y2="${sy(t.h)}" x1="0" x2="${W}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.seg)s+=`<line x1="${sx(t.seg[0][0])}" y1="${sy(t.seg[0][1])}" x2="${sx(t.seg[1][0])}" y2="${sy(t.seg[1][1])}" stroke="${c}" stroke-width="${t.w||4}" ${da}/>`;
+  if(t.raw)s+=t.raw(sx,sy);
+  if(t.pt)A.push(`<circle cx="${sx(t.pt[0])}" cy="${sy(t.pt[1])}" r="${t.r||8}" fill="${c}" ${t.id?`data-id="${t.id}" style="cursor:grab"`:''}/>`);
+  if(t.label){const q=t.at||t.pt;A.push(`<text x="${sx(q[0])+(t.dx??12)}" y="${sy(q[1])+(t.dy??-12)}" font-size="${t.fs||24}" font-weight="bold" fill="${c}" text-anchor="${t.anchor||'start'}">${t.label}</text>`)}
+ });
+ s+='</g>'+A.join('')+'</svg>';el.innerHTML=s;return {sx,sy,W,H,ix:X=>x0+(X-p)/(W-2*p)*(x1-x0),iy:Y=>y0+(H-p-Y)/(H-2*p)*(y1-y0)}}
+let raf=0;function tween(ms,f,done){cancelAnimationFrame(raf);const t0=performance.now();(function st(){let u=Math.min(1,(performance.now()-t0)/ms);f(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);if(u<1)raf=requestAnimationFrame(st);else if(done)done()})()}
+// question navigation: load(i) shows question i, reveal(i,k) shows click k and returns the number of clicks of question i
+let Qi=0,Qk=0,Qn=1,Qh={};
+function nav(h){Qh=h;Qn=h.n;Qi=0;$('#show').onclick=()=>{if(Qk<Qh.clicks(Qi)){Qk++;Qh.reveal(Qi,Qk)}navd()};$('#next').onclick=()=>goq((Qi+1)%Qn);goq(0)}
+function goq(i){cancelAnimationFrame(raf);Qi=i;Qk=0;Qh.load(i);navd()}
+function navd(){$('#dots').innerHTML=Qn>1?[...Array(Qn)].map((_,j)=>`<i class="${j==Qi?'on':j<Qi?'done':''}" data-j="${j}"></i>`).join(''):'';$$('#dots i').forEach(d=>d.onclick=()=>goq(+d.dataset.j));$('#show').disabled=Qk>=Qh.clicks(Qi);$('#next').style.display=Qn>1?'':'none';$('#next').textContent=Qi==Qn-1?'Start again':'Next ▶'}
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();$('#show').disabled?$('#next').click():$('#show').click()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();goq((Qi+Qn-1)%Qn)}});
+function tabs(fs){$$('.tabs .btn').forEach((b,i)=>b.onclick=()=>{$$('.tabs .btn').forEach((c,j)=>c.classList.toggle('ghost',i!=j));fs[i]()});fs[0]()}
+
+
+const NV='#3C4090',RD='#D7263D',BU='#1F6FC4',GN='#1d8a4e',OR='#F0A23B';
+const svg=(s,W=610,H=520)=>`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif">${s}</svg>`,G=s=>{$('#g').innerHTML=s};
+const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="28" font-weight="bold" fill="${NV}" text-anchor="middle" ${o}>${t}</text>`;
+const nr=(n,s)=>`<span class="ix">${n}</span>${rt(s)}`;
+const hd=(i,t,n)=>{$('#task').innerHTML=(i===null?'':`<span class="qn">${i+1}</span> `)+t;const e=$('#nt');if(e)e.innerHTML=n||''};
+const put=(a,k,e='#w')=>{$(e).innerHTML=a.slice(0,k).map((t,j)=>`<div class="ln${j==k-1?' new':''}">${t}</div>`).join('')};
+function QA(Z,dr){nav({n:Z.length,clicks:i=>Z[i].s.length,load(i){hd(i,Z[i].t,Z[i].n);put([],0);dr(i,0)},reveal(i,k){put(Z[i].s,k);dr(i,k)}})}
+function DU(Z){nav({n:Z.length,clicks:i=>Math.max(Z[i].a.length,Z[i].b.length)+(Z[i].c?1:0),load(i){const z=Z[i];hd(i,z.t);$('#qa').innerHTML=z.A;$('#qb').innerHTML=z.B;put([],0,'#wa');put([],0,'#wb');put([],0)},reveal(i,k){const z=Z[i],m=Math.max(z.a.length,z.b.length);put(z.a,Math.min(k,z.a.length),'#wa');put(z.b,Math.min(k,z.b.length),'#wb');put([z.c],k>m?1:0)}})}
+// cards that turn over: F=[[front,back]...]
+let cdT=0;function flip(F,cols,task,sec){let left=sec;clearInterval(cdT);const open=new Set();
+ const dr=()=>{$('#B').className='fl';$('#B').style.gridTemplateColumns=`repeat(${cols},1fr)`;$('#B').innerHTML=F.map((f,j)=>`<button class="cell${open.has(j)?' ok2':''}" data-j="${j}"><span>${f[0]}</span>${open.has(j)?`<span>=</span><span class="ok">${f[1]}</span>`:''}</button>`).join('');$$('#B .cell').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;open.has(j)?open.delete(j):open.add(j);dr()})};
+ nav({n:1,clicks:()=>F.length,load(){open.clear();hd(null,task);dr()},reveal(i,k){open.add([...F.keys()].find(j=>!open.has(j))??0);dr()}});
+ const c=$('#cd');c.textContent=`Start ${sec} seconds`;c.onclick=()=>{clearInterval(cdT);left=sec;c.textContent=left+' s';cdT=setInterval(()=>{left--;c.textContent=left>0?left+' s':'Boards up!';if(left<=0)clearInterval(cdT)},1000)}}
+
+const f=fr,mx=(n,a,b)=>n+fr(a,b),s2=t=>t+'<sup>2</sup>',s3=t=>t+'<sup>3</sup>';
+const RR=t=>`<b class="ok">Right. ✓</b> ${t}`,WW=t=>`<b class="no">Wrong. ✗</b> ${t}`,T_=t=>`<b class="ok">True.</b> ${t}`,F_=t=>`<b class="no">False.</b> ${t}`;
+const SM='style="font-size:26px"',ST='style="text-anchor:start"';
+// number line from a to b; J=[[from,to,colour,label]], D=dots
+const NL=(a,b,J=[],D=[],o={})=>{const st=o.st||1,y=o.y||300,u=530/(b-a),X=v=>40+(v-a)*u,sh=v=>(+v.toFixed(2)+'').replace('-','−');let s=`<line x1="12" x2="598" y1="${y}" y2="${y}" stroke="${NV}" stroke-width="4"/>`;
+ for(let i=0;i<=Math.round((b-a)/st);i++){const v=a+i*st;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y-10}" y2="${y+10}" stroke="${NV}" stroke-width="3"/>`;if(!o.ev||Math.round(v)%o.ev==0)s+=tx(X(v),y+46,sh(v),SM+(Math.abs(v)<1e-9?` fill-opacity="1"`:''))}
+ J.forEach(([p,q,c,l],i)=>{const h=Math.min(110,34+Math.abs(q-p)*u*.45),m=(X(p)+X(q))/2,d=q>p?1:-1,yy=y-12;s+=`<path d="M${X(p)},${yy} Q${m},${yy-2*h} ${X(q)},${yy}" fill="none" stroke="${c||RD}" stroke-width="4"/><path d="M${X(q)},${yy} l${-13*d},-9 l${4*d},-9 z" fill="${c||RD}" stroke="${c||RD}" stroke-width="3"/>`;if(l)s+=tx(m,yy-h-14,l,`style="fill:${c||RD};font-size:28px"`)});
+ D.forEach(([v,c])=>s+=`<circle cx="${X(v)}" cy="${y}" r="11" fill="${c||GN}"/>`);return s+(o.t?tx(305,440,o.t):'')};
+
+// ladder of units: arrow from unit a to unit b, U = names, F = factor per step
+const ULEN=['km','hm','dam','m','dm','cm','mm'],UAR=ULEN.map(u=>u+'²'),UVO=ULEN.map(u=>u+'³'),ULI=['L','dL','cL','mL'];
+const big=n=>(n+'').length<5?n+'':(n+'').replace(/\B(?=(\d{3})+$)/g,' ');
+const LAD=(U,F,a,b,o={})=>{const n=U.length,w=590/n,X=i=>10+w*(i+.5),dn=b>a,c=dn?GN:RD,y=230;let s='';U.forEach((u,i)=>{const on=i>=Math.min(a,b)&&i<=Math.max(a,b);s+=`<rect x="${X(i)-w/2+4}" y="${y}" width="${w-8}" height="62" rx="10" fill="${i==a?'#C9D6F2':i==b?'#D9F0DF':'#fff'}" stroke="${on?NV:'#c9cbe6'}" stroke-width="3"/>`+tx(X(i),y+41,u,'style="font-size:26px"')});
+ for(let i=a;i!=b;i+=dn?1:-1){const p=X(i),q=X(i+(dn?1:-1)),d=dn?1:-1;s+=`<path d="M${p+6*d},${y-6} Q${(p+q)/2},${y-74} ${q-6*d},${y-8}" fill="none" stroke="${c}" stroke-width="4"/><path d="M${q-6*d},${y-6} l${-13*d},-8 l${9*d},-10 z" fill="${c}"/>`+tx((p+q)/2,y-54,(dn?'×':':')+(F==1000?' 1000':' '+F),`style="fill:${c};font-size:${F==1000?24:26}px"`)}
+ const k=Math.abs(b-a);return svg(s+tx(305,360,`${k} step${k>1?'s':''}, so ${dn?'×':':'} ${big(F**k)}`,`style="fill:${c};font-size:34px"`)+(o.t?tx(305,430,o.t):''))};
+const CV=(U,F,v,a,b,m,r,o)=>{const k=Math.abs(b-a),op=(b>a?'× ':': ')+big(F**k),A=U[a].replace(/(.)([²³])/,(m,x,y)=>x+(y=='²'?s2(''):s3(''))),B=U[b].replace(/(.)([²³])/,(m,x,y)=>x+(y=='²'?s2(''):s3('')));return {t:'Fill in the blank.',n:`<span class="q5">${v} ${A} = … ${B}</span>`,s:[`From ${A} to ${B} takes ${k} step${k>1?'s':''}.`,`${m} ${op} = ${r}`,`${v} ${A} = <b>${r} ${B}</b>`],p:LAD(U,F,a,b,o)}};
+const BAR=(p,l1,l2,l3)=>svg(`<rect x="35" y="200" width="540" height="80" fill="#fff" stroke="${NV}" stroke-width="4"/><rect x="35" y="200" width="${540*p}" height="80" fill="#F5B971" stroke="${NV}" stroke-width="4"/>`+tx(305,170,l1)+tx(35+540*p/2<120?35:35+540*p/2,325,l2,35+540*p/2<120?'style="text-anchor:start"':'')+(l3?tx(305,400,l3):''));
+const TB2=(h,R)=>`<div style="display:flex;height:100%;align-items:center;justify-content:center"><table class="nt t5"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${R.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const TF='Is this true or false? Show T or F on your whiteboard.';
+const gr=(W,Hh,u,x0,y0)=>{let s='';for(let i=0;i<=W;i++)s+=`<line x1="${x0+i*u}" x2="${x0+i*u}" y1="${y0}" y2="${y0+Hh*u}" stroke="#d6d8ea" stroke-width="2"/>`;for(let i=0;i<=Hh;i++)s+=`<line y1="${y0+i*u}" y2="${y0+i*u}" x1="${x0}" x2="${x0+W*u}" stroke="#d6d8ea" stroke-width="2"/>`;return s};
+const poly=(P,fl='#C9D6F2',o='')=>`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="${fl}" stroke="${NV}" stroke-width="4" stroke-linejoin="round" ${o}/>`;
+const ra=(x,y,a,b,s=18)=>`<path d="M${x+a*s},${y} l0,${b*s} l${-a*s},0" fill="none" stroke="${NV}" stroke-width="3"/>`;
+const say_=(e,f)=>G(e?f:'');
+const mouse=e=>{const v=$('#g svg'),r=v.getBoundingClientRect(),[,,W,Hh]=v.getAttribute('viewBox').split(' ').map(Number),k=Math.max(W/r.width,Hh/r.height);return [(e.clientX-r.left-(r.width-W/k)/2)*k,(e.clientY-r.top-(r.height-Hh/k)/2)*k]};
+const DD=R=>R.map(r=>({t:'Calculate. Then swap whiteboards and check.',A:r[0],a:r[1],B:r[2],b:r[3]}));
+
+let T3D=0,yaw=.6,pitch=.42,SC=()=>({}),T=0;const PI=Math.PI,V3={add:(a,b)=>a.map((v,i)=>v+b[i]),sub:(a,b)=>a.map((v,i)=>v-b[i]),mul:(a,k)=>a.map(v=>v*k),dot:(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],mid:P=>{const s=[0,0,0];P.forEach(p=>p.forEach((v,i)=>s[i]+=v/P.length));return s}};
+const cam=([x,y,z])=>{const a=x*Math.cos(yaw)-y*Math.sin(yaw),d=x*Math.sin(yaw)+y*Math.cos(yaw);return [a,z*Math.cos(pitch)+d*Math.sin(pitch),d*Math.cos(pitch)-z*Math.sin(pitch)]};
+const shade=(c,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*k))).toString(16).padStart(2,'0')).join('');
+function R3(){const S=SC(),W=S.W||610,H=S.H||540,P=(S.polys||[]);if(!P.length&&!(S.segs||[]).length){$('#g').innerHTML='';return}
+ const all=[...P.flatMap(p=>p.p),...(S.segs||[]).flatMap(s=>s.p)];let c=S.c;if(!c){const mn=[9e9,9e9,9e9],mx=[-9e9,-9e9,-9e9];all.forEach(p=>p.forEach((v,i)=>{mn[i]=Math.min(mn[i],v);mx[i]=Math.max(mx[i],v)}));c=mn.map((v,i)=>(v+mx[i])/2)}
+ const R=S.R||Math.max(...all.map(p=>Math.hypot(...V3.sub(p,c)))),k=Math.min(W,H)*.45/R*(S.zoom||1),cc=cam(c),pr=p=>{const q=cam(p);return [W/2+(q[0]-cc[0])*k,H/2-(q[1]-cc[1])*k,q[2]]};
+ const D=[];P.forEach(f=>{const q=f.p.map(pr);let n=V3.cross(V3.sub(f.p[1],f.p[0]),V3.sub(f.p[2],f.p[0]));const L=Math.hypot(...n)||1;n=n.map(v=>v/L);let back=0;if(f.o){if(V3.dot(n,V3.sub(V3.mid(f.p),f.o))<0)n=n.map(v=>-v);const N=cam(n);back=N[2]>1e-6}else if(cam(n)[2]>0)n=n.map(v=>-v);
+  if(back&&!(f.op<1))return;const N=cam(n),sh=.88+.2*Math.max(0,.35*-N[0]+.75*N[1]+.45*-N[2]),d=q.reduce((s,a)=>s+a[2],0)/q.length+(f.bias||0),col=f.fill||'#B9BCE6';
+  D.push([back?d+1e4:d,`<polygon points="${q.map(a=>a[0].toFixed(1)+','+a[1].toFixed(1)).join(' ')}" fill="${back?'none':shade(col,sh)}" fill-opacity="${f.op??1}" stroke="${f.line===0?(back?'none':shade(col,sh)):(f.stroke||'#26285E')}" stroke-width="${f.line===0?1:(f.sw||2.4)}" stroke-linejoin="round" ${back&&f.line!==0?'stroke-dasharray="7 6" stroke-opacity=".65"':f.line===0?`stroke-opacity="${f.op??1}"`:''}/>`])});
+ (S.balls||[]).forEach(b=>{const q=pr(b.c);D.push([q[2]+(b.bias||0),`<circle cx="${q[0]}" cy="${q[1]}" r="${b.r*k}" fill="url(#bg${b.g||0})" fill-opacity="${b.op??1}" stroke="#26285E" stroke-width="2.4"/>`])});
+ (S.segs||[]).forEach(s=>{const q=s.p.map(pr);D.push([(s.top?-1e5:(q[0][2]+q[1][2])/2),`<line x1="${q[0][0]}" y1="${q[0][1]}" x2="${q[1][0]}" y2="${q[1][1]}" stroke="${s.col||'#26285E'}" stroke-width="${s.w||3}" ${s.dash?'stroke-dasharray="8 7"':''} stroke-linecap="round"/>`])});
+ D.sort((a,b)=>b[0]-a[0]);let s=`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif" style="touch-action:none;cursor:grab"><defs><radialGradient id="bg0" cx=".36" cy=".3"><stop offset="0" stop-color="#E4E5F8"/><stop offset="1" stop-color="#8287CB"/></radialGradient></defs>`+D.map(d=>d[1]).join('');
+ (S.labels||[]).forEach(l=>{const q=pr(l.at);s+=`<text x="${q[0]+(l.dx||0)}" y="${q[1]+(l.dy||8)}" font-size="${l.fs||26}" font-weight="bold" text-anchor="middle" fill="${l.col||'#26285E'}" stroke="#fff" stroke-width="5" paint-order="stroke">${l.t}</text>`});
+ if(!T3D)return;$('#g').innerHTML=s+(S.hint===0?'':`<text x="${W-14}" y="${H-12}" text-anchor="end" font-size="24" fill="#5b5e86">Drag to turn the box.</text>`)+'</svg>'}
+{const g=$('#g');let d=null;g.addEventListener('pointerdown',e=>{if(e.target.closest('[data-c]'))return;d=[e.clientX,e.clientY];g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(!d)return;yaw+=(e.clientX-d[0])*.01;pitch=Math.max(-.35,Math.min(PI/2,pitch+(e.clientY-d[1])*.01));d=[e.clientX,e.clientY];R3()});['pointerup','pointercancel'].forEach(n=>g.addEventListener(n,()=>d=null))}
+function camTo(y,p,ms=1100,done){const a=yaw,b=pitch;tween(ms,u=>{yaw=a+(y-a)*u;pitch=b+(p-b)*u;R3()},done)}
+const go3=(a,b,ms,f)=>tween(ms,u=>{T=a+(b-a)*u;f&&f(u);R3()});
+const solid=(F,o={})=>{const c=V3.mid(F.flat());return F.map(p=>({p,o:c,...o}))};
+const prism=(B,z,h,o)=>solid([B.map(p=>[...p,z]),B.map(p=>[...p,z+h]),...B.map((p,i)=>{const q=B[(i+1)%B.length];return [[...p,z],[...q,z],[...q,z+h],[...p,z+h]]})],o);
+const box=(x,y,z,a,b,c,o)=>prism([[x,y],[x+a,y],[x+a,y+b],[x,y+b]],z,c,o);
+const pyr=(B,z,ap,o)=>solid([B.map(p=>[...p,z]),...B.map((p,i)=>[[...p,z],[...B[(i+1)%B.length],z],ap])],o);
+const circ=(r,n=48,cx=0,cy=0)=>[...Array(n)].map((_,i)=>[cx+r*Math.cos(2*PI*i/n),cy+r*Math.sin(2*PI*i/n)]);
+// solid of revolution: profile [[r,z],...] (convex), caps with an outline
+function rev(pf,o={},cx=0,cy=0,n=48){const c=[cx,cy,pf.reduce((s,p)=>s+p[1],0)/pf.length],F=[];for(let j=0;j+1<pf.length;j++){const A=circ(pf[j][0],n,cx,cy).map(p=>[...p,pf[j][1]]),B=circ(pf[j+1][0],n,cx,cy).map(p=>[...p,pf[j+1][1]]);for(let i=0;i<n;i++){const k=(i+1)%n,q=pf[j][0]<1e-6?[A[i],B[k],B[i]]:pf[j+1][0]<1e-6?[A[i],A[k],B[i]]:[A[i],A[k],B[k],B[i]];F.push({p:q,o:c,line:0,...o})}}
+ for(const e of [pf[0],pf[pf.length-1]])if(e[0]>1e-6)F.push({p:circ(e[0],n,cx,cy).map(p=>[...p,e[1]]),o:c,...o,bias:-.001});return F}
+const hemi=(r,z,m=10)=>[...Array(m+1)].map((_,i)=>[r*Math.cos(PI/2*i/m),z+r*Math.sin(PI/2*i/m)]);
+// folding: faces [{p:[[x,y]..],par,h:[a,b],ang}] flat in z=0; t=0 flat, t=1 folded up
+function rotAx(p,a,b,g){const u=V3.sub(b,a),L=Math.hypot(...u),k=u.map(v=>v/L),v=V3.sub(p,a),c=Math.cos(g),s=Math.sin(g),x=V3.cross(k,v),d=V3.dot(k,v);return V3.add(a,v.map((q,i)=>q*c+x[i]*s+k[i]*d*(1-c)))}
+function fold(F,t){F.forEach(f=>{if(f.par==null||f.sg)return;const a=[...f.h[0],0],b=[...f.h[1],0],c=V3.mid(f.p.map(p=>[...p,0]));f.sg=rotAx(c,a,b,.1)[2]>0?1:-1});
+ const tr=(i,p)=>{while(F[i].par!=null){const f=F[i];p=rotAx(p,[...f.h[0],0],[...f.h[1],0],f.sg*f.ang*t);i=f.par}return p};return F.map((f,i)=>f.p.map(p=>tr(i,[...p,0])))}
+const rect=(x,y,a,b)=>[[x,y],[x+a,y],[x+a,y+b],[x,y+b]];
+
+const CB=(L,B,Hh,k,cols)=>{const P=[];for(let z=0;z<Hh;z++)for(let y=0;y<B;y++)for(let x=0;x<L;x++){const on=k>2||k==2&&z==0||k==1&&z==0&&y==0;if(on)P.push(...box(x,y,z,1,1,1,{fill:['#F5B971','#9BD1A8','#7FA8E8'][z%3]}))}return P};
+const B0=(L,B,Hh)=>{const c=[[0,0,0],[L,0,0],[L,B,0],[0,B,0],[0,0,Hh],[L,0,Hh],[L,B,Hh],[0,B,Hh]];return [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].map(([a,b])=>({p:[c[a],c[b]],w:3}))};
+const D3=(L,B,Hh,k,lb)=>{T3D=1;SC=()=>({polys:CB(L,B,Hh,k),segs:B0(L,B,Hh).map(s=>({...s,top:0})),c:[L/2,B/2,Hh/2],R:Math.hypot(L,B,Hh)/2*1.08,labels:[{at:[L/2,0,0],t:lb[0],dy:36},{at:[0,B/2,0],t:lb[1],dx:-34,dy:32},{at:[L,0,Hh/2],t:lb[2],dx:46}]});R3()};
+const vol=(a,b,c,r)=>[`One row has ${a} cubes of 1 cm<sup>3</sup>.`,`One layer has ${b} rows: ${a} × ${b} = ${a*b} cubes.`,`There are ${c} layers: ${a} × ${b} × ${c} = ${r} cubes.`,`volume = length × width × height = <b>${r} cm<sup>3</sup></b>`];
+const Z1=[{t:'How many cubes of 1 cm<sup>3</sup> fit in this box?',n:'The box measures 4 cm by 3 cm by 2 cm.',s:vol(4,3,2,24),q:[4,3,2]},{t:'Calculate the volume of this cuboid.',n:'It measures 5 cm by 2 cm by 3 cm.',s:vol(5,2,3,30),q:[5,2,3]}];
+const Z2=[{t:TF,n:'“All cubes are cuboids.”',s:[T_('A cuboid has 6 rectangles as faces.'),'A square is a rectangle too. So a cube is a special cuboid.'],q:[2,2,2],l:['2 cm','2 cm','2 cm']},{t:TF,n:'“Converting volumes goes by steps of hundreds.”',s:[F_('It goes by steps of <b>1000</b>.'),'10 × 10 × 10 = 1000. Steps of 100 are for area.'],p:LAD(UVO,1000,3,4)},{t:TF,n:'“The volume of a cube with 10 cm edges is 1 dm<sup>3</sup>.”',s:[T_('10 cm = 1 dm'),'10 × 10 × 10 = 1000 cm<sup>3</sup> = <b>1 dm<sup>3</sup></b>'],p:LAD(UVO,1000,5,4)}];
+const Z3=[CV(UVO,1000,'0.4',3,4,'0.4','400'),CV(UVO,1000,'25 000',6,5,'25 000','25'),CV(UVO,1000,'3 600 000',5,3,'3 600 000','3.6'),{t:'A layer of sand is 20 cm thick. The sandbox is 3 m long and 2 m wide.',n:'Calculate the volume of the sand in m<sup>3</sup>.',s:['Use the same unit: 20 cm = 0.2 m','volume = length × width × height','volume = 3 × 2 × 0.2 = <b>1.2 m<sup>3</sup></b>'],p:svg(`<polygon points="70,330 430,330 540,230 180,230" fill="#F3DDBE" stroke="${NV}" stroke-width="4"/><polygon points="70,330 430,330 430,366 70,366" fill="#E5C48F" stroke="${NV}" stroke-width="4"/><polygon points="430,330 540,230 540,266 430,366" fill="#D9B477" stroke="${NV}" stroke-width="4"/>`+tx(250,405,'3 m')+tx(520,330,'2 m')+tx(60,358,'0.2 m','style="text-anchor:end;font-size:24px"'))}];
+const Z4=[{t:'How many litres is 1 dm<sup>3</sup>?',n:'Think of a carton of milk.',s:['1 dm<sup>3</sup> = <b>1 litre</b>','1 cm<sup>3</sup> = <b>1 mL</b>'],p:TB2(['volume','litres'],[['1 m³','1000 L'],['1 dm³','1 L'],['1 cm³','1 mL']])},CV(ULI,10,'2.5',0,2,'2.5','250'),CV(ULI,10,'750',3,0,'750','0.75'),{t:'An aquarium is 60 cm long, 30 cm wide and 40 cm high.',n:'How many litres of water fit in the aquarium?',s:['60 × 30 × 40 = 72 000 cm<sup>3</sup>','72 000 : 1000 = 72 dm<sup>3</sup>','1 dm<sup>3</sup> = 1 L, so <b>72 L</b> fits in it.'],p:LAD(UVO,1000,5,4,{t:'72 000 cm³ = 72 dm³ = 72 L'}),h:1}];
+const run=A=>()=>QA(A,(i,k)=>{const z=A[i];T3D=0;if(z.q){if(A==Z2&&!k)return G('');return D3(...z.q,A==Z2?3:Math.min(k,3),z.l||z.q.map(v=>v+' cm'))}G(k>(z.h||0)?z.p:'')});
+tabs([run(Z1),run(Z2),run(Z3),run(Z4)]);
+</script>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
+</script></body></html>

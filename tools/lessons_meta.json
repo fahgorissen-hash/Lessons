@@ -2290,5 +2290,135 @@
    "Go to bed early before a test. A rested brain makes fewer mistakes."
   ],
   "ch": 1
+ },
+ "1HVT/5.1B": {
+  "when": [
+   "9",
+   "Fri"
+  ],
+  "motiv": [
+   "Time and tide wait for no man.",
+   "English proverb",
+   "Learn the row km, hm, dam, m, dm, cm, mm by heart."
+  ],
+  "ch": 5
+ },
+ "1HVT/5.1C": {
+  "when": [
+   "10",
+   "Tue"
+  ],
+  "motiv": [
+   "Life is like riding a bicycle. To keep your balance, you must keep moving.",
+   "Albert Einstein",
+   "Always write the units in your calculation. They tell you what to do."
+  ],
+  "ch": 5
+ },
+ "1HVT/5.2A": {
+  "when": [
+   "10",
+   "Thu"
+  ],
+  "motiv": [
+   "Good fences make good neighbours.",
+   "English proverb",
+   "Put a small line through every side that you have added."
+  ],
+  "ch": 5
+ },
+ "1HVT/5.2B": {
+  "when": [
+   "10",
+   "Fri"
+  ],
+  "motiv": [
+   "Give them an inch and they will take a mile.",
+   "English proverb",
+   "Length goes by steps of 10. Area goes by steps of 100."
+  ],
+  "ch": 5
+ },
+ "1HVT/5.2C": {
+  "when": null,
+  "motiv": [
+   "Everything falls into place.",
+   "English saying",
+   "Try it with paper: cut out the pieces and turn them."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 40, 41, 42, 43, 44, 45"
+ },
+ "1HVT/5.3A": {
+  "when": [
+   "11",
+   "Tue"
+  ],
+  "motiv": [
+   "Two’s company, three’s a crowd.",
+   "English proverb",
+   "Draw the height in another colour before you calculate."
+  ],
+  "ch": 5
+ },
+ "1HVT/5.3B": {
+  "when": null,
+  "motiv": [
+   "Think outside the box.",
+   "English saying",
+   "Give every triangle a number: I, II, III. Then you do not forget one."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 52, 53, 54, 55"
+ },
+ "1HVT/5.4A": {
+  "when": null,
+  "motiv": [
+   "Easy as pie.",
+   "English saying",
+   "Look first: does the question give the radius or the diameter?"
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 61, 62, 63, 66, 67, 68"
+ },
+ "1HVT/5.4B": {
+  "when": null,
+  "motiv": [
+   "Do not disturb my circles!",
+   "Archimedes",
+   "Learn the two formulas: π × diameter goes around, π × radius squared fills it."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 75, 76, 77, 79, 80, 81"
+ },
+ "1HVT/5.5A": {
+  "when": null,
+  "motiv": [
+   "Empty vessels make the most noise.",
+   "English proverb",
+   "Length: steps of 10. Area: steps of 100. Volume: steps of 1000."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 77, 79, 80, 81, 82, 83, 84, 86, 87"
+ },
+ "1HVT/5.5B": {
+  "when": null,
+  "motiv": [
+   "Put your heads together.",
+   "English saying",
+   "Write down the formula first, then the numbers, then the answer with its unit."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 77, 79, 80, 81, 82, 83, 84, 86, 87"
+ },
+ "1HVT/5.X": {
+  "when": null,
+  "motiv": [
+   "Hope for the best, prepare for the worst.",
+   "English proverb",
+   "Make one page with all formulas of this chapter."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: do the test preparation. Pick the questions that are hardest for you."
  }
 }
