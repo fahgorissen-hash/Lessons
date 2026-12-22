@@ -2289,5 +2289,77 @@
   "href": "1HVT/6.X-test-prep-lesson.html",
   "kind": "lesson",
   "date": "2027-03-02"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 8,
+  "lesson": "8.1 A",
+  "title": "Substitution",
+  "ex": "7",
+  "href": "1HVT/8.1A-substitution-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 8,
+  "lesson": "8.1 B",
+  "title": "Adding variables",
+  "ex": "13",
+  "href": "1HVT/8.1B-adding-variables-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 8,
+  "lesson": "8.1 C",
+  "title": "Multiplying variables",
+  "ex": "19",
+  "href": "1HVT/8.1C-multiplying-variables-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 8,
+  "lesson": "8.2 A",
+  "title": "Expanding brackets",
+  "ex": "31",
+  "href": "1HVT/8.2A-expanding-brackets-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 8,
+  "lesson": "8.2 B",
+  "title": "Expanding double brackets",
+  "ex": "38",
+  "href": "1HVT/8.2B-expanding-double-brackets-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 8,
+  "lesson": "8.3 A",
+  "title": "Factorising",
+  "ex": "55",
+  "href": "1HVT/8.3A-factorising-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 8,
+  "lesson": "8.X",
+  "title": "Test prep: practise",
+  "ex": "",
+  "href": "1HVT/8.X-test-prep-practise-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 8,
+  "lesson": "8.Y",
+  "title": "Test prep: formative test",
+  "ex": "",
+  "href": "1HVT/8.Y-formative-test-lesson.html",
+  "kind": "lesson"
  }
 ]
