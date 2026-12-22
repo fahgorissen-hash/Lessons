@@ -2361,5 +2361,77 @@
   "ex": "",
   "href": "1HVT/8.Y-formative-test-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 7,
+  "lesson": "7.1 A",
+  "title": "Angles in a triangle",
+  "ex": "4",
+  "href": "1HVT/7.1A-angles-in-a-triangle-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 7,
+  "lesson": "7.1 B",
+  "title": "Special triangles",
+  "ex": "9",
+  "href": "1HVT/7.1B-special-triangles-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 7,
+  "lesson": "7.2 A",
+  "title": "Special quadrilaterals",
+  "ex": "21",
+  "href": "1HVT/7.2A-special-quadrilaterals-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 7,
+  "lesson": "7.3 A",
+  "title": "Calculating angles",
+  "ex": "37",
+  "href": "1HVT/7.3A-calculating-angles-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 7,
+  "lesson": "7.4 A",
+  "title": "Corresponding angles",
+  "ex": "55",
+  "href": "1HVT/7.4A-corresponding-angles-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 7,
+  "lesson": "7.4 B",
+  "title": "Alternate angles",
+  "ex": "60",
+  "href": "1HVT/7.4B-alternate-angles-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 7,
+  "lesson": "7.X",
+  "title": "Test prep: study the solutions",
+  "ex": "",
+  "href": "1HVT/7.X-test-prep-solutions-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 7,
+  "lesson": "7.Y",
+  "title": "Test prep: mock test",
+  "ex": "",
+  "href": "1HVT/7.Y-mock-test-lesson.html",
+  "kind": "lesson"
  }
 ]
