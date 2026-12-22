@@ -3340,5 +3340,105 @@
   ],
   "ch": 8,
   "hw": "Chapter 8: Study chapter 8. Do the questions that went wrong again."
+ },
+ "2HT/7.1A": {
+  "when": null,
+  "motiv": [
+   "Every angle tells a story.",
+   "after a saying",
+   "Write the property behind every step. Then you can check your own reasoning."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 6, 7, 9, 12"
+ },
+ "2VTb/7.1A": {
+  "when": null,
+  "motiv": [
+   "Do not cut corners.",
+   "saying",
+   "Write the property behind every step. Then you can check your own reasoning."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 6, 7, 9, 12, 15"
+ },
+ "2HT/7.2A": {
+  "when": null,
+  "motiv": [
+   "Like father, like son.",
+   "proverb",
+   "Colour the equal angles first. Then you see which sides belong together."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 15, 22, 24, 25"
+ },
+ "2VTb/7.2A": {
+  "when": null,
+  "motiv": [
+   "A chip off the old block.",
+   "saying",
+   "Make a table and put the corresponding sides in the same column."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 22, 24, 25, 26, 27"
+ },
+ "2HT/7.3A": {
+  "when": null,
+  "motiv": [
+   "Size matters not.",
+   "Yoda",
+   "First find one pair of corresponding sides that you both know. That gives you the scale factor."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 26, 27, 37, 38"
+ },
+ "2VTb/7.3A": {
+  "when": null,
+  "motiv": [
+   "Bigger is not always better.",
+   "saying",
+   "Ask yourself first: is it a length or an area?"
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 37, 38, 39"
+ },
+ "2HT/7.3B": {
+  "when": null,
+  "motiv": [
+   "The best gifts come in small boxes.",
+   "after a proverb",
+   "Length: k. Area: k · k. Volume: k · k · k. Write these three on a small card."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 42, 43, 44, 45"
+ },
+ "2VTb/7.3B": {
+  "when": null,
+  "motiv": [
+   "Good things come in small parcels.",
+   "proverb",
+   "Write the unit first: cm, cm² or cm³. Then you know which factor you need."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 42, 43, 44, 45"
+ },
+ "2HT/7.4A": {
+  "when": null,
+  "motiv": [
+   "Trust, but verify.",
+   "Russian proverb",
+   "Order the sides from short to long. Then compare them in pairs."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 53, 54, 55, 56"
+ },
+ "2VTb/7.4A": {
+  "when": null,
+  "motiv": [
+   "Looks can be deceiving.",
+   "proverb",
+   "Order the sides from short to long. Then compare them in pairs."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 53, 54, 55, 56, 57"
  }
 }

@@ -2969,5 +2969,95 @@
   "ex": "",
   "href": "2VTb/8.X-mock-test-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 7,
+  "lesson": "7.1 A",
+  "title": "Calculating angles",
+  "ex": "6",
+  "href": "2HT/7.1A-calculating-angles-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 7,
+  "lesson": "7.1 A",
+  "title": "Calculating angles",
+  "ex": "6",
+  "href": "2VTb/7.1A-calculating-angles-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 7,
+  "lesson": "7.2 A",
+  "title": "Similarity",
+  "ex": "15",
+  "href": "2HT/7.2A-similarity-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 7,
+  "lesson": "7.2 A",
+  "title": "Similarity and calculating sides",
+  "ex": "22",
+  "href": "2VTb/7.2A-similarity-and-calculating-sides-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 7,
+  "lesson": "7.3 A",
+  "title": "Calculating sides and area",
+  "ex": "26",
+  "href": "2HT/7.3A-calculating-sides-and-area-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 7,
+  "lesson": "7.3 A",
+  "title": "Area of enlargements",
+  "ex": "37",
+  "href": "2VTb/7.3A-area-of-enlargements-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 7,
+  "lesson": "7.3 B",
+  "title": "Volume of enlargements",
+  "ex": "42",
+  "href": "2HT/7.3B-volume-of-enlargements-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 7,
+  "lesson": "7.3 B",
+  "title": "Volume of enlargements",
+  "ex": "42",
+  "href": "2VTb/7.3B-volume-of-enlargements-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 7,
+  "lesson": "7.4 A",
+  "title": "Proving similarity",
+  "ex": "53",
+  "href": "2HT/7.4A-proving-similarity-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 7,
+  "lesson": "7.4 A",
+  "title": "Proving similarity",
+  "ex": "53",
+  "href": "2VTb/7.4A-proving-similarity-lesson.html",
+  "kind": "lesson"
  }
 ]

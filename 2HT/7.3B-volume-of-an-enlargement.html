@@ -1,0 +1,273 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><title>Volume of an enlargement</title><style>:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:24px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:24px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.stage{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;flex:1;min-height:0}
+#gwrap{background:#fff;border:2px solid var(--line);border-radius:18px;display:flex;flex-direction:column;padding:8px 12px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:24px;font-weight:700;min-height:34px}
+#graph{flex:1;min-height:0;display:flex}
+#msg{font-size:28px}
+#graph svg{width:100%;height:100%}
+.chain{font-size:28px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;min-height:60px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px}
+.chain .arr small{font-size:24px;font-weight:700;color:var(--navy)}
+.chain .arr span{font-size:38px;color:var(--navy)}
+.chain .g{color:#E39B12;font-weight:700}.chain .h{color:var(--navy);font-weight:700}.chain .f{color:#7d7f99}
+.mach{display:flex;gap:12px;align-items:stretch}
+.tcard{flex:1;border-radius:16px;border:3px solid var(--navy);background:#fff;padding:8px 14px;font-size:24px;display:flex;flex-direction:column;gap:4px;transition:transform .5s}
+.tcard b{font-size:24px;color:var(--muted)}
+.tcard .lbl{font-size:24px;font-weight:700}
+.tcard input[type=range]{width:100%;accent-color:var(--navy)}
+.swap{align-self:center;font-size:30px;padding:10px 16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2px solid var(--navy);color:var(--ink)}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0}
+.left .card{padding:10px 16px}
+.ok{color:var(--green);font-weight:800}
+.steps{font-size:26px}
+#chain:empty{display:none}
+.tcard{display:block!important}
+.tcard b{display:inline}
+.tcard b::after{content:' · '}
+.tcard .lbl{display:inline}
+.tcard input[type=range]{display:block;margin-top:6px}
+.steps .show{line-height:1.2}
+.hbtn.tb{padding:6px 12px;min-width:40px}
+</style><style>
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+header.top{min-height:56px;padding:6px 26px;flex:none}
+main{padding:10px 26px 6px;gap:10px;min-height:0}
+.say{margin-bottom:10px;flex:none}.say b{font-size:24px}.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.stage{grid-template-columns:minmax(0,1fr) 610px;gap:20px}
+.left{gap:10px}.left .card,.card{padding:10px 18px}
+#task{font-size:26px;font-weight:700;line-height:1.25}
+#g{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:0;position:relative}
+#g svg{width:100%;height:100%;display:block}
+.w{font-size:26px;line-height:1.35}.w div.ln{padding:2px 0}
+.w.steps div{opacity:1;transform:none}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}.rbig{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px}.rbig svg{width:18px;flex:none}.rin{border-top:2px solid currentColor;padding:3px 3px 1px}.rw{white-space:nowrap}
+.rt{border-top:2px solid currentColor;padding-top:1px}
+.bar2{display:flex;gap:12px;align-items:center;margin-top:auto}
+.bar2 .btn{padding:8px 20px;white-space:nowrap;flex:none}.bar2 .dots{flex:none}#msg{white-space:nowrap}
+.sl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;font-size:28px;font-weight:700}
+.sl input{width:100%;height:34px;accent-color:var(--navy)}
+.ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+.chain{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 8px;min-height:0;font-size:28px;font-weight:700;padding-top:6px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.chain .arr small{font-size:24px}.chain .arr span{font-size:34px;line-height:.8}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.new{animation:pop .4s}
+
+.frac>span:last-child{padding-top:4px}.frac>span:first-child{padding:3px 4px 0}.qn{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:0 11px;margin-right:8px}
+sup{font-size:24px;line-height:0;vertical-align:.45em}.ix{font-size:24px;line-height:0;vertical-align:.55em;margin-right:-5px}
+.left .card,.card{font-size:28px}#cs{flex:1;min-height:0}#task{font-size:28px}.w{font-size:28px;line-height:1.5}.w .frac{font-size:26px}
+.stage{flex:1;min-height:0}.big{font-size:38px;font-weight:700;line-height:1.5;color:var(--navy)}.ph{font-weight:800;color:var(--navy);font-size:26px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+main{display:flex;flex-direction:column}
+.duo+#cs{flex:none;min-height:60px}
+.cell{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid #c9cbe6;border-radius:12px;cursor:pointer;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.cell.ok2{border-color:#1d8a4e;background:#e9f6ee}.cell.bad{border-color:#D7263D;background:#fdecee}.cell.on{border-color:var(--navy);border-width:4px}
+.st{border:2px solid #c9cbe6;background:#fff;border-radius:10px;padding:8px 16px;margin-bottom:8px;cursor:pointer;font-size:30px;line-height:1.3;color:var(--navy);font-weight:700}
+.st.ok2{border-color:#1d8a4e;background:#e9f6ee;cursor:default}.st.bad{border-color:#D7263D;background:#fdecee}
+.fl .cell{flex-direction:row;gap:12px;white-space:nowrap}
+.duo .w{font-size:32px}.duo .w .frac{font-size:30px}.duo .big{font-size:42px}.duo .big{font-size:34px;line-height:1.3}.duo .w{font-size:30px}sub{font-size:.68em;line-height:0;vertical-align:baseline;position:relative;top:.22em}#task{padding-bottom:4px}.rs{color:#55588a}.sl{grid-template-columns:140px 1fr}
+#B{display:flex;flex-direction:column;justify-content:space-evenly;height:100%;padding:0 20px}.gl{font-weight:700;color:var(--navy);white-space:nowrap;line-height:1.3;font-size:32px}.gl .rs{font-weight:400;font-size:28px}#steps .frac,#task .frac{font-size:26px}.po{display:grid;gap:10px;font-weight:700;color:var(--navy);font-size:30px;line-height:1.25}</style></head><body><header class="top"><h1>Volume of an enlargement</h1><span class="cls">2HT · 7.3 B</span>
+<div class="timer" data-min="10"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">10:00</span></div><button class="hbtn tb" data-d="-1" title="One minute less">−</button><button class="hbtn tb" data-d="1" title="One minute more">+</button><button class="hbtn tb" data-d="0" title="Reset">R</button>
+<button class="hbtn" data-fs>⛶ Full screen</button></header>
+<main><div class="tabs row"><button class="btn">1 · How many fit?</button><button class="btn ghost">2 · Two gift boxes</button><button class="btn ghost">3 · Whiteboards</button></div><div id="HH" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px"></div></main><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“The scale factor is ___ , so the volume becomes ___ times as large.”<br>“For a length I multiply by k, for an area by k squared and for a volume by k cubed.”</span></div>
+<script>// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector('.t'), arc=el.querySelector('circle.a');
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle('done',left<=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left<=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener('click',e=>{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();left=total;run=false;draw()});
+  el.title='Click: start / pause.';
+  document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(!d){left=total=(+el.dataset.min||10)*60;run=false;}else{left=Math.max(0,left+60*d);total=Math.max(total,left);}draw();});
+  draw();
+})();
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.classList.add('show'),(delay||700)*i)) }
+</script>
+<script>
+const MM=v=>String(+(+v).toFixed(4)).replace('-','−');
+const X=v=>`<span class="xv">${MM(v)}</span>`,Y=v=>`<span class="yv">${MM(v)}</span>`,PX=v=>v<0?`(${X(v)})`:X(v),PM=v=>v<0?`(${MM(v)})`:MM(v);
+const pm=v=>v===0?'':(v<0?' − ':' + ')+MM(Math.abs(v));
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`,rt=s=>String(s).includes('class="frac"')?`<span class="rbig"><svg viewBox="0 0 20 60" preserveAspectRatio="none"><path d="M1,37 L6,33 L12,58 L19,2" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg><span class="rin">${s}</span></span>`:`<span class="rw">√<span class="rt">${s}</span></span>`;
+const co=a=>a===1?'':a===-1?'−':MM(a);
+const lines=a=>a.map(t=>`<div class="ln new">${t}</div>`).join('');
+// graph: every axis number and the origin 0, no boxes behind labels
+function plot(el,o){const W=o.W||610,H=o.H||520,p=26,{x0,x1,y0,y1}=o,xs=o.xs||1,ys=o.ys||1;
+ const sx=x=>p+(x-x0)/(x1-x0)*(W-2*p),sy=y=>H-p-(y-y0)/(y1-y0)*(H-2*p),fs=o.fs||20,ink=o.ink||'#333',gr=o.grid||'#e6e6f0';
+ let s=`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${ink}"/></marker><clipPath id="cp"><rect x="${p-14}" y="${p-14}" width="${W-2*p+28}" height="${H-2*p+28}"/></clipPath></defs>`;
+ if(o.bg)s+=`<rect width="${W}" height="${H}" fill="${o.bg}"/>`;
+ const xt=[],yt=[];for(let i=Math.ceil(x0/xs-1e-9);i*xs<=x1+1e-9;i++)xt.push(+(i*xs).toFixed(6));for(let i=Math.ceil(y0/ys-1e-9);i*ys<=y1+1e-9;i++)yt.push(+(i*ys).toFixed(6));
+ xt.forEach(x=>s+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${p-10}" y2="${H-p+10}" stroke="${gr}"/>`);yt.forEach(y=>s+=`<line x1="${p-10}" x2="${W-p+10}" y1="${sy(y)}" y2="${sy(y)}" stroke="${gr}"/>`);
+ s+=`<line x1="${p-14}" x2="${W-6}" y1="${sy(0)}" y2="${sy(0)}" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/><line x1="${sx(0)}" x2="${sx(0)}" y1="${H-p+14}" y2="6" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/>`;
+ xt.forEach(x=>{if(x)s+=`<text x="${sx(x)-(x<0?4:0)}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="middle" fill="${ink}">${MM(x)}</text>`});
+ yt.forEach(y=>{if(y)s+=`<text x="${sx(0)-7}" y="${sy(y)+fs*.33}" font-size="${fs}" text-anchor="end" fill="${ink}">${MM(y)}</text>`});
+ s+=`<text x="${sx(0)-7}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="end" fill="${ink}">0</text><text x="${W-16}" y="${sy(0)-10}" font-size="24" font-style="italic" fill="${ink}">x</text><text x="${sx(0)+12}" y="24" font-size="24" font-style="italic" fill="${ink}">y</text><g clip-path="url(#cp)">`;
+ const A=[];
+ (o.items||[]).forEach(t=>{const c=t.col||'#3C4090',da=t.dash?'stroke-dasharray="10 7"':'';
+  if(t.fn){const N=1400,a=t.from??(x0-(x1-x0)*.05),b=t.to??(x1+(x1-x0)*.05);let d='',pen=0,py=null;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=t.fn(x);
+    if(!isFinite(y)||(t.cut!==undefined&&py!==null&&(x-(b-a)/N-t.cut)*(x-t.cut)<=0)){pen=0;py=isFinite(y)?y:null;if(!isFinite(y))continue}
+    const yy=Math.max(-900,Math.min(H+900,sy(y)));d+=(pen?'L':'M')+sx(x).toFixed(1)+','+yy.toFixed(1);pen=1;py=y}
+   s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${t.w||4.5}" ${da}/>`}
+  if(t.v!==undefined)s+=`<line x1="${sx(t.v)}" x2="${sx(t.v)}" y1="0" y2="${H}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.h!==undefined)s+=`<line y1="${sy(t.h)}" y2="${sy(t.h)}" x1="0" x2="${W}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.seg)s+=`<line x1="${sx(t.seg[0][0])}" y1="${sy(t.seg[0][1])}" x2="${sx(t.seg[1][0])}" y2="${sy(t.seg[1][1])}" stroke="${c}" stroke-width="${t.w||4}" ${da}/>`;
+  if(t.raw)s+=t.raw(sx,sy);
+  if(t.pt)A.push(`<circle cx="${sx(t.pt[0])}" cy="${sy(t.pt[1])}" r="${t.r||8}" fill="${c}" ${t.id?`data-id="${t.id}" style="cursor:grab"`:''}/>`);
+  if(t.label){const q=t.at||t.pt;A.push(`<text x="${sx(q[0])+(t.dx??12)}" y="${sy(q[1])+(t.dy??-12)}" font-size="${t.fs||24}" font-weight="bold" fill="${c}" text-anchor="${t.anchor||'start'}">${t.label}</text>`)}
+ });
+ s+='</g>'+A.join('')+'</svg>';el.innerHTML=s;return {sx,sy,W,H,ix:X=>x0+(X-p)/(W-2*p)*(x1-x0),iy:Y=>y0+(H-p-Y)/(H-2*p)*(y1-y0)}}
+let raf=0;function tween(ms,f,done){cancelAnimationFrame(raf);const t0=performance.now();(function st(){let u=Math.min(1,(performance.now()-t0)/ms);f(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);if(u<1)raf=requestAnimationFrame(st);else if(done)done()})()}
+// question navigation: load(i) shows question i, reveal(i,k) shows click k and returns the number of clicks of question i
+let Qi=0,Qk=0,Qn=1,Qh={};
+function nav(h){Qh=h;Qn=h.n;Qi=0;$('#show').onclick=()=>{if(Qk<Qh.clicks(Qi)){Qk++;Qh.reveal(Qi,Qk)}navd()};$('#next').onclick=()=>goq((Qi+1)%Qn);goq(0)}
+function goq(i){cancelAnimationFrame(raf);Qi=i;Qk=0;Qh.load(i);navd()}
+function navd(){$('#dots').innerHTML=Qn>1?[...Array(Qn)].map((_,j)=>`<i class="${j==Qi?'on':j<Qi?'done':''}" data-j="${j}"></i>`).join(''):'';$$('#dots i').forEach(d=>d.onclick=()=>goq(+d.dataset.j));$('#show').disabled=Qk>=Qh.clicks(Qi);$('#next').style.display=Qn>1?'':'none';$('#next').textContent=Qi==Qn-1?'Start again':'Next ▶'}
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();$('#show').disabled?$('#next').click():$('#show').click()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();goq((Qi+Qn-1)%Qn)}});
+function tabs(fs){$$('.tabs .btn').forEach((b,i)=>b.onclick=()=>{$$('.tabs .btn').forEach((c,j)=>c.classList.toggle('ghost',i!=j));fs[i]()});fs[0]()}
+
+
+const NV='#3C4090',RD='#D7263D',BU='#1F6FC4',GN='#1d8a4e',OR='#F0A23B';
+const svg=(s,W=610,H=520)=>`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif">${s}</svg>`,G=s=>{$('#g').innerHTML=s};
+const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="28" font-weight="bold" fill="${NV}" text-anchor="middle" ${o}>${t}</text>`;
+const nr=(n,s)=>`<span class="ix">${n}</span>${rt(s)}`;
+const hd=(i,t,n)=>{$('#task').innerHTML=(i===null?'':`<span class="qn">${i+1}</span> `)+t;const e=$('#nt');if(e)e.innerHTML=n||''};
+const put=(a,k,e='#w')=>{$(e).innerHTML=a.slice(0,k).map((t,j)=>`<div class="ln${j==k-1?' new':''}">${t}</div>`).join('')};
+function QA(Z,dr){nav({n:Z.length,clicks:i=>Z[i].s.length,load(i){hd(i,Z[i].t,Z[i].n);put([],0);dr(i,0)},reveal(i,k){put(Z[i].s,k);dr(i,k)}})}
+function DU(Z){nav({n:Z.length,clicks:i=>Math.max(Z[i].a.length,Z[i].b.length)+(Z[i].c?1:0),load(i){const z=Z[i];hd(i,z.t);$('#qa').innerHTML=z.A;$('#qb').innerHTML=z.B;put([],0,'#wa');put([],0,'#wb');put([],0)},reveal(i,k){const z=Z[i],m=Math.max(z.a.length,z.b.length);put(z.a,Math.min(k,z.a.length),'#wa');put(z.b,Math.min(k,z.b.length),'#wb');put([z.c],k>m?1:0)}})}
+// cards that turn over: F=[[front,back]...]
+let cdT=0;function flip(F,cols,task,sec){let left=sec;clearInterval(cdT);const open=new Set();
+ const dr=()=>{$('#B').className='fl';$('#B').style.gridTemplateColumns=`repeat(${cols},1fr)`;$('#B').innerHTML=F.map((f,j)=>`<button class="cell${open.has(j)?' ok2':''}" data-j="${j}"><span>${f[0]}</span>${open.has(j)?`<span>=</span><span class="ok">${f[1]}</span>`:''}</button>`).join('');$$('#B .cell').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;open.has(j)?open.delete(j):open.add(j);dr()})};
+ nav({n:1,clicks:()=>F.length,load(){open.clear();hd(null,task);dr()},reveal(i,k){open.add([...F.keys()].find(j=>!open.has(j))??0);dr()}});
+ const c=$('#cd');c.textContent=`Start ${sec} seconds`;c.onclick=()=>{clearInterval(cdT);left=sec;c.textContent=left+' s';cdT=setInterval(()=>{left--;c.textContent=left>0?left+' s':'Boards up!';if(left<=0)clearInterval(cdT)},1000)}}
+
+const f=fr,mx=(n,a,b)=>n+fr(a,b),s2=t=>t+'<sup>2</sup>',s3=t=>t+'<sup>3</sup>';
+const RR=t=>`<b class="ok">Right. ✓</b> ${t}`,WW=t=>`<b class="no">Wrong. ✗</b> ${t}`,T_=t=>`<b class="ok">True.</b> ${t}`,F_=t=>`<b class="no">False.</b> ${t}`;
+const SM='style="font-size:26px"',ST='style="text-anchor:start"';
+// number line from a to b; J=[[from,to,colour,label]], D=dots
+const NL=(a,b,J=[],D=[],o={})=>{const st=o.st||1,y=o.y||300,u=530/(b-a),X=v=>40+(v-a)*u,sh=v=>(+v.toFixed(2)+'').replace('-','−');let s=`<line x1="12" x2="598" y1="${y}" y2="${y}" stroke="${NV}" stroke-width="4"/>`;
+ for(let i=0;i<=Math.round((b-a)/st);i++){const v=a+i*st;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y-10}" y2="${y+10}" stroke="${NV}" stroke-width="3"/>`;if(!o.ev||Math.round(v)%o.ev==0)s+=tx(X(v),y+46,sh(v),SM+(Math.abs(v)<1e-9?` fill-opacity="1"`:''))}
+ J.forEach(([p,q,c,l],i)=>{const h=Math.min(110,34+Math.abs(q-p)*u*.45),m=(X(p)+X(q))/2,d=q>p?1:-1,yy=y-12;s+=`<path d="M${X(p)},${yy} Q${m},${yy-2*h} ${X(q)},${yy}" fill="none" stroke="${c||RD}" stroke-width="4"/><path d="M${X(q)},${yy} l${-13*d},-9 l${4*d},-9 z" fill="${c||RD}" stroke="${c||RD}" stroke-width="3"/>`;if(l)s+=tx(m,yy-h-14,l,`style="fill:${c||RD};font-size:28px"`)});
+ D.forEach(([v,c])=>s+=`<circle cx="${X(v)}" cy="${y}" r="11" fill="${c||GN}"/>`);return s+(o.t?tx(305,440,o.t):'')};
+const $H=$('#HH');const M=TPL=>{$H.innerHTML=TPL};
+
+const TPS=`<div class="stage"><div class="left"><div class="card"><div id="task"></div><div id="nt" class="w"></div></div><div class="card" id="cs"><div class="w" id="w"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div></div><div id="g"></div></div>`,TPD=`<div class="card"><div id="task"></div></div><div class="duo"><div class="card"><div class="ph">Partner A</div><div class="big" id="qa"></div><div class="w" id="wa"></div></div><div class="card"><div class="ph">Partner B</div><div class="big" id="qb"></div><div class="w" id="wb"></div></div></div><div class="card" id="cs" style="display:none"><div class="w" id="w"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div>`,PU='#7A4FC0',OG='#C96F0A',TPW=`<div class="card"><div id="task"></div><div id="nt" class="w"></div></div><div class="card" id="cs"><div id="B"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div>`;
+const sb=(v,n)=>`∠${v}<sub>${n}</sub>`,RS=t=>` <span class="rs">(${t})</span>`,RAD=Math.PI/180,FL='#FFF6CF';
+// geometry in screen units, angles in degrees, y up
+const at=(p,d,r)=>[p[0]+r*Math.cos(d*RAD),p[1]-r*Math.sin(d*RAD)],dr_=(p,q)=>Math.atan2(p[1]-q[1],q[0]-p[0])/RAD,ds=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),mi=(p,q,t=.5)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+const tri=(A,B,a,b)=>{const c=180-a-b,w=ds(A,B);return at(A,dr_(A,B)+a,w*Math.sin(b*RAD)/Math.sin(c*RAD))};
+const LN=(p,q,c=NV,w=4,d='')=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const PG=(L,f=FL,w=4)=>`<polygon points="${L.map(p=>p.join()).join(' ')}" fill="${f}" stroke="${NV}" stroke-width="${w}" stroke-linejoin="round"/>`;
+let FS=1;const TT=(p,t,c=NV,z=28,x='')=>(z*=FS,`<text x="${p[0]}" y="${p[1]+z*.33}" font-size="${z}" font-weight="bold" fill="${c}" text-anchor="middle" ${x}>${t}</text>`);
+const VX=(o,off={})=>{const K=Object.keys(o),c=K.reduce((s,k)=>[s[0]+o[k][0]/K.length,s[1]+o[k][1]/K.length],[0,0]);return K.map(k=>{const d=off[k]?[o[k][0]+off[k][0],o[k][1]+off[k][1]]:at(o[k],dr_(c,o[k]),FS>1?40:27);return TT(d,k,NV,30,'font-style="italic"')}).join('')};
+// wedge at v from direction a, size e
+const WD=(v,a,e,r,c,op=.45)=>{const p=at(v,a,r),q=at(v,a+e,r);return `<path d="M${v} L${p} A${r},${r} 0 ${e>180?1:0} 0 ${q} z" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-width="3"/>`};
+// angle p-v-q with label
+const AN=(v,p,q,t,c=OG,o={})=>{let a=dr_(v,p),e=((dr_(v,q)-a)%360+360)%360;if(e>180&&!o.big){a=dr_(v,q);e=360-e}const r=o.r||40,D=o.d||Math.max(r+(String(t).length>3?32:24),Math.min(120,(String(t).length*7+9)/Math.sin(Math.min(90,e/2)*RAD)));return (o.no?'':WD(v,a,e,r,c,o.op))+(t?TT(at(v,a+e/2,D*(FS>1?1.28:1)),t,o.tc||c,o.z||28):'')};
+const NM=(v,p,q,t,d=30)=>AN(v,p,q,t,NV,{no:1,z:FS>1?28:24,d});
+const RA=(v,p,q,s=22)=>{const a=at(v,dr_(v,p),s),b=at(v,dr_(v,q),s);return `<path d="M${a} L${a[0]+b[0]-v[0]},${a[1]+b[1]-v[1]} L${b}" fill="none" stroke="${NV}" stroke-width="3"/>`};
+const TK=(p,q,n=1,c=RD)=>{const m=mi(p,q),d=dr_(p,q);let s='';for(let i=0;i<n;i++){const u=at(m,d,(i-(n-1)/2)*10);s+=LN(at(u,d+90,12),at(u,d-90,12),c,4)}return s};
+const PA=(p,q,n=1,t=.5,c=NV)=>{const d=dr_(p,q);let s='';for(let i=0;i<n;i++){const u=at(mi(p,q,t),d,i*14);s+=LN(u,at(u,d+150,18),c,4)+LN(u,at(u,d-150,18),c,4)}return s};
+const HD=(p,id)=>`<circle cx="${p[0]}" cy="${p[1]}" r="26" fill="${PU}" fill-opacity=".18" data-d="${id}" style="cursor:grab"/><circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${PU}" pointer-events="none"/>`;
+const xy=e=>{const r=$('#g svg').getBoundingClientRect(),s=Math.min(r.width/610,r.height/520);return [(e.clientX-r.left-(r.width-610*s)/2)/s,(e.clientY-r.top-(r.height-520*s)/2)/s]};
+const DRG=f=>{$('#g').onpointerdown=e=>{const id=e.target.dataset&&e.target.dataset.d;if(!id)return;e.preventDefault();const mo=z=>f(id,xy(z)),up=()=>{removeEventListener('pointermove',mo);removeEventListener('pointerup',up)};addEventListener('pointermove',mo);addEventListener('pointerup',up)}};
+const RUN=Z=>()=>{M(TPS);QA(Z,(i,k)=>{cancelAnimationFrame(raf);const h=Z[i].g(k);if(typeof h=='string')G(svg(h))})};
+const PAR=R=>()=>{M(TPD);DU(R.map(r=>({t:r[4],A:r[0],a:r[1],B:r[2],b:r[3]})))};
+const SLD=(lab,a,b)=>$('#cs').insertAdjacentHTML('beforebegin',`<div class="card" style="flex:none"><div class="sl"><span id="xl">${lab}</span><input type="range" id="sx" min="${a}" max="${b}" step="1"></div></div>`);
+const ANS=Q=>()=>{M(TPW);const dr=(i,k)=>{$('#B').innerHTML=Q[i][1].slice(0,k).map((l,j)=>`<div class="gl${j==k-1?' new':''}">${l}</div>`).join('')};nav({n:Q.length,clicks:i=>Q[i][1].length,load(i){hd(null,Q[i][0],Q[i][2]||'');dr(i,0)},reveal:dr})};
+// two lines l and m and a transversal; P,Q = points of intersection; t = direction lines, u = direction transversal, tm = direction of m
+const TWO=(o={})=>{const t=o.t??-12,tm=o.tm??t,u=o.u??76,P=o.P||[300,165],Q=at(P,u+180,o.h||175);const e=(X,d,r)=>at(X,d,r);let s=LN(e(P,t,250),e(P,t+180,250))+LN(e(Q,tm,250),e(Q,tm+180,250))+LN(e(P,u,130),e(Q,u+180,115),OG);if(tm==t)s+=PA(P,e(P,t,250),1,.72)+PA(Q,e(Q,t,250),1,.72);s+=TT(at(e(P,t,250),t-90,26),'l',NV,30,'font-style="italic"')+TT(at(e(Q,tm,250),tm-90,26),'m',NV,30,'font-style="italic"');return {s,P,Q,t,tm,u}};
+// the four angles at X: 1 top left, 2 bottom left, 3 bottom right, 4 top right (as in the examples)
+const Q4=(t,u)=>({1:[u,t+180-u],2:[t+180,u-t],3:[u+180,t+180-u],4:[t,u-t]});
+const W4=(X,t,u,n,c,r=44)=>{const [a,e]=Q4(t,u)[n];return WD(X,a,e,r,c)};
+const N4=(X,t,u,d=30)=>[1,2,3,4].map(n=>{const [a,e]=Q4(t,u)[n];return TT(at(X,a+e/2,d),n,NV,24)}).join('');
+
+const QX=(Z,n=3)=>()=>{M(TPS);nav({n:Z.length,clicks:i=>Z[i].s.length,load(i){cancelAnimationFrame(raf);hd(Z.length>1?i:null,Z[i].t,Z[i].n||'');put([],0);const h=Z[i].g(0);if(typeof h=='string')G(svg(h))},reveal(i,k){cancelAnimationFrame(raf);const b=Z[i].s.slice(Math.max(0,k-(Z[i].m||n)),k);put(b,b.length);const h=Z[i].g(k);if(typeof h=='string')G(svg(h))}})};
+const NW='#fff',MT=(L,k)=>L.map(t=>t),f2=v=>String(Math.round(v*100)/100);
+// triangle from its sides: P, direction, |PQ|, |PR|, |QR|, scale, m = -1 for a reflection
+const S3=(P,d,a,b,c,z,m=1)=>{const w=Math.acos((a*a+b*b-c*c)/(2*a*b))/RAD;return [P,at(P,d,a*z),at(P,d+m*w,b*z)]};
+const CE=L=>[L.reduce((s,p)=>s+p[0],0)/L.length,L.reduce((s,p)=>s+p[1],0)/L.length];
+// labels outside the sides of a polygon; L = points, T = text for every side (p0p1, p1p2, ..), C = colours
+const SL=(L,T,C=[],d=26,z=28)=>{const c=CE(L);return T.map((t,i)=>{if(t===''||t==null)return '';const p=L[i],q=L[(i+1)%L.length],m=mi(p,q),n=dr_(p,q)+90,u=at(m,n,1),s=ds(u,c)>ds(m,c)?1:-1,w=Math.abs(Math.cos(n*RAD))*String(t).length*5;return TT(at(m,n,s*(d+w)),t,C[i]||NV,z)}).join('')};
+const VN=(L,N,d=24)=>{const c=CE(L);return L.map((p,i)=>TT(at(p,dr_(c,p),d),N[i],NV,28,'font-style="italic"')).join('')};
+const HS=(p,q,c)=>LN(p,q,c,9);
+const AG=(L,i,t,c,o)=>AN(L[i],L[(i+1)%L.length],L[(i+L.length-1)%L.length],t,c,o);
+// ratio table: R=[[head,cell,..],[..]], C={'r,c':colour}, f = factor next to the arrow
+const RTB=(y,R,f,C={},z)=>{const n=R[0].length-1,x0=f?92:20,hw=n>3?84:100,w=(600-x0-hw)/n,h=50;z=z||(n>3?24:26);let s='';R.forEach((r,i)=>r.forEach((t,j)=>{const X0=j?x0+hw+(j-1)*w:x0,W=j?w:hw,Y=y+i*h;s+=`<rect x="${X0}" y="${Y}" width="${W}" height="${h}" fill="${j?'#fff':'#eceaf7'}" stroke="#9a9cc0" stroke-width="2"/>`+TT([X0+W/2,Y+h/2],t,C[i+','+j]||NV,z)}));
+ if(f)s+=`<path d="M${x0-6},${y+h*.5} Q${x0-34},${y+h} ${x0-10},${y+h*1.5}" fill="none" stroke="${OG}" stroke-width="4"/><path d="M${x0-4},${y+h*1.5+4} l-17,-2 l9,-13 z" fill="${OG}"/>`+TT([x0-58,y+h],f,OG,26);return s};
+const BIG=(L,y=440,z=36,c=GN)=>TT([305,y],L,c,z);
+
+const cu=v=>`${v}<sup>3</sup>`,sq=v=>`${v}<sup>2</sup>`;
+const T1=()=>{M(TPS);SLD('k',1,4);let v=4,k=0,m=0;const a=46,X=(x,y,z,ox,oy)=>[ox+(x-y)*a*.866,oy+(x+y)*a*.5-z*a*1.12],bk=(x,y,z,ox,oy,c=1)=>[[[[0,0,1],[1,0,1],[1,1,1],[0,1,1]],'#F8E3C4'],[[[0,1,0],[1,1,0],[1,1,1],[0,1,1]],'#E8B878'],[[[1,0,0],[1,1,0],[1,1,1],[1,0,1]],'#D59A52']].map(([p,f])=>`<polygon points="${p.map(q=>X(x+q[0]*c,y+q[1]*c,z+q[2]*c,ox,oy).join()).join(' ')}" fill="${f}" stroke="${NV}" stroke-width="2.5" stroke-linejoin="round"/>`).join('');
+ const dr=()=>{$('#sx').value=v;$('#xl').innerHTML='<i>k</i> = '+v;const n=v**3,N=Math.floor(n*m+.001);let s=bk(0,0,0,75,430),i=0;if(k)for(let z=0;z<v;z++)for(let x=0;x<v;x++)for(let y=0;y<v;y++)if(i++<N)s+=bk(x,y,z,420,475-v*a);if(!k)s+=bk(0,0,0,420,475-v*a,v);
+  s+=TT([165,415],'× '+v,OG,32)+LN([125,440],[205,440],OG,4)+PA([125,440],[210,440],1,.98,OG);if(k>1)s+=TT([135,60],`${v} · ${v} · ${v} = ${n}`,GN,38)+TT([135,104],'times as large',GN,28);if(k>2&&v>1)s+=TT([135,175],'and back:',BU,28)+TT([135,213],`${n} times as small`,BU,26);G(svg(s))};
+ $('#sx').oninput=e=>{if(!k)return dr();cancelAnimationFrame(raf);m=1;v=+e.target.value;dr()};
+ nav({n:1,clicks:()=>4,load(){v=4;k=0;m=0;hd(null,'The length, the width and the height become 4 times as large. How many small cuboids fit in the large one?','Write your guess on your whiteboard.');put([],0);dr()},reveal(i,j){k=j;v=4;const S=['4 layers of 4 · 4 cuboids.','The volume becomes 4 · 4 · 4 = <b>64 times as large</b>.',`The other way: ${fr(1,4)} · ${fr(1,4)} · ${fr(1,4)} = ${fr(1,64)}. The volume becomes 64 times as small.`,`If the scale factor is <i>k</i>, all volumes become <b>${cu('<i>k</i>')} times as large</b>.`];const b=S.slice(j>3?3:Math.max(0,j-2),j);put(b,b.length);cancelAnimationFrame(raf);if(j==1)tween(2200,x=>{m=x;dr()});else{m=1;dr()}}})};
+const GF=(x,y,w)=>{const h=w*.85;return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="#D7263D" stroke="${NV}" stroke-width="4"/><rect x="${x-w*.06}" y="${y-h-w*.22}" width="${w*1.12}" height="${w*.24}" fill="#B81C31" stroke="${NV}" stroke-width="4"/><rect x="${x+w*.42}" y="${y-h-w*.22}" width="${w*.16}" height="${h+w*.22}" fill="#fff" stroke="${NV}" stroke-width="2"/><ellipse cx="${x+w*.33}" cy="${y-h-w*.32}" rx="${w*.18}" ry="${w*.1}" fill="#fff" stroke="${NV}" stroke-width="3" transform="rotate(18 ${x+w*.33} ${y-h-w*.32})"/><ellipse cx="${x+w*.67}" cy="${y-h-w*.32}" rx="${w*.18}" ry="${w*.1}" fill="#fff" stroke="${NV}" stroke-width="3" transform="rotate(-18 ${x+w*.67} ${y-h-w*.32})"/>`};
+const G1=[{t:'A shop sells two similar gift boxes. What is the volume of the large gift box?',n:'Round your answer to one decimal place.',s:[`The volume becomes ${cu('1.6')} = 1.6 · 1.6 · 1.6 = 4.096 times as large.`,'volume of the large gift box = 0.7 · 4.096','volume of the large gift box ≈ <b>2.9 dm³</b>'],g:k=>GF(70,350,125)+GF(350,350,200)+TT([132,392],'0.7 dm³',NV,32)+TT([450,392],k>2?'2.9 dm³':'?',k>2?GN:NV,34)+TT([265,392],'× 1.6',OG,32)+LN([220,425],[320,425],OG,4)+PA([220,425],[326,425],1,.98,OG)}];
+const TB3=(L,k,K)=>{const x=[40,220,400],w=[180,180,170],R=[['','factor','with k'],...L];let s='';R.forEach((r,i)=>r.forEach((t,j)=>{const y=70+i*76,on=!i||!j||k>=K[i-1];s+=`<rect x="${x[j]}" y="${y}" width="${w[j]}" height="76" fill="${i&&j?'#fff':'#eceaf7'}" stroke="#9a9cc0" stroke-width="2"/>`+TT([x[j]+w[j]/2,y+38],on?t:'?',i&&j==1&&on?GN:NV,j==2&&i?26:32)}));return s};
+const BX=(a,b,f,k,K)=>TT([175,130],'original',NV,28)+TT([485,130],'enlargement',NV,28)+`<rect x="85" y="180" width="180" height="96" rx="12" fill="#FFF6CF" stroke="${NV}" stroke-width="4"/><rect x="395" y="180" width="180" height="96" rx="12" fill="#C9D6F2" stroke="${NV}" stroke-width="4"/>`+TT([175,228],a,NV,34)+TT([485,228],k>=K?b:'?',k>=K?GN:NV,34)+LN([274,236],[380,236],OG,4)+PA([274,236],[386,236],1,.98,OG)+TT([330,206],k>=K?f:'?',OG,26);
+const W=[{t:'The scale factor is 3. What are the factors for the length, the area and the volume?',n:'Write three numbers on your whiteboard.',s:['Lengths become <b>3</b> times as large.',`Areas become ${sq(3)} = <b>9</b> times as large.`,`Volumes become ${cu(3)} = <b>27</b> times as large.`],g:k=>TB3([['length','× 3','k'],['area','× 9','k · k'],['volume','× 27','k · k · k']],k,[1,2,3])},
+{t:'A cuboid is enlarged by a scale factor of 2. Its volume is 5 cm³. What is the volume of the enlargement?',s:[`The volume becomes ${cu(2)} = 8 times as large.`,'5 · 8 = <b>40 cm³</b>'],g:k=>BX('5 cm³','40 cm³','× 8',k,2)},
+{t:'The scale factor is 10. The volume is 4 cm³. What is the volume of the enlargement?',s:[`The volume becomes ${cu(10)} = 1000 times as large.`,'4 · 1000 = <b>4000 cm³</b>'],g:k=>BX('4 cm³','4000 cm³','× 1000',k,2)},
+{t:'The scale factor is 0.5. The volume is 80 cm³. What is the volume of the enlargement?',s:[`The volume becomes ${cu('0.5')} = 0.125 times as large.`,'80 · 0.125 = <b>10 cm³</b>. It is 8 times as small.'],g:k=>BX('80 cm³','10 cm³','× 0.125',k,2)},
+{t:'The height of a solid becomes 5 times as large. The surface area is 2 cm². What is the new surface area?',n:'Is it a length, an area or a volume?',s:[`It is an area, so it becomes ${sq(5)} = 25 times as large.`,'2 · 25 = <b>50 cm²</b>'],g:k=>BX('2 cm²','50 cm²','× 25',k,2)},
+{t:'The volume becomes 8 times as large. What is the scale factor?',n:'And what happens to the area?',s:[`${cu('<i>k</i>')} = 8 and 2 · 2 · 2 = 8, so the scale factor is <b>2</b>.`,`The area becomes ${sq(2)} = <b>4</b> times as large.`],g:k=>TB3([['length','× 2','k'],['area','× 4','k · k'],['volume','× 8','k · k · k']],k,[1,2,0])}];
+tabs([T1,QX(G1),QX(W)]);
+</script>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
+</script></body></html>
