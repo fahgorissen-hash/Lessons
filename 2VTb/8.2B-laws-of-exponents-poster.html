@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><title>A poster about the laws of exponents</title><style>:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:24px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:24px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.stage{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;flex:1;min-height:0}
+#gwrap{background:#fff;border:2px solid var(--line);border-radius:18px;display:flex;flex-direction:column;padding:8px 12px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:24px;font-weight:700;min-height:34px}
+#graph{flex:1;min-height:0;display:flex}
+#msg{font-size:28px}
+#graph svg{width:100%;height:100%}
+.chain{font-size:28px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;min-height:60px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px}
+.chain .arr small{font-size:24px;font-weight:700;color:var(--navy)}
+.chain .arr span{font-size:38px;color:var(--navy)}
+.chain .g{color:#E39B12;font-weight:700}.chain .h{color:var(--navy);font-weight:700}.chain .f{color:#7d7f99}
+.mach{display:flex;gap:12px;align-items:stretch}
+.tcard{flex:1;border-radius:16px;border:3px solid var(--navy);background:#fff;padding:8px 14px;font-size:24px;display:flex;flex-direction:column;gap:4px;transition:transform .5s}
+.tcard b{font-size:24px;color:var(--muted)}
+.tcard .lbl{font-size:24px;font-weight:700}
+.tcard input[type=range]{width:100%;accent-color:var(--navy)}
+.swap{align-self:center;font-size:30px;padding:10px 16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2px solid var(--navy);color:var(--ink)}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0}
+.left .card{padding:10px 16px}
+.ok{color:var(--green);font-weight:800}
+.steps{font-size:26px}
+#chain:empty{display:none}
+.tcard{display:block!important}
+.tcard b{display:inline}
+.tcard b::after{content:' · '}
+.tcard .lbl{display:inline}
+.tcard input[type=range]{display:block;margin-top:6px}
+.steps .show{line-height:1.2}
+.hbtn.tb{padding:6px 12px;min-width:40px}
+</style><style>
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+header.top{min-height:56px;padding:6px 26px;flex:none}
+main{padding:10px 26px 6px;gap:10px;min-height:0}
+.say{margin-bottom:10px;flex:none}.say b{font-size:24px}.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.stage{grid-template-columns:minmax(0,1fr) 610px;gap:20px}
+.left{gap:10px}.left .card,.card{padding:10px 18px}
+#task{font-size:26px;font-weight:700;line-height:1.25}
+#g{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:0;position:relative}
+#g svg{width:100%;height:100%;display:block}
+.w{font-size:26px;line-height:1.35}.w div.ln{padding:2px 0}
+.w.steps div{opacity:1;transform:none}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}.rbig{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px}.rbig svg{width:18px;flex:none}.rin{border-top:2px solid currentColor;padding:3px 3px 1px}.rw{white-space:nowrap}
+.rt{border-top:2px solid currentColor;padding-top:1px}
+.bar2{display:flex;gap:12px;align-items:center;margin-top:auto}
+.bar2 .btn{padding:8px 20px;white-space:nowrap;flex:none}.bar2 .dots{flex:none}#msg{white-space:nowrap}
+.sl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;font-size:28px;font-weight:700}
+.sl input{width:100%;height:34px;accent-color:var(--navy)}
+.ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+.chain{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 8px;min-height:0;font-size:28px;font-weight:700;padding-top:6px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.chain .arr small{font-size:24px}.chain .arr span{font-size:34px;line-height:.8}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.new{animation:pop .4s}
+
+.frac>span:last-child{padding-top:4px}.frac>span:first-child{padding:3px 4px 0}.qn{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:0 11px;margin-right:8px}
+sup{font-size:24px;line-height:0;vertical-align:.45em}.ix{font-size:24px;line-height:0;vertical-align:.55em;margin-right:-5px}
+.left .card,.card{font-size:28px}#cs{flex:1;min-height:0}#task{font-size:28px}.w{font-size:28px;line-height:1.5}.w .frac{font-size:26px}
+.stage{flex:1;min-height:0}.big{font-size:38px;font-weight:700;line-height:1.5;color:var(--navy)}.ph{font-weight:800;color:var(--navy);font-size:26px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+main{display:flex;flex-direction:column}
+.duo+#cs{flex:none;min-height:60px}
+.cell{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid #c9cbe6;border-radius:12px;cursor:pointer;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.cell.ok2{border-color:#1d8a4e;background:#e9f6ee}.cell.bad{border-color:#D7263D;background:#fdecee}.cell.on{border-color:var(--navy);border-width:4px}
+.st{border:2px solid #c9cbe6;background:#fff;border-radius:10px;padding:8px 16px;margin-bottom:8px;cursor:pointer;font-size:30px;line-height:1.3;color:var(--navy);font-weight:700}
+.st.ok2{border-color:#1d8a4e;background:#e9f6ee;cursor:default}.st.bad{border-color:#D7263D;background:#fdecee}
+.fl .cell{flex-direction:row;gap:12px;white-space:nowrap}
+.duo .w{font-size:32px}.duo .w .frac{font-size:30px}.duo .big{font-size:42px}.rp{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:700;color:var(--navy);white-space:nowrap}.rp .frac{font-size:30px}
+.q6{font-size:40px;font-weight:700;color:var(--navy)}.q6 .frac{font-size:30px}.duo .big{font-size:36px;line-height:1.35}.duo .w{font-size:32px}
+#B{display:flex;flex-direction:column;justify-content:space-evenly;height:100%;padding:0 20px}.gl{font-weight:700;color:var(--navy);white-space:nowrap;line-height:1.3}.gl .n{display:inline-block;width:52px;color:#B8690A}
+.gp{display:inline-block;min-width:54px;text-align:center;border:3px solid #E0B400;background:#FFD21F;color:transparent;border-radius:9px;padding:0 9px;line-height:1.15}.gp *{color:transparent!important}.gp.op{background:#FFF8DC;color:#1d8a4e}.gp.op *{color:inherit!important}
+.tms{display:flex;gap:10px;flex-wrap:wrap}.tm{font:inherit;font-size:34px;font-weight:700;border:3px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);padding:4px 16px;cursor:pointer}.tm.off{opacity:.18}
+.sl{grid-template-columns:110px 1fr}#B:has(.gl .frac .gp){display:grid;grid-template-columns:1fr 1fr;align-content:space-evenly}.gl .frac .gp{line-height:1.05}.gl .frac:has(sup .gp)>span{padding-top:11px}.gl .frac sup{vertical-align:9px}.gl sup .gp{min-width:36px;padding:0 5px}.rp sup,.gl sup,.q6 sup{line-height:0}.rp .frac,.gl .frac{font-size:.8em}#task .frac{font-size:26px}.seq{display:grid;grid-template-columns:auto auto 90px;gap:0 14px;align-items:center;justify-content:center;align-content:center;height:100%;font-weight:700;font-size:34px;color:var(--navy)}.seq .frac{font-size:25px;line-height:1}.seq .gp{padding:0 9px;line-height:1.02;border-width:2px}.seq div{height:55px;display:flex;align-items:center}.seq div:nth-last-child(-n+6){height:70px}.seq .h{visibility:hidden}.tp{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:100%;padding:6px}.tp button{font:inherit;font-size:28px;font-weight:700;border:3px solid var(--navy);border-radius:12px;background:#fff;color:var(--navy);cursor:pointer;text-align:left;padding:4px 18px}.tp button.on{background:#D9F0DF;border-color:#1d8a4e}.lst{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);grid-auto-flow:column;gap:6px 30px;align-items:center;height:100%;font-size:32px;font-weight:700;color:var(--navy)}.lst .n{color:#B8690A;margin-right:14px}.lst .frac{font-size:26px}.gl{white-space:normal}</style></head><body><header class="top"><h1>A poster about the laws of exponents</h1><span class="cls">2VTb · 8.2 B</span>
+<div class="timer" data-min="10"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">10:00</span></div><button class="hbtn tb" data-d="-1" title="One minute less">−</button><button class="hbtn tb" data-d="1" title="One minute more">+</button><button class="hbtn tb" data-d="0" title="Reset">R</button>
+<button class="hbtn" data-fs>⛶ Full screen</button></header>
+<main><div class="tabs row"><button class="btn">1 · The seven rules</button><button class="btn ghost">2 · Make the poster</button><button class="btn ghost">3 · Advanced examples</button></div><div id="HH" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px"></div></main><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“This rule shows that ___ .” · “First, we rewrite ___ , then we ___ .” · “Be careful: ___ .”<br>“This is tricky, because ___ .” · “So the final answer becomes ___ .”</span></div>
+<script>// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector('.t'), arc=el.querySelector('circle.a');
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle('done',left<=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left<=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener('click',e=>{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();left=total;run=false;draw()});
+  el.title='Click: start / pause.';
+  document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(!d){left=total=(+el.dataset.min||10)*60;run=false;}else{left=Math.max(0,left+60*d);total=Math.max(total,left);}draw();});
+  draw();
+})();
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.classList.add('show'),(delay||700)*i)) }
+</script>
+<script>
+const MM=v=>String(+(+v).toFixed(4)).replace('-','−');
+const X=v=>`<span class="xv">${MM(v)}</span>`,Y=v=>`<span class="yv">${MM(v)}</span>`,PX=v=>v<0?`(${X(v)})`:X(v),PM=v=>v<0?`(${MM(v)})`:MM(v);
+const pm=v=>v===0?'':(v<0?' − ':' + ')+MM(Math.abs(v));
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`,rt=s=>String(s).includes('class="frac"')?`<span class="rbig"><svg viewBox="0 0 20 60" preserveAspectRatio="none"><path d="M1,37 L6,33 L12,58 L19,2" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg><span class="rin">${s}</span></span>`:`<span class="rw">√<span class="rt">${s}</span></span>`;
+const co=a=>a===1?'':a===-1?'−':MM(a);
+const lines=a=>a.map(t=>`<div class="ln new">${t}</div>`).join('');
+// graph: every axis number and the origin 0, no boxes behind labels
+function plot(el,o){const W=o.W||610,H=o.H||520,p=26,{x0,x1,y0,y1}=o,xs=o.xs||1,ys=o.ys||1;
+ const sx=x=>p+(x-x0)/(x1-x0)*(W-2*p),sy=y=>H-p-(y-y0)/(y1-y0)*(H-2*p),fs=o.fs||20,ink=o.ink||'#333',gr=o.grid||'#e6e6f0';
+ let s=`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${ink}"/></marker><clipPath id="cp"><rect x="${p-14}" y="${p-14}" width="${W-2*p+28}" height="${H-2*p+28}"/></clipPath></defs>`;
+ if(o.bg)s+=`<rect width="${W}" height="${H}" fill="${o.bg}"/>`;
+ const xt=[],yt=[];for(let i=Math.ceil(x0/xs-1e-9);i*xs<=x1+1e-9;i++)xt.push(+(i*xs).toFixed(6));for(let i=Math.ceil(y0/ys-1e-9);i*ys<=y1+1e-9;i++)yt.push(+(i*ys).toFixed(6));
+ xt.forEach(x=>s+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${p-10}" y2="${H-p+10}" stroke="${gr}"/>`);yt.forEach(y=>s+=`<line x1="${p-10}" x2="${W-p+10}" y1="${sy(y)}" y2="${sy(y)}" stroke="${gr}"/>`);
+ s+=`<line x1="${p-14}" x2="${W-6}" y1="${sy(0)}" y2="${sy(0)}" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/><line x1="${sx(0)}" x2="${sx(0)}" y1="${H-p+14}" y2="6" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/>`;
+ xt.forEach(x=>{if(x)s+=`<text x="${sx(x)-(x<0?4:0)}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="middle" fill="${ink}">${MM(x)}</text>`});
+ yt.forEach(y=>{if(y)s+=`<text x="${sx(0)-7}" y="${sy(y)+fs*.33}" font-size="${fs}" text-anchor="end" fill="${ink}">${MM(y)}</text>`});
+ s+=`<text x="${sx(0)-7}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="end" fill="${ink}">0</text><text x="${W-16}" y="${sy(0)-10}" font-size="24" font-style="italic" fill="${ink}">x</text><text x="${sx(0)+12}" y="24" font-size="24" font-style="italic" fill="${ink}">y</text><g clip-path="url(#cp)">`;
+ const A=[];
+ (o.items||[]).forEach(t=>{const c=t.col||'#3C4090',da=t.dash?'stroke-dasharray="10 7"':'';
+  if(t.fn){const N=1400,a=t.from??(x0-(x1-x0)*.05),b=t.to??(x1+(x1-x0)*.05);let d='',pen=0,py=null;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=t.fn(x);
+    if(!isFinite(y)||(t.cut!==undefined&&py!==null&&(x-(b-a)/N-t.cut)*(x-t.cut)<=0)){pen=0;py=isFinite(y)?y:null;if(!isFinite(y))continue}
+    const yy=Math.max(-900,Math.min(H+900,sy(y)));d+=(pen?'L':'M')+sx(x).toFixed(1)+','+yy.toFixed(1);pen=1;py=y}
+   s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${t.w||4.5}" ${da}/>`}
+  if(t.v!==undefined)s+=`<line x1="${sx(t.v)}" x2="${sx(t.v)}" y1="0" y2="${H}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.h!==undefined)s+=`<line y1="${sy(t.h)}" y2="${sy(t.h)}" x1="0" x2="${W}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.seg)s+=`<line x1="${sx(t.seg[0][0])}" y1="${sy(t.seg[0][1])}" x2="${sx(t.seg[1][0])}" y2="${sy(t.seg[1][1])}" stroke="${c}" stroke-width="${t.w||4}" ${da}/>`;
+  if(t.raw)s+=t.raw(sx,sy);
+  if(t.pt)A.push(`<circle cx="${sx(t.pt[0])}" cy="${sy(t.pt[1])}" r="${t.r||8}" fill="${c}" ${t.id?`data-id="${t.id}" style="cursor:grab"`:''}/>`);
+  if(t.label){const q=t.at||t.pt;A.push(`<text x="${sx(q[0])+(t.dx??12)}" y="${sy(q[1])+(t.dy??-12)}" font-size="${t.fs||24}" font-weight="bold" fill="${c}" text-anchor="${t.anchor||'start'}">${t.label}</text>`)}
+ });
+ s+='</g>'+A.join('')+'</svg>';el.innerHTML=s;return {sx,sy,W,H,ix:X=>x0+(X-p)/(W-2*p)*(x1-x0),iy:Y=>y0+(H-p-Y)/(H-2*p)*(y1-y0)}}
+let raf=0;function tween(ms,f,done){cancelAnimationFrame(raf);const t0=performance.now();(function st(){let u=Math.min(1,(performance.now()-t0)/ms);f(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);if(u<1)raf=requestAnimationFrame(st);else if(done)done()})()}
+// question navigation: load(i) shows question i, reveal(i,k) shows click k and returns the number of clicks of question i
+let Qi=0,Qk=0,Qn=1,Qh={};
+function nav(h){Qh=h;Qn=h.n;Qi=0;$('#show').onclick=()=>{if(Qk<Qh.clicks(Qi)){Qk++;Qh.reveal(Qi,Qk)}navd()};$('#next').onclick=()=>goq((Qi+1)%Qn);goq(0)}
+function goq(i){cancelAnimationFrame(raf);Qi=i;Qk=0;Qh.load(i);navd()}
+function navd(){$('#dots').innerHTML=Qn>1?[...Array(Qn)].map((_,j)=>`<i class="${j==Qi?'on':j<Qi?'done':''}" data-j="${j}"></i>`).join(''):'';$$('#dots i').forEach(d=>d.onclick=()=>goq(+d.dataset.j));$('#show').disabled=Qk>=Qh.clicks(Qi);$('#next').style.display=Qn>1?'':'none';$('#next').textContent=Qi==Qn-1?'Start again':'Next ▶'}
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();$('#show').disabled?$('#next').click():$('#show').click()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();goq((Qi+Qn-1)%Qn)}});
+function tabs(fs){$$('.tabs .btn').forEach((b,i)=>b.onclick=()=>{$$('.tabs .btn').forEach((c,j)=>c.classList.toggle('ghost',i!=j));fs[i]()});fs[0]()}
+
+
+const NV='#3C4090',RD='#D7263D',BU='#1F6FC4',GN='#1d8a4e',OR='#F0A23B';
+const svg=(s,W=610,H=520)=>`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif">${s}</svg>`,G=s=>{$('#g').innerHTML=s};
+const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="28" font-weight="bold" fill="${NV}" text-anchor="middle" ${o}>${t}</text>`;
+const nr=(n,s)=>`<span class="ix">${n}</span>${rt(s)}`;
+const hd=(i,t,n)=>{$('#task').innerHTML=(i===null?'':`<span class="qn">${i+1}</span> `)+t;const e=$('#nt');if(e)e.innerHTML=n||''};
+const put=(a,k,e='#w')=>{$(e).innerHTML=a.slice(0,k).map((t,j)=>`<div class="ln${j==k-1?' new':''}">${t}</div>`).join('')};
+function QA(Z,dr){nav({n:Z.length,clicks:i=>Z[i].s.length,load(i){hd(i,Z[i].t,Z[i].n);put([],0);dr(i,0)},reveal(i,k){put(Z[i].s,k);dr(i,k)}})}
+function DU(Z){nav({n:Z.length,clicks:i=>Math.max(Z[i].a.length,Z[i].b.length)+(Z[i].c?1:0),load(i){const z=Z[i];hd(i,z.t);$('#qa').innerHTML=z.A;$('#qb').innerHTML=z.B;put([],0,'#wa');put([],0,'#wb');put([],0)},reveal(i,k){const z=Z[i],m=Math.max(z.a.length,z.b.length);put(z.a,Math.min(k,z.a.length),'#wa');put(z.b,Math.min(k,z.b.length),'#wb');put([z.c],k>m?1:0)}})}
+// cards that turn over: F=[[front,back]...]
+let cdT=0;function flip(F,cols,task,sec){let left=sec;clearInterval(cdT);const open=new Set();
+ const dr=()=>{$('#B').className='fl';$('#B').style.gridTemplateColumns=`repeat(${cols},1fr)`;$('#B').innerHTML=F.map((f,j)=>`<button class="cell${open.has(j)?' ok2':''}" data-j="${j}"><span>${f[0]}</span>${open.has(j)?`<span>=</span><span class="ok">${f[1]}</span>`:''}</button>`).join('');$$('#B .cell').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;open.has(j)?open.delete(j):open.add(j);dr()})};
+ nav({n:1,clicks:()=>F.length,load(){open.clear();hd(null,task);dr()},reveal(i,k){open.add([...F.keys()].find(j=>!open.has(j))??0);dr()}});
+ const c=$('#cd');c.textContent=`Start ${sec} seconds`;c.onclick=()=>{clearInterval(cdT);left=sec;c.textContent=left+' s';cdT=setInterval(()=>{left--;c.textContent=left>0?left+' s':'Boards up!';if(left<=0)clearInterval(cdT)},1000)}}
+
+const f=fr,mx=(n,a,b)=>n+fr(a,b),s2=t=>t+'<sup>2</sup>',s3=t=>t+'<sup>3</sup>';
+const RR=t=>`<b class="ok">Right. ✓</b> ${t}`,WW=t=>`<b class="no">Wrong. ✗</b> ${t}`,T_=t=>`<b class="ok">True.</b> ${t}`,F_=t=>`<b class="no">False.</b> ${t}`;
+const SM='style="font-size:26px"',ST='style="text-anchor:start"';
+// number line from a to b; J=[[from,to,colour,label]], D=dots
+const NL=(a,b,J=[],D=[],o={})=>{const st=o.st||1,y=o.y||300,u=530/(b-a),X=v=>40+(v-a)*u,sh=v=>(+v.toFixed(2)+'').replace('-','−');let s=`<line x1="12" x2="598" y1="${y}" y2="${y}" stroke="${NV}" stroke-width="4"/>`;
+ for(let i=0;i<=Math.round((b-a)/st);i++){const v=a+i*st;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y-10}" y2="${y+10}" stroke="${NV}" stroke-width="3"/>`;if(!o.ev||Math.round(v)%o.ev==0)s+=tx(X(v),y+46,sh(v),SM+(Math.abs(v)<1e-9?` fill-opacity="1"`:''))}
+ J.forEach(([p,q,c,l],i)=>{const h=Math.min(110,34+Math.abs(q-p)*u*.45),m=(X(p)+X(q))/2,d=q>p?1:-1,yy=y-12;s+=`<path d="M${X(p)},${yy} Q${m},${yy-2*h} ${X(q)},${yy}" fill="none" stroke="${c||RD}" stroke-width="4"/><path d="M${X(q)},${yy} l${-13*d},-9 l${4*d},-9 z" fill="${c||RD}" stroke="${c||RD}" stroke-width="3"/>`;if(l)s+=tx(m,yy-h-14,l,`style="fill:${c||RD};font-size:28px"`)});
+ D.forEach(([v,c])=>s+=`<circle cx="${X(v)}" cy="${y}" r="11" fill="${c||GN}"/>`);return s+(o.t?tx(305,440,o.t):'')};
+const $H=$('#HH');const M=TPL=>{$H.innerHTML=TPL};
+
+const TPS=`<div class="stage"><div class="left"><div class="card"><div id="task"></div><div id="nt" class="w"></div></div><div class="card" id="cs"><div class="w" id="w"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div></div><div id="g"></div></div>`,TPD=`<div class="card"><div id="task"></div></div><div class="duo"><div class="card"><div class="ph">Partner A</div><div class="big" id="qa"></div><div class="w" id="wa"></div></div><div class="card"><div class="ph">Partner B</div><div class="big" id="qb"></div><div class="w" id="wb"></div></div></div><div class="card" id="cs" style="display:none"><div class="w" id="w"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div>`,PU='#7A4FC0',OG='#C96F0A',TPW=`<div class="card"><div id="task"></div><div id="nt" class="w"></div></div><div class="card" id="cs"><div id="B"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div>`;
+const cv=document.createElement('canvas').getContext('2d'),mw=(t,s)=>{cv.font=`bold ${s}px Calibri,Carlito,sans-serif`;return cv.measureText(t).width};
+// calculation on the right, one line per click
+const RP=(a,k,z=42)=>`<div class="rp" style="font-size:${z}px">${a.slice(0,k).map((t,i)=>`<div class="${i==k-1?'new':''}">${t}</div>`).join('')}</div>`;
+const EX_=(t,n,s,a,z)=>({t,n:n?`<span class="q6">${n}</span>`:'',s,g:k=>RP(a,k,z)});
+const RUN=Z=>()=>{M(TPS);QA(Z,(i,k)=>{const h=Z[i].g(k);if(typeof h=='string')G(h)})};
+const PAR=R=>()=>{M(TPD);DU(R.map(r=>({t:r[4],A:r[0],a:r[1],B:r[2],b:r[3]})))};
+// list of calculations with gaps: L=['36 = 4 · {9}',..], one gap per click
+const GAP=(L,t,n,z)=>()=>{M(TPW);const N=L.join('').split('{').length-1,dr=k=>{let id=0;$('#B').innerHTML=L.map(l=>`<div class="gl" style="font-size:${z||38}px">${l.replace(/\{([^}]*)\}/g,(m,a)=>++id<=k?`<b class="gp op${id==k?' new':''}">${a}</b>`:`<b class="gp">${a}</b>`)}</div>`).join('')};nav({n:1,clicks:()=>N,load(){hd(null,t,n);dr(0)},reveal(i,k){dr(k)}})};
+// full-width answers: Q=[[title, [line, line..]]..]
+const ANS=Q=>()=>{M(TPW);const dr=(i,k)=>{$('#B').innerHTML=Q[i][1].slice(0,k).map((l,j)=>`<div class="gl${j==k-1?' new':''}" style="font-size:34px">${l}</div>`).join('')};nav({n:Q.length,clicks:i=>Q[i][1].length,load(i){hd(i,Q[i][0],Q[i][2]||'');dr(i,0)},reveal:dr})};
+// brackets with arcs: T = tokens, A=[from,to,colour,up?,name,product]
+const ARCS=(T,A,k,res)=>{const z=54,w=T.map(t=>mw(t,z)+3),tot=w.reduce((a,b)=>a+b,0);let x=305-tot/2,X=[],s='';T.forEach((t,i)=>{X.push(x+w[i]/2);s+=`<text x="${x+w[i]/2}" y="200" font-size="${z}" font-weight="bold" fill="${NV}" text-anchor="middle">${t}</text>`;x+=w[i]});
+ A.forEach(([a,b,c,up,nm,p],j)=>{if(j>=k)return;const p1=X[a],q=X[b],y=up?152:218,h=(up?-1:1)*(26+Math.abs(q-p1)*.36),d=up?-1:1;s+=`<path d="M${p1},${y} Q${(p1+q)/2},${y+h*1.7} ${q},${y}" fill="none" stroke="${c}" stroke-width="5"/><path d="M${q},${y+d*-2} l-9,${d*17} l17,${d*1} z" fill="${c}"/>`});
+ const Pz=36,g=A.map(a=>Math.max(mw(a[5],Pz),a[4]?mw(a[4],24):0)+16),t2=g.reduce((a,b)=>a+b,0);let u=305-t2/2;A.forEach((a,j)=>{if(j<k){s+=`<text x="${u+g[j]/2}" y="395" font-size="${Pz}" font-weight="bold" fill="${a[2]}" text-anchor="middle">${a[5]}</text>`;if(a[4])s+=`<text x="${u+g[j]/2}" y="350" font-size="24" font-weight="bold" fill="${a[2]}" text-anchor="middle">${a[4]}</text>`}u+=g[j]});
+ if(k>A.length&&res)s+=tx(305,470,'= '+res,`style="font-size:44px;fill:${GN}"`);return svg(s)};
+// area model: C=[[width,label]], R=[[height,label]], cells [r][c]; k = number of cells shown, o.show = labels
+const AREA=(C,R,L,k,o={})=>{const W=C.reduce((a,c)=>a+c[0],0),Hh=R.reduce((a,c)=>a+c[0],0),x0=o.x??305-W/2+24,y0=o.y??90,col=['#F8D9B0','#C9D6F2','#CDEBD5','#E3D3F5'];let s='',y=y0,n=0;R.forEach((r,i)=>{let x=x0;C.forEach((c,j)=>{const on=n<k;s+=`<rect x="${x}" y="${y}" width="${c[0]}" height="${r[0]}" fill="${on?col[(i*2+j)%4]:'#fff'}" stroke="${NV}" stroke-width="4"/>`;if(on)s+=tx(x+c[0]/2,y+r[0]/2+13,L[i][j],'style="font-size:38px"');if(!i)s+=tx(x+c[0]/2,y0-16,c[1],'style="font-size:34px"');x+=c[0];n++});s+=tx(x0-16,y+r[0]/2+12,r[1],'style="font-size:34px;text-anchor:end"');y+=r[0]});return s+(o.t?tx(305,o.ty||460,o.t,`style="font-size:${o.tz||34}px;fill:${GN}"`):'')};
+const vb=t=>X(t),pv=v=>PX(v);
+
+const EQ=(t,nt,s,a,z)=>({t,n:nt,s,g:k=>RP(a,k+1,z)}),SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',us=n=>String(n).replace('-','⁻').replace('−','⁻').replace(/\d/g,d=>SUP[d]),pw=(b,n)=>n==1?b:b+`<sup>${n}</sup>`;
+const put2=(a,k,n=2)=>{const b=a.slice(Math.max(0,k-n),k);put(b,b.length)};
+const SLD=(a)=>$('#cs').insertAdjacentHTML('beforebegin',`<div class="card" style="flex:none;padding:4px 18px"><div class="sl"${a.length>1?' style="grid-template-columns:84px 1fr 84px 1fr"':''}>${a.map(([id,lo,hi])=>`<span id="${id}l"></span><input type="range" id="${id}" min="${lo}" max="${hi}" step="1">`).join('')}</div></div>`);
+const TI=(x,y,l,c,o=1,w=50)=>`<g opacity="${o}"><rect x="${x}" y="${y}" width="${w}" height="50" rx="8" fill="${c}" stroke="${NV}" stroke-width="3"/><text x="${x+w/2}" y="${y+35}" font-size="32" font-weight="bold" font-style="italic" fill="${NV}" text-anchor="middle">${l}</text></g>`,C1='#F8D9B0',C2='#C9D6F2';
+const row=(n,y,c,f)=>Array.from({length:n},(_,i)=>TI(305-n*28+i*56+3,y,'x',c,f?f(i):1)).join('');
+// terms to click: T=[[text,group]], R=group results, e=answer
+const CO=[OG,BU,GN,PU],COL=(QZ,q)=>()=>{M(TPW);let on=new Set();const dr=()=>{const q=QZ[Qi],all=on.size==q.T.length;$('#B').innerHTML=`<div class="tms">${q.T.map(([t,g],j)=>`<button class="tm${on.has(j)?' off':''}" data-j="${j}">${t}</button>`).join('')}</div>`+q.R.map((r,g)=>{const m=q.T.map((t,j)=>[t,j]).filter(([t,j])=>t[1]==g),h=m.filter(([,j])=>on.has(j));return `<div class="gl" style="font-size:34px;min-height:44px;color:${CO[g]}">${h.length==m.length?`<span class="new">${r}</span>`:h.map(([t])=>t[0]).join(' ')}</div>`}).join('')+`<div class="gl ok" style="font-size:38px;min-height:50px;color:${GN}">${all?`${q.T.map(t=>t[0]).join(' ')} = ${q.e}`:''}</div>`;$$('.tm').forEach(b=>b.onclick=()=>{on.add(+b.dataset.j);dr()})};
+ nav({n:QZ.length,clicks:i=>QZ[i].R.length,load(i){on=new Set();hd(i,'Simplify. Which terms are like terms?','Use your whiteboard first. Then click the terms. The sign goes with the term.');dr()},reveal(i,k){QZ[i].T.forEach((t,j)=>{if(t[1]<k)on.add(j)});dr()}})};
+const ar=(q,T,a,b,r,s)=>({t:'Simplify by expanding the brackets.',n:`<span class="q6">${q}</span>`,s,g:k=>ARCS(T,[[0,2,OG,1,'',a],[0,4,BU,1,'',b]],k,k>2?r:'')});
+const FO=(q,T,P,res,s)=>({t:'Simplify by expanding the brackets.',n:`<span class="q6">${q}</span>`,s,g:k=>ARCS(T,[[1,6,OG,1,'First',P[0]],[1,8,BU,1,'Outside',P[1]],[3,6,GN,0,'Inside',P[2]],[3,8,PU,0,'Last',P[3]]],k,k>4?res:'')});
+tabs([RUN([({t:"Rule 1: product of powers.",n:"Write the rule and one basic example on your whiteboard.",s:["This is the rule. When the base stays the same, you add the exponents.", "This is a basic example."],g:k=>RP(["a<sup>m</sup> · a<sup>n</sup> = a<sup>m + n</sup>", "x<sup>2</sup> · x<sup>3</sup> = x<sup>5</sup>"],k,46)}),({t:"Rule 2: quotient of powers.",n:"Write the rule and one basic example on your whiteboard.",s:["This is the rule. When the base stays the same, you subtract the exponents.", "This is a basic example."],g:k=>RP(["<span class=\"frac\"><span>a<sup>m</sup></span><span>a<sup>n</sup></span></span> = a<sup>m − n</sup>", "<span class=\"frac\"><span>x<sup>5</sup></span><span>x<sup>2</sup></span></span> = x<sup>3</sup>"],k,46)}),({t:"Rule 3: power of a power.",n:"Write the rule and one basic example on your whiteboard.",s:["This is the rule. You multiply the exponents.", "This is a basic example."],g:k=>RP(["(a<sup>m</sup>)<sup>n</sup> = a<sup>m · n</sup>", "(x<sup>2</sup>)<sup>3</sup> = x<sup>6</sup>"],k,46)}),({t:"Rule 4: power of a product.",n:"Write the rule and one basic example on your whiteboard.",s:["This is the rule. The exponent belongs to every factor inside the brackets.", "This is a basic example."],g:k=>RP(["(ab)<sup>n</sup> = a<sup>n</sup> · b<sup>n</sup>", "(2x)<sup>3</sup> = 8x<sup>3</sup>"],k,46)}),({t:"Rule 5: power of a quotient.",n:"Write the rule and one basic example on your whiteboard.",s:["This is the rule. The exponent belongs to the numerator and to the denominator.", "This is a basic example."],g:k=>RP(["(<span class=\"frac\"><span>a</span><span>b</span></span>)<sup>n</sup> = <span class=\"frac\"><span>a<sup>n</sup></span><span>b<sup>n</sup></span></span>", "(<span class=\"frac\"><span>x</span><span>2</span></span>)<sup>2</sup> = <span class=\"frac\"><span>x<sup>2</sup></span><span>4</span></span>"],k,46)}),({t:"Rule 6: negative exponents.",n:"Write the rule and one basic example on your whiteboard.",s:["This is the rule. A negative exponent means that you take the reciprocal.", "This is a basic example."],g:k=>RP(["a<sup>−n</sup> = <span class=\"frac\"><span>1</span><span>a<sup>n</sup></span></span>", "x<sup>−2</sup> = <span class=\"frac\"><span>1</span><span>x<sup>2</sup></span></span>"],k,46)}),({t:"Rule 7: zero exponent.",n:"Write the rule and one basic example on your whiteboard.",s:["This is the rule. Every number except 0 to the power 0 is 1.", "This is a basic example."],g:k=>RP(["a<sup>0</sup> = 1", "x<sup>0</sup> = 1"],k,46)})]),ANS([["Your poster teaches another student the laws of exponents.",["<span class=\"n\">1</span>Write every rule in correct notation.", "<span class=\"n\">2</span>Add one basic example for every rule.", "<span class=\"n\">3</span>Add one advanced example with brackets, a fraction or a negative exponent.", "<span class=\"n\">4</span>Write a short explanation in English.", "<span class=\"n\">5</span>Highlight one tricky step in every advanced example."],"Do this for all seven rules. Your poster is easy to read from a distance."]]),RUN([EQ("Simplify.","",["Multiply the numbers. Add the exponents.", "3 − 1 = 2"],["2x<sup>3</sup> · 3x<sup>−1</sup>", "= 6x<sup>3 + (−1)</sup>", "<b class=ok>= 6x<sup>2</sup></b>"],40),
+EQ("Simplify.","",["6 : 3 = 2. Subtract the exponents.", "2 − 5 = −3", "Only x has the negative exponent."],["<span class=\"frac\"><span>6x<sup>2</sup></span><span>3x<sup>5</sup></span></span>", "= 2x<sup>2 − 5</sup>", "= 2x<sup>−3</sup>", "<b class=ok>= <span class=\"frac\"><span>2</span><span>x<sup>3</sup></span></span></b>"],40),
+EQ("Simplify.","",["Divide the numbers. Subtract the exponents.", "15 : 5 = 3 and 8 − 6 = 2"],["<span class=\"frac\"><span>15x<sup>8</sup></span><span>5x<sup>6</sup></span></span>", "= <span class=\"frac\"><span>15</span><span>5</span></span>x<sup>8 − 6</sup>", "<b class=ok>= 3x<sup>2</sup></b>"],40),
+EQ("Simplify.","",["Multiply the exponents.", "3 · (−2) = −6", "Rewrite the negative exponent."],["(x<sup>3</sup>)<sup>−2</sup>", "= x<sup>3 · (−2)</sup>", "= x<sup>−6</sup>", "<b class=ok>= <span class=\"frac\"><span>1</span><span>x<sup>6</sup></span></span></b>"],40),
+EQ("Simplify.","",["Rewrite the negative exponent first.", "The exponent belongs to every factor.", "3<sup>2</sup> = 9 and 2 · 2 = 4"],["(3x<sup>2</sup>y)<sup>−2</sup>", "= <span class=\"frac\"><span>1</span><span>(3x<sup>2</sup>y)<sup>2</sup></span></span>", "= <span class=\"frac\"><span>1</span><span>3<sup>2</sup> · (x<sup>2</sup>)<sup>2</sup> · y<sup>2</sup></span></span>", "<b class=ok>= <span class=\"frac\"><span>1</span><span>9x<sup>4</sup>y<sup>2</sup></span></span></b>"],40),
+EQ("Simplify.","",["Take the reciprocal.", "The exponent belongs to both.", "3<sup>2</sup> = 9 and 2<sup>2</sup> = 4"],["(<span class=\"frac\"><span>2x</span><span>3y</span></span>)<sup>−2</sup>", "= (<span class=\"frac\"><span>3y</span><span>2x</span></span>)<sup>2</sup>", "= <span class=\"frac\"><span>(3y)<sup>2</sup></span><span>(2x)<sup>2</sup></span></span>", "<b class=ok>= <span class=\"frac\"><span>9y<sup>2</sup></span><span>4x<sup>2</sup></span></span></b>"],40),
+EQ("Simplify.","",["The whole expression has the exponent 0."],["(5x<sup>2</sup>y)<sup>0</sup>", "<b class=ok>= 1</b>"],40)])]);</script>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
+</script></body></html>

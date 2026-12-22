@@ -3130,5 +3130,215 @@
   ],
   "ch": 5,
   "hw": "Chapter 5: assignments 71, 72, 73, 74"
+ },
+ "2HT/8.1A": {
+  "when": null,
+  "motiv": [
+   "Knowledge is of no value unless you put it into practice.",
+   "Anton Chekhov",
+   "Not sure what a power means? Write it out as a multiplication first."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 7, 8, 9abc, 10aef, 11, 12"
+ },
+ "2VTb/8.1A": {
+  "when": null,
+  "motiv": [
+   "The more that you read, the more things you will know.",
+   "Dr. Seuss",
+   "Forgot what a negative exponent means? Make the sequence of powers again."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 7, 8, 9, 10, 11, 12"
+ },
+ "2HT/8.1B": {
+  "when": null,
+  "motiv": [
+   "A place for everything, and everything in its place.",
+   "proverb",
+   "Underline the like terms in the same colour. The sign in front goes with the term."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 14, 15, 16, 17"
+ },
+ "2VTb/8.1B": {
+  "when": null,
+  "motiv": [
+   "A place for everything, and everything in its place.",
+   "proverb",
+   "Multiply first. Then look for the like terms."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 14, 15, 16, 17, 18, 19, 20"
+ },
+ "2HT/8.1C": {
+  "when": null,
+  "motiv": [
+   "Do not run before you can walk.",
+   "saying",
+   "First the numbers, then the letters in alphabetical order."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 18, 19, 20, 28"
+ },
+ "2HT/8.2A": {
+  "when": null,
+  "motiv": [
+   "You reap what you sow.",
+   "proverb",
+   "Forgot the rule? Write out x² · x³ and count the factors."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 28, 29, 31, 32, 33"
+ },
+ "2VTb/8.2A": {
+  "when": null,
+  "motiv": [
+   "It is the little things that count.",
+   "saying",
+   "Calculate with the numbers first. Then use the law for the exponents."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 29, 30, 31, 32, 33, 34"
+ },
+ "2HT/8.2B": {
+  "when": null,
+  "motiv": [
+   "Many a little makes a mickle.",
+   "Scottish proverb",
+   "Is there a number inside the brackets? The exponent belongs to that number too."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 35, 36, 37"
+ },
+ "2VTb/8.2B": {
+  "when": null,
+  "motiv": [
+   "The best way to learn is to teach.",
+   "after Frank Oppenheimer",
+   "Explain one law of exponents to somebody at home. Use your own example."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 36, 37, 39, 42"
+ },
+ "2HT/8.3A": {
+  "when": null,
+  "motiv": [
+   "Old but gold.",
+   "saying",
+   "Draw the arrows first. Every arrow is one multiplication."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 46, 47, 48, 49"
+ },
+ "2VTb/8.3A": {
+  "when": null,
+  "motiv": [
+   "Every step counts.",
+   "saying",
+   "Keep the brackets after a minus sign. Remove them on the next line."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 47, 48, 49, 50, 51, 52"
+ },
+ "2HT/8.3B": {
+  "when": null,
+  "motiv": [
+   "One bad apple spoils the whole bunch.",
+   "proverb",
+   "Keep the brackets for one more line. Then change the sign of every term."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 50, 51"
+ },
+ "2HT/8.3C": {
+  "when": null,
+  "motiv": [
+   "Good things come to those who work.",
+   "saying",
+   "Check your answer: substitute the same number in the first line and in the last line."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 53, 54, 55"
+ },
+ "2VTb/8.3B": {
+  "when": null,
+  "motiv": [
+   "Third time is a charm.",
+   "saying",
+   "Check your answer: substitute the same number in the first line and in the last line."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 53, 54, 55, 56"
+ },
+ "2VTb/8.4A": {
+  "when": null,
+  "motiv": [
+   "Variety is the spice of life.",
+   "William Cowper",
+   "Treat a root as a letter: 2√a + 3√a works like 2x + 3x."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 62, 63, 64, 65, 66, 67"
+ },
+ "2VTb/8.4B": {
+  "when": null,
+  "motiv": [
+   "Seek and you shall find.",
+   "proverb",
+   "Learn the squares up to 144 by heart. Then you see them much faster."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 69, 70, 71, 72, 73"
+ },
+ "2VTb/8.5A": {
+  "when": null,
+  "motiv": [
+   "The last piece completes the puzzle.",
+   "saying",
+   "Take half of the number in front of x. Then subtract the square of that half."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 80, 81, 85, 86"
+ },
+ "2VTb/8.5B": {
+  "when": null,
+  "motiv": [
+   "What we learn with pleasure we never forget.",
+   "Alfred Mercier",
+   "Open the first tab of the activity at home. You get new questions every time."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 87, 88, 90, 91"
+ },
+ "2HT/8.X": {
+  "when": null,
+  "motiv": [
+   "If you can’t explain it simply, you don’t understand it well enough.",
+   "often attributed to Albert Einstein",
+   "Make up a question for yourself and solve it the next day."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: Finish the assignments of chapter 8 that you have not done yet."
+ },
+ "2HT/8.Y": {
+  "when": null,
+  "motiv": [
+   "Practice puts brains in your muscles.",
+   "Sam Snead",
+   "Do the mock test again tomorrow, without looking at your answers."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: Study chapter 8. Do the questions that went wrong again."
+ },
+ "2VTb/8.X": {
+  "when": null,
+  "motiv": [
+   "Quality is not an act, it is a habit.",
+   "after Aristotle, by Will Durant",
+   "Do the mock test again tomorrow, without looking at your answers."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: Study chapter 8. Do the questions that went wrong again."
  }
 }

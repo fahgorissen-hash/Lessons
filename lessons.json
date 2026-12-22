@@ -2780,5 +2780,194 @@
   "ex": "71",
   "href": "2VTb/5.5A-the-converse-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.1 A",
+  "title": "Powers of variables",
+  "ex": "7",
+  "href": "2HT/8.1A-powers-of-variables-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.1 A",
+  "title": "Powers of variables",
+  "ex": "7",
+  "href": "2VTb/8.1A-powers-of-variables-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.1 B",
+  "title": "Collecting like terms",
+  "ex": "14",
+  "href": "2HT/8.1B-collecting-like-terms-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.1 B",
+  "title": "Like terms and products",
+  "ex": "14",
+  "href": "2VTb/8.1B-like-terms-and-products-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.1 C",
+  "title": "Multiplying with variables",
+  "ex": "18",
+  "href": "2HT/8.1C-multiplying-with-variables-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.2 A",
+  "title": "Laws of exponents",
+  "ex": "28",
+  "href": "2HT/8.2A-laws-of-exponents-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.2 A",
+  "title": "Laws of exponents",
+  "ex": "29",
+  "href": "2VTb/8.2A-laws-of-exponents-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.2 B",
+  "title": "Powers of powers",
+  "ex": "35",
+  "href": "2HT/8.2B-powers-of-powers-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.2 B",
+  "title": "A poster about the laws of exponents",
+  "ex": "36",
+  "href": "2VTb/8.2B-poster-laws-of-exponents-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.3 A",
+  "title": "Expanding brackets",
+  "ex": "46",
+  "href": "2HT/8.3A-expanding-brackets-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.3 A",
+  "title": "Expanding brackets",
+  "ex": "47",
+  "href": "2VTb/8.3A-expanding-brackets-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.3 B",
+  "title": "A minus sign in front of brackets",
+  "ex": "50",
+  "href": "2HT/8.3B-a-minus-before-the-brackets-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.3 C",
+  "title": "Expanding three factors",
+  "ex": "53",
+  "href": "2HT/8.3C-three-factors-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.3 B",
+  "title": "Expanding three factors",
+  "ex": "53",
+  "href": "2VTb/8.3B-three-factors-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.4 A",
+  "title": "Calculating with square roots",
+  "ex": "62",
+  "href": "2VTb/8.4A-calculating-with-square-roots-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.4 B",
+  "title": "Simplifying square roots",
+  "ex": "69",
+  "href": "2VTb/8.4B-simplifying-square-roots-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.5 A",
+  "title": "Completing the square",
+  "ex": "80",
+  "href": "2VTb/8.5A-completing-the-square-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.5 B",
+  "title": "Practising completing the square",
+  "ex": "87",
+  "href": "2VTb/8.5B-practising-completing-the-square-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.X",
+  "title": "Design your own test question",
+  "ex": "",
+  "href": "2HT/8.X-design-your-own-test-question-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 8,
+  "lesson": "8.Y",
+  "title": "Mock test chapter 8",
+  "ex": "",
+  "href": "2HT/8.Y-mock-test-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 8,
+  "lesson": "8.X",
+  "title": "Mock test chapter 8",
+  "ex": "",
+  "href": "2VTb/8.X-mock-test-lesson.html",
+  "kind": "lesson"
  }
 ]
