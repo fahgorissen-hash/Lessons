@@ -2420,5 +2420,149 @@
   ],
   "ch": 5,
   "hw": "Chapter 5: do the test preparation. Pick the questions that are hardest for you."
+ },
+ "1HVT/6.1C": {
+  "when": [
+   "5",
+   "Tue"
+  ],
+  "motiv": [
+   "Read between the lines.",
+   "English saying",
+   "Always look for b first: it is the easiest number to see."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.1D": {
+  "when": [
+   "5",
+   "Wed"
+  ],
+  "motiv": [
+   "Put your cards on the table.",
+   "English saying",
+   "Look at the steps in x before you look at the steps in y."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.2A": {
+  "when": [
+   "5",
+   "Thu"
+  ],
+  "motiv": [
+   "X marks the spot.",
+   "English saying",
+   "Try a number first. That helps you to understand the equation."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.2B": {
+  "when": [
+   "5",
+   "Fri"
+  ],
+  "motiv": [
+   "Fair exchange is no robbery.",
+   "English proverb",
+   "What you do on the left side, you also do on the right side. Always."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.2C": {
+  "when": [
+   "6",
+   "Tue"
+  ],
+  "motiv": [
+   "What is good for the goose is good for the gander.",
+   "English proverb",
+   "Write the arrows with the step on both sides. Then you never forget one side."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.3A": {
+  "when": [
+   "6",
+   "Wed"
+  ],
+  "motiv": [
+   "You have to draw the line somewhere.",
+   "English saying",
+   "Horizontal has the word horizon in it. That is how you remember it."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.3B": {
+  "when": [
+   "6",
+   "Thu"
+  ],
+  "motiv": [
+   "The shortest distance between two points is a straight line.",
+   "Archimedes",
+   "Substitute the second point to check your formula."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.4A": {
+  "when": [
+   "7",
+   "Tue"
+  ],
+  "motiv": [
+   "Brevity is the soul of wit.",
+   "William Shakespeare",
+   "Circle the like terms before you add them. The sign in front belongs to the term."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.4B": {
+  "when": [
+   "7",
+   "Wed"
+  ],
+  "motiv": [
+   "Do not bite off more than you can chew.",
+   "English proverb",
+   "Multiply every term, also the terms without a fraction."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.5A": {
+  "when": [
+   "7",
+   "Thu"
+  ],
+  "motiv": [
+   "All good things come to those who wait.",
+   "English proverb",
+   "Read the question again at the end. Did you give x or y?"
+  ],
+  "ch": 6
+ },
+ "1HVT/6.5B": {
+  "when": [
+   "7",
+   "Fri"
+  ],
+  "motiv": [
+   "Meet me halfway.",
+   "English saying",
+   "Substitute x in both formulas. You must get the same y."
+  ],
+  "ch": 6
+ },
+ "1HVT/6.X": {
+  "when": [
+   "9",
+   "Tue"
+  ],
+  "motiv": [
+   "Ready, steady, go!",
+   "English saying",
+   "Do one question of every paragraph again, without looking in your notebook."
+  ],
+  "ch": 6
  }
 }

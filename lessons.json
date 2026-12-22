@@ -2169,5 +2169,125 @@
   "ex": "",
   "href": "1HVT/5.X-test-prep-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.1 C",
+  "title": "Deriving a formula from a graph",
+  "ex": "13",
+  "href": "1HVT/6.1C-formula-from-a-graph-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-02"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.1 D",
+  "title": "Deriving a formula from a table",
+  "ex": "17",
+  "href": "1HVT/6.1D-formula-from-a-table-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-03"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.2 A",
+  "title": "Equations",
+  "ex": "23",
+  "href": "1HVT/6.2A-equations-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-04"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.2 B",
+  "title": "The balance model",
+  "ex": "28",
+  "href": "1HVT/6.2B-the-balance-model-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-05"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.2 C",
+  "title": "Solving equations step by step",
+  "ex": "33",
+  "href": "1HVT/6.2C-solving-equations-step-by-step-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-09"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.3 A",
+  "title": "Types of lines",
+  "ex": "41",
+  "href": "1HVT/6.3A-types-of-lines-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-10"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.3 B",
+  "title": "A line through two points",
+  "ex": "47",
+  "href": "1HVT/6.3B-a-line-through-two-points-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-11"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.4 A",
+  "title": "Simplifying and three-step equations",
+  "ex": "58",
+  "href": "1HVT/6.4A-simplifying-and-three-step-equations-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-16"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.4 B",
+  "title": "Solving equations with fractions",
+  "ex": "64",
+  "href": "1HVT/6.4B-equations-with-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-17"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.5 A",
+  "title": "When does a formula have a certain result?",
+  "ex": "75",
+  "href": "1HVT/6.5A-a-certain-result-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-18"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.5 B",
+  "title": "When do two formulas have the same result?",
+  "ex": "79",
+  "href": "1HVT/6.5B-the-same-result-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-19"
+ },
+ {
+  "class": "1HVT",
+  "chapter": 6,
+  "lesson": "6.X",
+  "title": "Test prep",
+  "ex": "",
+  "href": "1HVT/6.X-test-prep-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-02"
  }
 ]
