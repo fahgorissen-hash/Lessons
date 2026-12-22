@@ -2622,5 +2622,64 @@
   "href": "2VTb/6.X-formative-test-lesson.html",
   "kind": "lesson",
   "date": "2027-03-16"
+ },
+ {
+  "class": "3HT",
+  "chapter": 5,
+  "lesson": "5.X",
+  "title": "Test prep: formative test",
+  "ex": "",
+  "href": "3HT/5.X-formative-test-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-11"
+ },
+ {
+  "class": "3HT",
+  "chapter": 6,
+  "lesson": "6.1 A",
+  "title": "Similar right-angled triangles",
+  "ex": "6",
+  "href": "3HT/6.1A-similar-right-angled-triangles-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-17"
+ },
+ {
+  "class": "3HT",
+  "chapter": 6,
+  "lesson": "6.2 B",
+  "title": "SOH CAH TOA",
+  "ex": "30",
+  "href": "3HT/6.2B-soh-cah-toa-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-03"
+ },
+ {
+  "class": "3HT",
+  "chapter": 6,
+  "lesson": "6.3 A",
+  "title": "The length of a side",
+  "ex": "41",
+  "href": "3HT/6.3A-the-length-of-a-side-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-04"
+ },
+ {
+  "class": "3HT",
+  "chapter": 6,
+  "lesson": "6.3 B",
+  "title": "Calculating angles",
+  "ex": "48",
+  "href": "3HT/6.3B-calculating-angles-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-05"
+ },
+ {
+  "class": "3HT",
+  "chapter": 6,
+  "lesson": "6.X",
+  "title": "Test prep: formative test",
+  "ex": "",
+  "href": "3HT/6.X-formative-test-lesson.html",
+  "kind": "lesson"
  }
 ]

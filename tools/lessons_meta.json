@@ -2950,5 +2950,75 @@
    "Write down which way of solving fits each equation, before you start."
   ],
   "ch": 6
+ },
+ "3HT/5.X": {
+  "when": [
+   "6",
+   "Thu"
+  ],
+  "motiv": [
+   "By failing to prepare, you are preparing to fail.",
+   "attributed to Benjamin Franklin",
+   "Look at the equation first and choose your method. Only then start to write."
+  ],
+  "ch": 5
+ },
+ "3HT/6.1A": {
+  "when": [
+   "7",
+   "Wed"
+  ],
+  "motiv": [
+   "Cut from the same cloth.",
+   "English saying",
+   "Write the letters of similar triangles in the same order. Then you see which sides belong together."
+  ],
+  "ch": 6
+ },
+ "3HT/6.2B": {
+  "when": [
+   "9",
+   "Wed"
+  ],
+  "motiv": [
+   "Repetition is the mother of learning.",
+   "Latin proverb",
+   "Put your finger on the angle first. Then name the three sides: opposite, adjacent, hypotenuse."
+  ],
+  "ch": 6
+ },
+ "3HT/6.3A": {
+  "when": [
+   "9",
+   "Thu"
+  ],
+  "motiv": [
+   "Go the extra mile.",
+   "English saying",
+   "Round only at the very end. Until then, use the full answer on your calculator."
+  ],
+  "ch": 6
+ },
+ "3HT/6.3B": {
+  "when": [
+   "9",
+   "Fri"
+  ],
+  "motiv": [
+   "To every action there is always opposed an equal reaction.",
+   "Isaac Newton",
+   "Do you want an angle? Then use the inverse. Do you want a side? Then use sin, cos or tan."
+  ],
+  "ch": 6
+ },
+ "3HT/6.X": {
+  "when": null,
+  "motiv": [
+   "Every mountain top is within reach if you just keep climbing.",
+   "Barry Finlay",
+   "Make a sketch for every question. Write all the sizes that you know in your sketch."
+  ],
+  "ch": 6,
+  "hw": "Chapter 6: practise the questions that you had wrong in the formative test."
  }
 }
