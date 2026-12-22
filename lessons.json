@@ -2433,5 +2433,194 @@
   "ex": "",
   "href": "1HVT/7.Y-mock-test-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.1 A",
+  "title": "Linear equations",
+  "ex": "6",
+  "href": "2HT/6.1A-linear-equations-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-03"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.1 B",
+  "title": "Equations with fractions",
+  "ex": "10",
+  "href": "2HT/6.1B-equations-with-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-04"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.1 B",
+  "title": "Equations with fractions",
+  "ex": "11",
+  "href": "2VTb/6.1B-equations-with-fractions-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-02"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.1 C",
+  "title": "Point of intersection",
+  "ex": "15",
+  "href": "2HT/6.1C-point-of-intersection-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-05"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.1 C",
+  "title": "Point of intersection",
+  "ex": "15",
+  "href": "2VTb/6.1C-point-of-intersection-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-03"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.2 A",
+  "title": "Linear inequalities",
+  "ex": "25",
+  "href": "2HT/6.2A-linear-inequalities-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-11"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.2 A",
+  "title": "Linear inequalities",
+  "ex": "25",
+  "href": "2VTb/6.2A-linear-inequalities-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-09"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.2 C",
+  "title": "Solving linear inequalities",
+  "ex": "33",
+  "href": "2HT/6.2C-solving-linear-inequalities-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-17"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.2 B",
+  "title": "Solving linear inequalities",
+  "ex": "33",
+  "href": "2VTb/6.2B-solving-linear-inequalities-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-10"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.3 A",
+  "title": "Quadratic equations",
+  "ex": "41",
+  "href": "2HT/6.3A-quadratic-equations-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-03"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.3 A",
+  "title": "Quadratic equations",
+  "ex": "41",
+  "href": "2VTb/6.3A-quadratic-equations-lesson.html",
+  "kind": "lesson",
+  "date": "2027-02-19"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.3 B",
+  "title": "Taking the square root",
+  "ex": "46",
+  "href": "2HT/6.3B-taking-the-square-root-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-04"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.3 B",
+  "title": "Taking the square root",
+  "ex": "46",
+  "href": "2VTb/6.3B-taking-the-square-root-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-02"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.4 A",
+  "title": "The zero product property",
+  "ex": "56",
+  "href": "2HT/6.4A-zero-product-property-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-05"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.4 B",
+  "title": "Solving by factorising",
+  "ex": "60",
+  "href": "2HT/6.4B-solving-by-factorising-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-11"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.4 A",
+  "title": "Zero product property and factorising",
+  "ex": "56",
+  "href": "2VTb/6.4A-solving-by-factorising-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-03"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.5 A",
+  "title": "The quadratic formula",
+  "ex": "77",
+  "href": "2VTb/6.5A-the-quadratic-formula-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-09"
+ },
+ {
+  "class": "2HT",
+  "chapter": 6,
+  "lesson": "6.X",
+  "title": "Test prep: formative test",
+  "ex": "",
+  "href": "2HT/6.X-formative-test-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 6,
+  "lesson": "6.X",
+  "title": "Test prep: formative test",
+  "ex": "",
+  "href": "2VTb/6.X-formative-test-lesson.html",
+  "kind": "lesson",
+  "date": "2027-03-16"
  }
 ]

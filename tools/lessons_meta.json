@@ -2724,5 +2724,231 @@
   ],
   "ch": 7,
   "hw": "Chapter 7: practise the questions that you had wrong in the mock test."
+ },
+ "2HT/6.1A": {
+  "when": [
+   "5",
+   "Wed"
+  ],
+  "motiv": [
+   "You don’t have to see the whole staircase, just take the first step.",
+   "attributed to Martin Luther King Jr.",
+   "Write under every equation what you do on both sides."
+  ],
+  "ch": 6
+ },
+ "2HT/6.1B": {
+  "when": [
+   "5",
+   "Thu"
+  ],
+  "motiv": [
+   "Divide each difficulty into as many parts as is feasible.",
+   "René Descartes",
+   "Do not forget the terms without a fraction. You multiply them too."
+  ],
+  "ch": 6
+ },
+ "2VTb/6.1B": {
+  "when": [
+   "5",
+   "Tue"
+  ],
+  "motiv": [
+   "It is not that I am so smart. I just stay with problems longer.",
+   "attributed to Albert Einstein",
+   "Get rid of the fractions in the first step. After that it is a normal equation."
+  ],
+  "ch": 6
+ },
+ "2HT/6.1C": {
+  "when": [
+   "5",
+   "Fri"
+  ],
+  "motiv": [
+   "The point is where paths cross.",
+   "saying",
+   "Substitute x in both formulas. You must get the same y twice."
+  ],
+  "ch": 6
+ },
+ "2VTb/6.1C": {
+  "when": [
+   "5",
+   "Wed"
+  ],
+  "motiv": [
+   "Where there is a line, there is a way.",
+   "after an English proverb",
+   "Make a quick sketch of the two lines. Then you see if your answer can be right."
+  ],
+  "ch": 6
+ },
+ "2HT/6.2A": {
+  "when": [
+   "6",
+   "Thu"
+  ],
+  "motiv": [
+   "It all depends on your point of view.",
+   "English saying",
+   "Find the point of intersection first. Then look to the left and to the right of it."
+  ],
+  "ch": 6
+ },
+ "2VTb/6.2A": {
+  "when": [
+   "6",
+   "Tue"
+  ],
+  "motiv": [
+   "Test the water before you jump in.",
+   "English saying",
+   "Choose one value of x to test your answer. Is the inequality true?"
+  ],
+  "ch": 6
+ },
+ "2HT/6.2C": {
+  "when": [
+   "7",
+   "Wed"
+  ],
+  "motiv": [
+   "Every rule has an exception.",
+   "English saying",
+   "Draw a circle around the step where you divide by a negative number."
+  ],
+  "ch": 6
+ },
+ "2VTb/6.2B": {
+  "when": [
+   "6",
+   "Wed"
+  ],
+  "motiv": [
+   "Expect the unexpected.",
+   "English saying",
+   "Do you divide by a negative number? Then stop, and reverse the sign first."
+  ],
+  "ch": 6
+ },
+ "2HT/6.3A": {
+  "when": [
+   "9",
+   "Wed"
+  ],
+  "motiv": [
+   "There is another.",
+   "Yoda",
+   "Do you see a square? Ask yourself: is there a negative solution too?"
+  ],
+  "ch": 6
+ },
+ "2VTb/6.3A": {
+  "when": [
+   "7",
+   "Fri"
+  ],
+  "motiv": [
+   "Things are not always what they seem.",
+   "Phaedrus",
+   "A quadratic equation never has more than two solutions."
+  ],
+  "ch": 6
+ },
+ "2HT/6.3B": {
+  "when": [
+   "9",
+   "Thu"
+  ],
+  "motiv": [
+   "A problem well put is half solved.",
+   "attributed to John Dewey",
+   "Do not forget ±. Most mistakes in this paragraph are a missing negative solution."
+  ],
+  "ch": 6
+ },
+ "2VTb/6.3B": {
+  "when": [
+   "9",
+   "Tue"
+  ],
+  "motiv": [
+   "Great oaks from little acorns grow.",
+   "English proverb",
+   "Get the square alone first. Only then take the square root."
+  ],
+  "ch": 6
+ },
+ "2HT/6.4A": {
+  "when": [
+   "9",
+   "Fri"
+  ],
+  "motiv": [
+   "Nothing comes from nothing.",
+   "Parmenides",
+   "Write the hidden multiplication sign between the brackets."
+  ],
+  "ch": 6
+ },
+ "2HT/6.4B": {
+  "when": [
+   "10",
+   "Thu"
+  ],
+  "motiv": [
+   "To take apart is to understand.",
+   "saying",
+   "Never divide both sides by x. Then you lose the solution x = 0."
+  ],
+  "ch": 6
+ },
+ "2VTb/6.4A": {
+  "when": [
+   "9",
+   "Wed"
+  ],
+  "motiv": [
+   "The whole is greater than the sum of its parts.",
+   "attributed to Aristotle",
+   "First make the right side 0. Without a zero you cannot use the zero product property."
+  ],
+  "ch": 6
+ },
+ "2VTb/6.5A": {
+  "when": [
+   "10",
+   "Tue"
+  ],
+  "motiv": [
+   "Give me a lever long enough and I shall move the world.",
+   "attributed to Archimedes",
+   "Always write down a, b and c first, with their minus signs. Then calculate b<span style=\"font-size:25px;vertical-align:10px;line-height:0\">2</span> − 4ac."
+  ],
+  "ch": 6
+ },
+ "2HT/6.X": {
+  "when": null,
+  "motiv": [
+   "Practise like you have never won, perform like you have never lost.",
+   "saying",
+   "Choose three exercises that you found hard and solve them again on an empty page."
+  ],
+  "ch": 6,
+  "hw": "Chapter 6: practise the questions that you had wrong in the formative test."
+ },
+ "2VTb/6.X": {
+  "when": [
+   "11",
+   "Tue"
+  ],
+  "motiv": [
+   "The more I practise, the luckier I get.",
+   "saying in sports",
+   "Write down which way of solving fits each equation, before you start."
+  ],
+  "ch": 6
  }
 }

@@ -109,6 +109,9 @@ def guide_block(key):
     i0 = next(i for i, w in enumerate(W) if f'Ch{ch}:' in txt(w))
     i1 = next((i for i, w in enumerate(W) if i >= i0 and re.search(rf'Test (week \d: )?(Chapter {ch}\b|Chapters \d.*{ch}\b)', re.sub('<[^>]+>', '', txt(w)))), None)
     if i1 is None: i1 = next(i for i, w in enumerate(W) if (i > i0 and 'Test ' in txt(w)) or (i == i0 and 'Test ' in txt(w).split(f'Ch{ch}:', 1)[1]))
+    j0 = next(i for i, w in enumerate(W) if w[0] == wk0)
+    if j0 > i1:  # a second test in the same chapter: show the weeks after the first test
+        i0, i1 = i1 + 1, next((i for i in range(j0, len(W)) if re.search(r'Test (week|Ch|\d)', txt(W[i])) and i >= j0), len(W) - 1)
     out = ''
     for wk, lines, brk in W[i0:i1 + 1]:
         if lines is None:

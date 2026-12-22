@@ -1,0 +1,287 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><title>Solving by factorising</title><style>:root{--navy:#3C4090;--ink:#26285E;--muted:#6B6E96;--card:#F7F6FB;--line:#D9D8EA;--red:#D62828;--blue:#1E63C6;--green:#1E9E5A;--amber:#E39B12;--teal:#13A3A0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body{display:flex;flex-direction:column;min-height:100vh}
+header.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 26px;min-height:64px}
+header.top h1{font-size:30px;margin:0;font-weight:700;flex:1;letter-spacing:.2px}
+header.top .cls{font-size:24px;opacity:.8}
+.timer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:40px;padding:4px 6px 4px 14px;cursor:pointer;user-select:none}
+.timer .t{font-size:28px;font-variant-numeric:tabular-nums;font-weight:700;min-width:84px;text-align:center}
+.timer svg{width:40px;height:40px}
+.timer.done{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;font:inherit;font-size:24px;padding:8px 14px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+main{flex:1;padding:18px 26px 10px;display:flex;flex-direction:column;gap:14px}
+.sub{font-size:24px;color:var(--muted);margin:0}
+.card{background:var(--card);border-radius:18px;padding:18px 22px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:14px;font:inherit;font-size:24px;font-weight:700;padding:12px 26px;cursor:pointer;transition:transform .1s,background .2s}
+.btn:hover{background:#2e3275}.btn:active{transform:scale(.96)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.ghost:hover{background:var(--card)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.say{display:flex;margin:0 26px 16px;border-radius:12px;overflow:hidden;background:var(--card);min-height:64px}
+.say b{background:var(--navy);color:#fff;font-size:24px;line-height:1.05;padding:10px 22px;display:flex;align-items:center;text-align:center;min-width:170px;justify-content:center}
+.say span{font-size:24px;padding:10px 22px;display:flex;align-items:center}
+.dots{display:flex;gap:8px;align-items:center}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block;cursor:pointer}
+.dots i.on{background:var(--navy)}
+.dots i.done{background:#9da0cf}
+.qnum{display:inline-flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;min-width:44px;height:44px;font-size:26px;margin-right:12px}
+.big{font-size:40px;font-weight:700}
+.steps{font-size:30px;line-height:1.45}
+.steps div{opacity:0;transform:translateY(8px);transition:all .45s}
+.steps div.show{opacity:1;transform:none}
+.xv{color:var(--red);font-weight:700}.yv{color:var(--blue);font-weight:700}
+table.nt{border-collapse:collapse;font-size:26px}
+table.nt th{background:var(--navy);color:#fff;padding:8px 16px;font-weight:700}
+table.nt td{border:2px solid var(--navy);padding:6px 16px;text-align:center;background:#fff;min-width:64px}
+.hint{font-size:24px;color:var(--muted)}
+.fade{transition:opacity .4s}
+
+
+.stage{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;flex:1;min-height:0}
+#gwrap{background:#fff;border:2px solid var(--line);border-radius:18px;display:flex;flex-direction:column;padding:8px 12px}
+#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:24px;font-weight:700;min-height:34px}
+#graph{flex:1;min-height:0;display:flex}
+#msg{font-size:28px}
+#graph svg{width:100%;height:100%}
+.chain{font-size:28px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 10px;min-height:60px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1;margin:0 4px}
+.chain .arr small{font-size:24px;font-weight:700;color:var(--navy)}
+.chain .arr span{font-size:38px;color:var(--navy)}
+.chain .g{color:#E39B12;font-weight:700}.chain .h{color:var(--navy);font-weight:700}.chain .f{color:#7d7f99}
+.mach{display:flex;gap:12px;align-items:stretch}
+.tcard{flex:1;border-radius:16px;border:3px solid var(--navy);background:#fff;padding:8px 14px;font-size:24px;display:flex;flex-direction:column;gap:4px;transition:transform .5s}
+.tcard b{font-size:24px;color:var(--muted)}
+.tcard .lbl{font-size:24px;font-weight:700}
+.tcard input[type=range]{width:100%;accent-color:var(--navy)}
+.swap{align-self:center;font-size:30px;padding:10px 16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+select{font:inherit;font-size:24px;padding:6px 10px;border-radius:10px;border:2px solid var(--navy);color:var(--ink)}
+.left{display:flex;flex-direction:column;gap:8px;min-height:0}
+.left .card{padding:10px 16px}
+.ok{color:var(--green);font-weight:800}
+.steps{font-size:26px}
+#chain:empty{display:none}
+.tcard{display:block!important}
+.tcard b{display:inline}
+.tcard b::after{content:' · '}
+.tcard .lbl{display:inline}
+.tcard input[type=range]{display:block;margin-top:6px}
+.steps .show{line-height:1.2}
+.hbtn.tb{padding:6px 12px;min-width:40px}
+</style><style>
+html{overflow:hidden;background:#1c1d33}
+body{width:1280px;height:720px;min-height:0!important;overflow:hidden;background:#fff;transform-origin:0 0}
+header.top{min-height:56px;padding:6px 26px;flex:none}
+main{padding:10px 26px 6px;gap:10px;min-height:0}
+.say{margin-bottom:10px;flex:none}.say b{font-size:24px}.say span{display:block;align-self:center;font-size:26px;line-height:1.25}
+.stage{grid-template-columns:minmax(0,1fr) 610px;gap:20px}
+.left{gap:10px}.left .card,.card{padding:10px 18px}
+#task{font-size:26px;font-weight:700;line-height:1.25}
+#g{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;min-height:0;position:relative}
+#g svg{width:100%;height:100%;display:block}
+.w{font-size:26px;line-height:1.35}.w div.ln{padding:2px 0}
+.w.steps div{opacity:1;transform:none}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 3px}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}.rbig{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px}.rbig svg{width:18px;flex:none}.rin{border-top:2px solid currentColor;padding:3px 3px 1px}.rw{white-space:nowrap}
+.rt{border-top:2px solid currentColor;padding-top:1px}
+.bar2{display:flex;gap:12px;align-items:center;margin-top:auto}
+.bar2 .btn{padding:8px 20px;white-space:nowrap;flex:none}.bar2 .dots{flex:none}#msg{white-space:nowrap}
+.sl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;align-items:center;font-size:28px;font-weight:700}
+.sl input{width:100%;height:34px;accent-color:var(--navy)}
+.ok{color:var(--green);font-weight:800}.no{color:var(--red);font-weight:800}
+.chain{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 8px;min-height:0;font-size:28px;font-weight:700;padding-top:6px}
+.chain .arr{display:inline-flex;flex-direction:column;align-items:center;line-height:1}
+.chain .arr small{font-size:24px}.chain .arr span{font-size:34px;line-height:.8}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.new{animation:pop .4s}
+
+.frac>span:last-child{padding-top:4px}.frac>span:first-child{padding:3px 4px 0}.qn{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:0 11px;margin-right:8px}
+sup{font-size:24px;line-height:0;vertical-align:.45em}.ix{font-size:24px;line-height:0;vertical-align:.55em;margin-right:-5px}
+.left .card,.card{font-size:28px}#cs{flex:1;min-height:0}#task{font-size:28px}.w{font-size:28px;line-height:1.5}.w .frac{font-size:26px}
+.stage{flex:1;min-height:0}.big{font-size:38px;font-weight:700;line-height:1.5;color:var(--navy)}.ph{font-weight:800;color:var(--navy);font-size:26px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+main{display:flex;flex-direction:column}
+.duo+#cs{flex:none;min-height:60px}
+.cell{font:inherit;font-weight:700;color:var(--navy);background:#fff;border:2px solid #c9cbe6;border-radius:12px;cursor:pointer;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25}
+.cell.ok2{border-color:#1d8a4e;background:#e9f6ee}.cell.bad{border-color:#D7263D;background:#fdecee}.cell.on{border-color:var(--navy);border-width:4px}
+.st{border:2px solid #c9cbe6;background:#fff;border-radius:10px;padding:8px 16px;margin-bottom:8px;cursor:pointer;font-size:30px;line-height:1.3;color:var(--navy);font-weight:700}
+.st.ok2{border-color:#1d8a4e;background:#e9f6ee;cursor:default}.st.bad{border-color:#D7263D;background:#fdecee}
+.fl .cell{flex-direction:row;gap:12px;white-space:nowrap}
+.duo .w{font-size:32px}.duo .w .frac{font-size:30px}.duo .big{font-size:42px}.duo .big{font-size:36px;line-height:1.35}.duo .w{font-size:30px}.opn{font-size:24px;color:#6b6d8f;margin-left:22px;white-space:nowrap}.t6{border-collapse:collapse;font-size:28px;margin:6px 0}.t6 td,.t6 th{border:2px solid #c9cbe6;padding:4px 14px;text-align:center}.t6 th{background:#eceaf7}
+.ch_{position:relative;width:610px;height:440px;margin:0 auto;color:var(--navy);font-weight:700}.eq_{position:absolute;left:0;width:610px;text-align:center;height:64px;display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:9px}.op_{position:absolute;font-size:29px;height:44px;display:flex;align-items:center;white-space:nowrap;color:#B8690A}.op_[style*="text-align:right"]{justify-content:flex-end}.ch_ .frac{font-size:26px}
+.yb{background:#FFD21F;color:transparent;border-radius:8px;padding:2px 10px;cursor:pointer;box-shadow:0 0 0 3px #E0B400}.yb *{border-color:transparent!important;color:transparent}.yb.op{background:none;color:inherit;box-shadow:none}.yb.op *{border-color:currentColor!important;color:inherit}.yb .frac{font-size:26px}
+.pm{display:flex;gap:10px;align-items:center;font-size:30px;font-weight:700}.pm .btn{padding:4px 18px;font-size:28px}.pm b{min-width:76px;text-align:center}#w .frac,#nt .frac,#task .frac{font-size:24px;line-height:.85;padding:2px 0}#task{padding-bottom:3px}#w{line-height:1.4}.rp{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-weight:700;color:var(--navy);white-space:nowrap}.rp .frac{font-size:30px}
+.q6{font-size:40px;font-weight:700;color:var(--navy)}.q6 .frac{font-size:30px}.op_[style*="text-align:right"]{justify-content:flex-end}
+#B{display:flex;flex-direction:column;justify-content:space-evenly;height:100%;padding:0 20px}.gl{font-weight:700;color:var(--navy);white-space:nowrap;line-height:1.3}.gl .n{display:inline-block;width:52px;color:#B8690A}.gl .e{display:inline-block;width:300px}
+.gp{display:inline-block;min-width:54px;text-align:center;border:3px solid #E0B400;background:#FFD21F;color:transparent;border-radius:9px;padding:0 9px;line-height:1.15}.gp *{color:transparent!important;border-color:transparent!important}.gp.op{background:#FFF8DC;color:#1d8a4e}.gp.op *{color:inherit!important;border-color:currentColor!important}
+.sl{grid-template-columns:120px 1fr}.br_{height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:700;color:var(--navy);font-size:36px;white-space:nowrap;line-height:1.5}.tp_{text-align:center}.cl_{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;text-align:center;align-items:start;font-size:34px}.or_{color:#B8690A}.en_{font-size:28px}.br_ .frac{font-size:26px}
+.bxs{display:flex;align-items:center;gap:12px;font-size:36px}.bx_{border:3px solid var(--navy);border-radius:14px;padding:10px 0;width:150px;text-align:center;font-size:28px}.bx_ b{font-size:46px;display:block;line-height:1.2}.bx_.z_{background:#D9F0DF;border-color:#1d8a4e;color:#1d8a4e}
+.nb{display:flex;gap:8px;flex-wrap:wrap}.nb .btn{padding:4px 16px;font-size:28px}.lift{width:330px;border:6px solid #6b6d8f;border-radius:14px;background:#d6d8e2;text-align:center;padding:22px 14px;font-weight:700;font-size:28px;color:#33354f}.lift div{background:#16182c;color:#ff4d5e;font-size:90px;line-height:1.2;margin:16px 60px 0;border-radius:8px}</style></head><body><header class="top"><h1>Solving by factorising</h1><span class="cls">2HT · 6.4 B</span>
+<div class="timer" data-min="10"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="a" cx="20" cy="20" r="16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"/></svg><span class="t">10:00</span></div><button class="hbtn tb" data-d="-1" title="One minute less">−</button><button class="hbtn tb" data-d="1" title="One minute more">+</button><button class="hbtn tb" data-d="0" title="Reset">R</button>
+<button class="hbtn" data-fs>⛶ Full screen</button></header>
+<main><div class="tabs row"><button class="btn">1 · Factorise</button><button class="btn ghost">2 · Whiteboards</button><button class="btn ghost">3 · In pairs</button></div><div id="HH" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px"></div></main><div class="say"><b>SAY IT<br>LIKE THIS</b><span>“I take out the highest common factor ___ .” · “First I set the equation equal to 0.”<br>“One of the factors is 0, so x = ___ or x = ___ .”</span></div>
+<script>// shared: 15-minute timer, fullscreen, keyboard helper
+(function(){
+  const el=document.querySelector('.timer'); if(!el) return;
+  let total=(+el.dataset.min||15)*60, left=total, run=false, last=0, raf;
+  const t=el.querySelector('.t'), arc=el.querySelector('circle.a');
+  const C=2*Math.PI*16;
+  arc.style.strokeDasharray=C;
+  function draw(){const s=Math.max(0,Math.ceil(left));t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');arc.style.strokeDashoffset=C*(1-left/total);el.classList.toggle('done',left<=0)}
+  function tick(ts){if(!run)return;if(last)left-=(ts-last)/1000;last=ts;if(left<=0){left=0;run=false;try{beep()}catch(e){}}draw();if(run)raf=requestAnimationFrame(tick)}
+  function beep(){const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.3);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}
+  el.addEventListener('click',e=>{if(e.shiftKey){left=total;run=false;draw();return}run=!run;last=0;if(run)raf=requestAnimationFrame(tick)});
+  el.addEventListener('contextmenu',e=>{e.preventDefault();left=total;run=false;draw()});
+  el.title='Click: start / pause.';
+  document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(!d){left=total=(+el.dataset.min||10)*60;run=false;}else{left=Math.max(0,left+60*d);total=Math.max(total,left);}draw();});
+  draw();
+})();
+document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}));
+function $(s,r){return (r||document).querySelector(s)} function $$(s,r){return [...(r||document).querySelectorAll(s)]}
+function revealSteps(box,delay){ $$('div',box).forEach((d,i)=>setTimeout(()=>d.classList.add('show'),(delay||700)*i)) }
+</script>
+<script>
+const MM=v=>String(+(+v).toFixed(4)).replace('-','−');
+const X=v=>`<span class="xv">${MM(v)}</span>`,Y=v=>`<span class="yv">${MM(v)}</span>`,PX=v=>v<0?`(${X(v)})`:X(v),PM=v=>v<0?`(${MM(v)})`:MM(v);
+const pm=v=>v===0?'':(v<0?' − ':' + ')+MM(Math.abs(v));
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`,rt=s=>String(s).includes('class="frac"')?`<span class="rbig"><svg viewBox="0 0 20 60" preserveAspectRatio="none"><path d="M1,37 L6,33 L12,58 L19,2" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg><span class="rin">${s}</span></span>`:`<span class="rw">√<span class="rt">${s}</span></span>`;
+const co=a=>a===1?'':a===-1?'−':MM(a);
+const lines=a=>a.map(t=>`<div class="ln new">${t}</div>`).join('');
+// graph: every axis number and the origin 0, no boxes behind labels
+function plot(el,o){const W=o.W||610,H=o.H||520,p=26,{x0,x1,y0,y1}=o,xs=o.xs||1,ys=o.ys||1;
+ const sx=x=>p+(x-x0)/(x1-x0)*(W-2*p),sy=y=>H-p-(y-y0)/(y1-y0)*(H-2*p),fs=o.fs||20,ink=o.ink||'#333',gr=o.grid||'#e6e6f0';
+ let s=`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${ink}"/></marker><clipPath id="cp"><rect x="${p-14}" y="${p-14}" width="${W-2*p+28}" height="${H-2*p+28}"/></clipPath></defs>`;
+ if(o.bg)s+=`<rect width="${W}" height="${H}" fill="${o.bg}"/>`;
+ const xt=[],yt=[];for(let i=Math.ceil(x0/xs-1e-9);i*xs<=x1+1e-9;i++)xt.push(+(i*xs).toFixed(6));for(let i=Math.ceil(y0/ys-1e-9);i*ys<=y1+1e-9;i++)yt.push(+(i*ys).toFixed(6));
+ xt.forEach(x=>s+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${p-10}" y2="${H-p+10}" stroke="${gr}"/>`);yt.forEach(y=>s+=`<line x1="${p-10}" x2="${W-p+10}" y1="${sy(y)}" y2="${sy(y)}" stroke="${gr}"/>`);
+ s+=`<line x1="${p-14}" x2="${W-6}" y1="${sy(0)}" y2="${sy(0)}" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/><line x1="${sx(0)}" x2="${sx(0)}" y1="${H-p+14}" y2="6" stroke="${ink}" stroke-width="1.7" marker-end="url(#ah)"/>`;
+ xt.forEach(x=>{if(x)s+=`<text x="${sx(x)-(x<0?4:0)}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="middle" fill="${ink}">${MM(x)}</text>`});
+ yt.forEach(y=>{if(y)s+=`<text x="${sx(0)-7}" y="${sy(y)+fs*.33}" font-size="${fs}" text-anchor="end" fill="${ink}">${MM(y)}</text>`});
+ s+=`<text x="${sx(0)-7}" y="${sy(0)+fs+1}" font-size="${fs}" text-anchor="end" fill="${ink}">0</text><text x="${W-16}" y="${sy(0)-10}" font-size="24" font-style="italic" fill="${ink}">x</text><text x="${sx(0)+12}" y="24" font-size="24" font-style="italic" fill="${ink}">y</text><g clip-path="url(#cp)">`;
+ const A=[];
+ (o.items||[]).forEach(t=>{const c=t.col||'#3C4090',da=t.dash?'stroke-dasharray="10 7"':'';
+  if(t.fn){const N=1400,a=t.from??(x0-(x1-x0)*.05),b=t.to??(x1+(x1-x0)*.05);let d='',pen=0,py=null;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=t.fn(x);
+    if(!isFinite(y)||(t.cut!==undefined&&py!==null&&(x-(b-a)/N-t.cut)*(x-t.cut)<=0)){pen=0;py=isFinite(y)?y:null;if(!isFinite(y))continue}
+    const yy=Math.max(-900,Math.min(H+900,sy(y)));d+=(pen?'L':'M')+sx(x).toFixed(1)+','+yy.toFixed(1);pen=1;py=y}
+   s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${t.w||4.5}" ${da}/>`}
+  if(t.v!==undefined)s+=`<line x1="${sx(t.v)}" x2="${sx(t.v)}" y1="0" y2="${H}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.h!==undefined)s+=`<line y1="${sy(t.h)}" y2="${sy(t.h)}" x1="0" x2="${W}" stroke="${c}" stroke-width="3" ${da}/>`;
+  if(t.seg)s+=`<line x1="${sx(t.seg[0][0])}" y1="${sy(t.seg[0][1])}" x2="${sx(t.seg[1][0])}" y2="${sy(t.seg[1][1])}" stroke="${c}" stroke-width="${t.w||4}" ${da}/>`;
+  if(t.raw)s+=t.raw(sx,sy);
+  if(t.pt)A.push(`<circle cx="${sx(t.pt[0])}" cy="${sy(t.pt[1])}" r="${t.r||8}" fill="${c}" ${t.id?`data-id="${t.id}" style="cursor:grab"`:''}/>`);
+  if(t.label){const q=t.at||t.pt;A.push(`<text x="${sx(q[0])+(t.dx??12)}" y="${sy(q[1])+(t.dy??-12)}" font-size="${t.fs||24}" font-weight="bold" fill="${c}" text-anchor="${t.anchor||'start'}">${t.label}</text>`)}
+ });
+ s+='</g>'+A.join('')+'</svg>';el.innerHTML=s;return {sx,sy,W,H,ix:X=>x0+(X-p)/(W-2*p)*(x1-x0),iy:Y=>y0+(H-p-Y)/(H-2*p)*(y1-y0)}}
+let raf=0;function tween(ms,f,done){cancelAnimationFrame(raf);const t0=performance.now();(function st(){let u=Math.min(1,(performance.now()-t0)/ms);f(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);if(u<1)raf=requestAnimationFrame(st);else if(done)done()})()}
+// question navigation: load(i) shows question i, reveal(i,k) shows click k and returns the number of clicks of question i
+let Qi=0,Qk=0,Qn=1,Qh={};
+function nav(h){Qh=h;Qn=h.n;Qi=0;$('#show').onclick=()=>{if(Qk<Qh.clicks(Qi)){Qk++;Qh.reveal(Qi,Qk)}navd()};$('#next').onclick=()=>goq((Qi+1)%Qn);goq(0)}
+function goq(i){cancelAnimationFrame(raf);Qi=i;Qk=0;Qh.load(i);navd()}
+function navd(){$('#dots').innerHTML=Qn>1?[...Array(Qn)].map((_,j)=>`<i class="${j==Qi?'on':j<Qi?'done':''}" data-j="${j}"></i>`).join(''):'';$$('#dots i').forEach(d=>d.onclick=()=>goq(+d.dataset.j));$('#show').disabled=Qk>=Qh.clicks(Qi);$('#next').style.display=Qn>1?'':'none';$('#next').textContent=Qi==Qn-1?'Start again':'Next ▶'}
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();$('#show').disabled?$('#next').click():$('#show').click()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();goq((Qi+Qn-1)%Qn)}});
+function tabs(fs){$$('.tabs .btn').forEach((b,i)=>b.onclick=()=>{$$('.tabs .btn').forEach((c,j)=>c.classList.toggle('ghost',i!=j));fs[i]()});fs[0]()}
+
+
+const NV='#3C4090',RD='#D7263D',BU='#1F6FC4',GN='#1d8a4e',OR='#F0A23B';
+const svg=(s,W=610,H=520)=>`<svg viewBox="0 0 ${W} ${H}" font-family="Calibri,Carlito,sans-serif">${s}</svg>`,G=s=>{$('#g').innerHTML=s};
+const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="28" font-weight="bold" fill="${NV}" text-anchor="middle" ${o}>${t}</text>`;
+const nr=(n,s)=>`<span class="ix">${n}</span>${rt(s)}`;
+const hd=(i,t,n)=>{$('#task').innerHTML=(i===null?'':`<span class="qn">${i+1}</span> `)+t;const e=$('#nt');if(e)e.innerHTML=n||''};
+const put=(a,k,e='#w')=>{$(e).innerHTML=a.slice(0,k).map((t,j)=>`<div class="ln${j==k-1?' new':''}">${t}</div>`).join('')};
+function QA(Z,dr){nav({n:Z.length,clicks:i=>Z[i].s.length,load(i){hd(i,Z[i].t,Z[i].n);put([],0);dr(i,0)},reveal(i,k){put(Z[i].s,k);dr(i,k)}})}
+function DU(Z){nav({n:Z.length,clicks:i=>Math.max(Z[i].a.length,Z[i].b.length)+(Z[i].c?1:0),load(i){const z=Z[i];hd(i,z.t);$('#qa').innerHTML=z.A;$('#qb').innerHTML=z.B;put([],0,'#wa');put([],0,'#wb');put([],0)},reveal(i,k){const z=Z[i],m=Math.max(z.a.length,z.b.length);put(z.a,Math.min(k,z.a.length),'#wa');put(z.b,Math.min(k,z.b.length),'#wb');put([z.c],k>m?1:0)}})}
+// cards that turn over: F=[[front,back]...]
+let cdT=0;function flip(F,cols,task,sec){let left=sec;clearInterval(cdT);const open=new Set();
+ const dr=()=>{$('#B').className='fl';$('#B').style.gridTemplateColumns=`repeat(${cols},1fr)`;$('#B').innerHTML=F.map((f,j)=>`<button class="cell${open.has(j)?' ok2':''}" data-j="${j}"><span>${f[0]}</span>${open.has(j)?`<span>=</span><span class="ok">${f[1]}</span>`:''}</button>`).join('');$$('#B .cell').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;open.has(j)?open.delete(j):open.add(j);dr()})};
+ nav({n:1,clicks:()=>F.length,load(){open.clear();hd(null,task);dr()},reveal(i,k){open.add([...F.keys()].find(j=>!open.has(j))??0);dr()}});
+ const c=$('#cd');c.textContent=`Start ${sec} seconds`;c.onclick=()=>{clearInterval(cdT);left=sec;c.textContent=left+' s';cdT=setInterval(()=>{left--;c.textContent=left>0?left+' s':'Boards up!';if(left<=0)clearInterval(cdT)},1000)}}
+
+const f=fr,mx=(n,a,b)=>n+fr(a,b),s2=t=>t+'<sup>2</sup>',s3=t=>t+'<sup>3</sup>';
+const RR=t=>`<b class="ok">Right. ✓</b> ${t}`,WW=t=>`<b class="no">Wrong. ✗</b> ${t}`,T_=t=>`<b class="ok">True.</b> ${t}`,F_=t=>`<b class="no">False.</b> ${t}`;
+const SM='style="font-size:26px"',ST='style="text-anchor:start"';
+// number line from a to b; J=[[from,to,colour,label]], D=dots
+const NL=(a,b,J=[],D=[],o={})=>{const st=o.st||1,y=o.y||300,u=530/(b-a),X=v=>40+(v-a)*u,sh=v=>(+v.toFixed(2)+'').replace('-','−');let s=`<line x1="12" x2="598" y1="${y}" y2="${y}" stroke="${NV}" stroke-width="4"/>`;
+ for(let i=0;i<=Math.round((b-a)/st);i++){const v=a+i*st;s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${y-10}" y2="${y+10}" stroke="${NV}" stroke-width="3"/>`;if(!o.ev||Math.round(v)%o.ev==0)s+=tx(X(v),y+46,sh(v),SM+(Math.abs(v)<1e-9?` fill-opacity="1"`:''))}
+ J.forEach(([p,q,c,l],i)=>{const h=Math.min(110,34+Math.abs(q-p)*u*.45),m=(X(p)+X(q))/2,d=q>p?1:-1,yy=y-12;s+=`<path d="M${X(p)},${yy} Q${m},${yy-2*h} ${X(q)},${yy}" fill="none" stroke="${c||RD}" stroke-width="4"/><path d="M${X(q)},${yy} l${-13*d},-9 l${4*d},-9 z" fill="${c||RD}" stroke="${c||RD}" stroke-width="3"/>`;if(l)s+=tx(m,yy-h-14,l,`style="fill:${c||RD};font-size:28px"`)});
+ D.forEach(([v,c])=>s+=`<circle cx="${X(v)}" cy="${y}" r="11" fill="${c||GN}"/>`);return s+(o.t?tx(305,440,o.t):'')};
+const $H=$('#HH');const M=TPL=>{$H.innerHTML=TPL};
+
+const TPS=`<div class="stage"><div class="left"><div class="card"><div id="task"></div><div id="nt" class="w"></div></div><div class="card" id="cs"><div class="w" id="w"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div></div><div id="g"></div></div>`,TPD=`<div class="card"><div id="task"></div></div><div class="duo"><div class="card"><div class="ph">Partner A</div><div class="big" id="qa"></div><div class="w" id="wa"></div></div><div class="card"><div class="ph">Partner B</div><div class="big" id="qb"></div><div class="w" id="wb"></div></div></div><div class="card" id="cs" style="display:none"><div class="w" id="w"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div>`;
+const EQP=(x0,x1,y0)=>({x0,x1,y0,y1:y0+(x1-x0)*468/558,fs:22});          // same unit on both axes
+const PL=(V,it)=>plot($('#g'),{...V,items:it});
+const L_=(m,b,o={})=>({fn:x=>m*x+b,...o}),P_=(x,y,o={})=>({pt:[x,y],col:RD,r:10,...o});
+const ST_=(x,y,w,h,a,b,o={})=>[{seg:[[x,y],[x+w,y]],col:OR,w:6},{seg:[[x+w,y],[x+w,y+h]],col:GN,w:6},{at:[x+w/2,y],pt:[x+w,y],col:'#B8690A',label:a,dx:0,dy:h>0?28:-12,anchor:'middle',r:0},{at:[x+w,y+h/2],pt:[x+w,y+h],col:GN,label:b,dx:12,dy:8,r:7}];
+// table with arrows: a = text above, b = text below, hl = highlighted column, w = columns used per arrow
+const XT=(xs,ys,o={})=>{const n=xs.length,w=Math.min(84,500/n),x0=(610-(n+1)*w)/2+w,y=o.y||200,nx=o.nx||'x',ny=o.ny||'y';let s=`<rect x="${x0-w}" y="${y}" width="${w}" height="112" fill="#eceaf7"/>`;if(o.hl!==undefined)s+=`<rect x="${x0+o.hl*w}" y="${y}" width="${w}" height="112" fill="#FFF3C4"/>`;
+ for(let i=-1;i<=n;i++)s+=`<line x1="${x0+i*w}" x2="${x0+i*w}" y1="${y}" y2="${y+112}" stroke="${NV}" stroke-width="2.5"/>`;[0,56,112].forEach(d=>s+=`<line x1="${x0-w}" x2="${x0+n*w}" y1="${y+d}" y2="${y+d}" stroke="${NV}" stroke-width="2.5"/>`);
+ s+=tx(x0-w/2,y+38,nx,'style="font-style:italic"')+tx(x0-w/2,y+94,ny,'style="font-style:italic"');xs.forEach((v,i)=>s+=tx(x0+(i+.5)*w,y+38,MM(v))+tx(x0+(i+.5)*w,y+94,MM(ys[i])));
+ const ar=(i,up,t,c)=>{const p=x0+(i+.5)*w+6,q=p+w-12,Y=up?y-6:y+118,d=up?-1:1;return `<path d="M${p},${Y} Q${(p+q)/2},${Y+d*52} ${q},${Y}" fill="none" stroke="${c}" stroke-width="3.5"/><path d="M${q},${Y} l-13,${d*5} l9,${d*9} z" fill="${c}"/>`+tx((p+q)/2,Y+(up?-34:54),t,`style="fill:${c};font-size:26px"`)};
+ for(let i=0;i<n-1;i++){if(o.a)s+=ar(i,1,o.a,OR.replace('F0A23B','B8690A'));if(o.b)s+=ar(i,0,Array.isArray(o.b)?o.b[i]:o.b,GN)}return svg(s+(o.t?tx(305,440,o.t,'style="font-size:34px"'):''))};
+// both sides of an equation with arrows, as in the book. {..} = under a yellow rectangle, one per click (order: operation, next line)
+const sub=s=>s.replace(/[{}]/g,'');
+const CH=(E,O,k,o={})=>{const n=E.length,gp=o.gp||(n>4?84:n>3?96:112),y0=(440-(n-1)*gp)/2-(o.t?26:0),fz=o.fz||36;let id=0,h='',s='';const cov=t=>t.replace(/\{([^}]*)\}/g,(m,a)=>{const j=++id;return `<span class="yb${j<=k?' op':''}" data-y="${j}">${a}</span>`});
+ for(let i=0;i<n;i++){if(!o.y&&i>k)break;const y=y0+i*gp;if(i){const a=y-gp+4,b=y-6;if(O[i-1])s+=[1,-1].map(d=>{const X=v=>d>0?v:610-v;return `<path d="M${X(172)},${a} H${X(100)} V${b-20} L${X(150)},${b-3}" fill="none" stroke="#8a8ca8" stroke-width="3.5" stroke-dasharray="5 6"/><path d="M${X(166)},${b+3} l${-20*d},2 l${9*d},-17 z" fill="#8a8ca8"/>`}).join('');
+   const op=o.y?cov(O[i-1]):O[i-1],r=op.replace(/data-y/g,'data-z');h+=`<div class="op_" style="left:0;width:92px;text-align:right;top:${y-gp/2-22}px">${op}</div><div class="op_" style="left:518px;width:92px;top:${y-gp/2-22}px">${r}</div>`}
+  h+=`<div class="eq_" style="top:${y-32}px;font-size:${fz}px"><span>${o.y?cov(E[i]):sub(E[i])}</span></div>`}
+ if(o.t&&(o.y?k>=id:k>=n-1))h+=`<div class="eq_ ok" style="top:376px;font-size:28px"><span>${o.t}</span></div>`;
+ G(`<div class="ch_"><svg viewBox="0 0 610 520" style="position:absolute;inset:0;width:610px;height:520px">${s}</svg>${h}</div>`);return id};
+const nY=(E,O)=>(E.join('')+O.join('')).split('{').length-1;
+const YEL=Z=>()=>{M(TPS);let ex=0;nav({n:Z.length,clicks:i=>nY(Z[i].E,Z[i].O),load(i){hd(i,'What is underneath the yellow rectangles?','Write the whole calculation on your whiteboard. Do the same on both sides.');put([],0);CH(Z[i].E,Z[i].O,0,{y:1,t:Z[i].c})},reveal(i,k){CH(Z[i].E,Z[i].O,k,{y:1,t:Z[i].c});if(k>=nY(Z[i].E,Z[i].O))put([`The solution is <b>${sub(Z[i].E[Z[i].E.length-1])}</b>.`,'Check the solution in the first equation.'],2)}})};
+// balance: L and R = {x,u}; o.gl, o.gr = weights that go away; o.a = 0..1 (gone); o.tilt in degrees (+ = right side down)
+const WX=(x,y,a=1)=>`<g opacity="${a}"><rect x="${x}" y="${y}" width="46" height="46" rx="5" fill="#F5B971" stroke="${NV}" stroke-width="3"/><text x="${x+23}" y="${y+33}" font-size="32" font-style="italic" font-weight="bold" fill="${NV}" text-anchor="middle">x</text></g>`,W1=(x,y,a=1)=>`<g opacity="${a}"><rect x="${x}" y="${y}" width="33" height="33" rx="4" fill="#DDE6F8" stroke="${NV}" stroke-width="2.5"/><text x="${x+16.5}" y="${y+25}" font-size="25" font-weight="bold" fill="${NV}" text-anchor="middle">1</text></g>`;
+const PILE=(cx,yb,p,g={x:0,u:0},a=0)=>{let s='';const tX=p.x+(g.x||0),tU=p.u+(g.u||0),rx=Math.ceil(tX/4);for(let i=0;i<tX;i++){const r=Math.floor(i/4),c=Math.min(4,tX-r*4),d=i>=p.x;s+=WX(cx-c*25+(i%4)*50+2,yb-48*(r+1)-(d?a*70:0),d?1-a:1)}for(let i=0;i<tU;i++){const r=Math.floor(i/6),c=Math.min(6,tU-r*6),d=i>=p.u;s+=W1(cx-c*18+(i%6)*36+1.5,yb-48*rx-35*(r+1)-(d?a*70:0),d?1-a:1)}return s};
+const PANS=(t,l,r,o='')=>{const A=t*Math.PI/180,c=Math.cos(A)*165,q=Math.sin(A)*165,pan=(x,y,h)=>`<path d="M${x},${y} L${x-112},${y+215} M${x},${y} L${x+112},${y+215}" stroke="#8a8ca8" stroke-width="3"/><path d="M${x-120},${y+215} h240 q-20,34 -60,34 h-120 q-40,0 -60,-34 z" fill="${NV}"/>`+h(x,y+213);
+ return svg(`<path d="M305,110 V470" stroke="${NV}" stroke-width="10"/><path d="M225,484 h160 l-30,-24 h-100 z" fill="${NV}"/><line x1="${305-c}" y1="${110-q}" x2="${305+c}" y2="${110+q}" stroke="${NV}" stroke-width="10" stroke-linecap="round"/><circle cx="305" cy="110" r="14" fill="${OR}" stroke="${NV}" stroke-width="4"/>`+pan(305-c,110-q,l)+pan(305+c,110+q,r)+o)};
+const BL=(L,R,o={})=>PANS(o.tilt||0,(x,y)=>PILE(x,y,L,o.gl,o.a||0),(x,y)=>PILE(x,y,R,o.gr,o.a||0),o.t?tx(305,50,o.t,'style="font-size:34px"'):'');
+const eqs=p=>[p.x?(p.x>1?p.x:'')+'x':'',p.u?p.u:''].filter(Boolean).join(' + ')||'0';
+const op_=(e,o)=>`${e}<span class="opn">${o} on both sides</span>`;
+const PAR=R=>()=>{M(TPD);DU(R.map(r=>({t:r[4]||'Solve the equation. Then swap whiteboards and check.',A:r[0],a:r[1],B:r[2],b:r[3]})))};
+const F1=(a,b)=>f(a,b),mv=(p,c)=>`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="${c}"/>`;
+const mouse=e=>{const v=$('#g svg'),r=v.getBoundingClientRect(),[,,W,Hh]=v.getAttribute('viewBox').split(' ').map(Number),k=Math.max(W/r.width,Hh/r.height);return [(e.clientX-r.left-(r.width-W/k)/2)*k,(e.clientY-r.top-(r.height-Hh/k)/2)*k]};
+const xt=(xs,ys)=>`<table class="nt t6"><tr><th><i>x</i></th>${xs.map(v=>`<td>${MM(v)}</td>`).join('')}</tr><tr><th><i>y</i></th>${ys.map(v=>`<td>${MM(v)}</td>`).join('')}</tr></table>`;
+
+const PU='#7A4FC0',OG='#B8690A',TPW=`<div class="card"><div id="task"></div><div id="nt" class="w"></div></div><div class="card" id="cs"><div id="B"></div></div><div class="bar2"><button class="btn" id="show">Show me</button><button class="btn ghost" id="next">Next ▶</button><span class="dots" id="dots"></span><span id="msg" style="font-size:28px"></span></div>`;
+const cv=document.createElement('canvas').getContext('2d'),mw=(t,s)=>{cv.font=`bold ${s}px Calibri,Carlito,sans-serif`;return cv.measureText(t).width},pl=t=>t.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
+const RP=(a,k,z=42)=>`<div class="rp" style="font-size:${z}px">${a.slice(0,k).map((t,i)=>`<div class="${i==k-1?'new':''}">${t}</div>`).join('')}</div>`;
+const RUN=Z=>()=>{M(TPS);QA(Z,(i,k)=>{const h=Z[i].g(k);if(typeof h=='string')G(h)})};
+const GAP=(L,t,n,z)=>()=>{M(TPW);const N=L.join('').split('{').length-1,dr=k=>{let id=0;$('#B').innerHTML=L.map(l=>`<div class="gl" style="font-size:${z||38}px">${l.replace(/\{([^}]*)\}/g,(m,a)=>++id<=k?`<b class="gp op${id==k?' new':''}">${a}</b>`:`<b class="gp">${a}</b>`)}</div>`).join('')};nav({n:1,clicks:()=>N,load(){hd(null,t,n);dr(0)},reveal(i,k){dr(k)}})};
+const ANS=Q=>()=>{M(TPW);const dr=(i,k)=>{$('#B').innerHTML=Q[i][1].slice(0,k).map((l,j)=>`<div class="gl${j==k-1?' new':''}" style="font-size:34px">${l}</div>`).join('')};nav({n:Q.length,clicks:i=>Q[i][1].length,load(i){hd(i,Q[i][0],Q[i][2]||'');dr(i,0)},reveal:dr})};
+// chain of equations with arrows on both sides, as in the book; the arrows follow the width of the lines
+const CQ=(E,O,k,o={})=>{const n=E.length,gp=o.gp||(n>5?74:n>4?86:n>3?98:112),Hh=440,y0=(Hh-(n-1)*gp)/2-(o.t?22:0),fz=o.fz||34,w=E.map(e=>mw(pl(e),fz)/2+14+(e.includes('rt')?12:0));let h='',s='';
+ for(let i=0;i<=Math.min(k,n-1);i++){const y=y0+i*gp;if(i&&O[i-1]){const a=y-gp+6,b=y-4,xa=305-w[i-1],xb=305-w[i],xs=Math.min(xa,xb)-26,op=O[i-1];
+   s+=[1,-1].map(d=>{const X=v=>d>0?v:610-v;return `<path d="M${X(xa)},${a} H${X(xs)} V${b-18} L${X(xb-16)},${b-2}" fill="none" stroke="#8a8ca8" stroke-width="3.5" stroke-dasharray="5 6"/><path d="M${X(xb-2)},${b+4} l${-20*d},2 l${9*d},-17 z" fill="#8a8ca8"/>`}).join('');
+   h+=`<div class="op_" style="left:0;width:${xs-8}px;text-align:right;top:${y-gp/2-22}px">${op}</div><div class="op_" style="left:${618-xs}px;top:${y-gp/2-22}px">${op}</div>`}
+  h+=`<div class="eq_${i==k?' new':''}" style="top:${y-32}px;font-size:${fz}px"><span>${E[i]}</span></div>`}
+ if(o.t&&k>=n)h+=`<div class="eq_ ok" style="top:384px;font-size:27px"><span>${o.t}</span></div>`;
+ return `<div class="ch_"><svg viewBox="0 0 610 440" style="position:absolute;inset:0;width:610px;height:440px">${s}</svg>${h}</div>`};
+const EQ=(e,E,O,s,c,o={})=>({t:o.q||'Solve the equation by rearranging it.',n:`<span class="q6">${e}</span>`,s,g:k=>k?CQ([e,...E],O,k,{t:c,...o}):''});
+// two solutions in two columns: T = lines on top, A and B = the two branches, k = clicks
+const BR=(T,A,B,k,e)=>{const t=T.slice(0,k),r=Math.max(0,k-T.length),col=L=>L.slice(0,r).map(l=>`<div>${l}</div>`).join('');return `<div class="br_"><div class="tp_">${t.map(l=>`<div>${l}</div>`).join('')}</div><div class="cl_">${r?`<div>${col(A)}</div><div class="or_">or</div><div>${col(B)}</div>`:''}</div><div class="ok en_">${e&&r>A.length?e:''}</div></div>`};
+const ZP=(q,T,A,B,s,e,t)=>({t:t||'Solve the equation. Use the zero product property.',n:`<span class="q6">${q}</span>`,s,g:k=>k?BR(T,A,B,k,e):''});
+const GR=(V,it)=>{G("");PL(V,it);const r=document.querySelector(".shd");if(r){const c=r.closest("[clip-path]"),s=r.ownerSVGElement,g=document.createElementNS("http://www.w3.org/2000/svg","g");if(c)g.setAttribute("clip-path",c.getAttribute("clip-path"));g.append(r);s.prepend(g)}};
+const sqr=t=>s2('('+t+')'),x2=s2('x'),OK=t=>`<b class="ok">${t}</b>`;
+const SL1=(l,a,b,st=1)=>`<div class="card" style="flex:none"><div class="sl"><span id="xl">${l}</span><input type="range" id="sx" min="${a}" max="${b}" step="${st}"></div></div>`;
+// the product (x − 1)(x + 3) with a slider
+const ZERO=()=>{M(TPS);let x=4;$('#cs').insertAdjacentHTML('beforebegin',SL1('',-5,5));const dr=()=>{$('#sx').value=x;$('#xl').innerHTML='<i>x</i> = '+X(x);const a=x-1,b=x+3,z=a*b==0;
+ const bx=(l,v,c)=>`<div class="bx_${c?' z_':''}"><div>${l}</div><b>${MM(v)}</b></div>`;G(`<div class="rp" style="gap:26px"><div style="font-size:40px">(x − 1) · (x + 3)</div><div class="bxs">${bx('x − 1',a,!a)}<span>·</span>${bx('x + 3',b,!b)}<span>=</span>${bx('product',a*b||0,z)}</div><div style="font-size:30px;min-height:40px">${`(${X(x)} − 1) · (${X(x)} + 3) = ${MM(a*b||0)}`}</div></div>`)};
+ $('#sx').oninput=e=>{x=+e.target.value;dr()};
+ nav({n:1,clicks:()=>4,load(){x=4;hd(null,'Write down a multiplication with outcome 0. What do you notice?','For which values of <i>x</i> is (x − 1)(x + 3) equal to 0?');put([],0);dr()},reveal(i,k){x=k==2?1:k>2?-3:x;dr();put(['If a product is 0, at least one of the factors is 0.','x − 1 = 0, so <b>x = 1</b>.','x + 3 = 0, so <b>x = −3</b>.','This is the <b>zero product property</b>.'],k)}})};
+
+const FA=GAP([[`2${x2} + 10x`,'2x({x} + {5})'],[`x − ${x2}`,'x({1} − {x})'],[`27${x2} + 9x`,'{9x}({3x} + {1})'],[`−2${s2('a')} − 10a`,'{−2a}({a} + {5})'],[`26${x2} − 13x`,'{13x}({2x} − {1})']].map(([e,a],i)=>`<span class="n">${i+1}</span><span class="e" style="width:250px">${e}</span>= &nbsp;${a}`),'Factorise. Which factor can you take out?','Write the whole line on your whiteboard. Expand to check it.',40);
+const W3=[ZP('(x − 1)(x + 3) = 0',['(x − 1) · (x + 3) = 0'],['x − 1 = 0','x = 1'],['x + 3 = 0','x = −3'],['There is a hidden multiplication sign.','The product is 0, so one of the factors is 0.','Solve both equations.'],''),ZP('x(x + 3) = 0',['x · (x + 3) = 0'],['x = 0','x = 0'],['x + 3 = 0','x = −3'],['There is a hidden multiplication sign again. The factors are x and x + 3.','One of the factors is 0.','The solutions are <b>x = 0 or x = −3</b>.'],''),ZP('(2x + 10)(x − 7) = 0',['(2x + 10) · (x − 7) = 0'],['2x + 10 = 0','2x = −10','x = −5'],['x − 7 = 0','x = 7','x = 7'],['The factors are 2x + 10 and x − 7.','One of the factors is 0.','The first equation needs two steps.','The solutions are <b>x = −5 or x = 7</b>.'],'')];
+const FQ=(q,f1,A,B,s)=>ZP(q,f1,A,B,s,'','Solve by factorising.');
+const F13=FQ(`26${x2} = 13x`,[`26${x2} − 13x = 0`,'13x(2x − 1) = 0'],['13x = 0','x = 0'],['2x − 1 = 0',`x = ${f(1,2)}`],['Subtract 13x from both sides, so the right side is 0.','Factorise: take out 13x.','One of the factors is 0.',`The solutions are <b>x = 0 or x = ${f(1,2)}</b>.`]);
+
+const pr=(...a)=>a;
+tabs([FA,RUN([FQ(`${x2} + 6x = 0`,['x(x + 6) = 0'],['x = 0','x = 0'],['x + 6 = 0','x = −6'],['Factorise: take out <i>x</i>.','One of the factors is 0.','The solutions are <b>x = 0 or x = −6</b>.']),FQ(`5${x2} − 20x = 0`,['5x(x − 4) = 0'],['5x = 0','x = 0'],['x − 4 = 0','x = 4'],['Factorise: take out 5x.','One of the factors is 0.','The solutions are <b>x = 0 or x = 4</b>.']),F13]),
+PAR([[`${x2} + 7x = 0`,['x(x + 7) = 0','x = 0 or x + 7 = 0','<b>x = 0 or x = −7</b>'],`${x2} − 4x = 0`,['x(x − 4) = 0','x = 0 or x − 4 = 0','<b>x = 0 or x = 4</b>']],[`3${x2} + 12x = 0`,['3x(x + 4) = 0','3x = 0 or x + 4 = 0','<b>x = 0 or x = −4</b>'],`8${x2} − 16x = 0`,['8x(x − 2) = 0','8x = 0 or x − 2 = 0','<b>x = 0 or x = 2</b>']],[`4${x2} = 2x`,[`4${x2} − 2x = 0`,'2x(2x − 1) = 0','2x = 0 or 2x = 1',`<b>x = 0 or x = ${f(1,2)}</b>`],`9${x2} = 3x`,[`9${x2} − 3x = 0`,'3x(3x − 1) = 0','3x = 0 or 3x = 1',`<b>x = 0 or x = ${f(1,3)}</b>`]]])]);
+</script>
+<script>/* fit: never scroll, scale the whole 1280x720 activity to the window (one factor, like the lesson) */
+(function(){var b=document.body;function fit(){var z=Math.min(innerWidth/1280,innerHeight/720);b.style.zoom=z;
+b.style.marginLeft=Math.max(0,(innerWidth/z-1280)/2)+'px';b.style.marginTop=Math.max(0,(innerHeight/z-720)/2)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();})();
+</script></body></html>
