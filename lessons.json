@@ -3059,5 +3059,86 @@
   "ex": "53",
   "href": "2VTb/7.4A-proving-similarity-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.1 A",
+  "title": "Percentages by multiplying",
+  "ex": "6",
+  "href": "3HT/7.1A-percentages-by-multiplying-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.1 B",
+  "title": "A percentage of a percentage",
+  "ex": "14",
+  "href": "3HT/7.1B-percentage-of-a-percentage-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.2 A",
+  "title": "Exponential growth and decay",
+  "ex": "25",
+  "href": "3HT/7.2A-exponential-growth-and-decay-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.2 B",
+  "title": "Investigating growth in a table",
+  "ex": "31",
+  "href": "3HT/7.2B-investigating-growth-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.3 A",
+  "title": "Exponential formulas",
+  "ex": "39",
+  "href": "3HT/7.3A-exponential-formulas-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.3 B",
+  "title": "Exponential growth over periods",
+  "ex": "46",
+  "href": "3HT/7.3B-growth-over-periods-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.4 A",
+  "title": "Exponential curves",
+  "ex": "58",
+  "href": "3HT/7.4A-exponential-curves-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.4 B",
+  "title": "Drawing exponential curves",
+  "ex": "63",
+  "href": "3HT/7.4B-drawing-exponential-curves-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 7,
+  "lesson": "7.5 A",
+  "title": "Exponential equations",
+  "ex": "71",
+  "href": "3HT/7.5A-exponential-equations-lesson.html",
+  "kind": "lesson"
  }
 ]

@@ -3440,5 +3440,95 @@
   ],
   "ch": 7,
   "hw": "Chapter 7: assignments 53, 54, 55, 56, 57"
+ },
+ "3HT/7.1A": {
+  "when": null,
+  "motiv": [
+   "Take care of the pennies and the pounds will take care of themselves.",
+   "English proverb",
+   "Do you want to go back to the old price? Then divide by the multiplier."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 6, 7, 8, 9, 10, 11, 12, 13"
+ },
+ "3HT/7.1B": {
+  "when": null,
+  "motiv": [
+   "Penny wise, pound foolish.",
+   "English proverb",
+   "Never add up percentages. Multiply the multipliers."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 14, 15, 16, 17, 18, 19"
+ },
+ "3HT/7.2A": {
+  "when": null,
+  "motiv": [
+   "It snowballs.",
+   "saying",
+   "Ask yourself: do I add the same amount, or do I multiply by the same factor?"
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 25, 26, 27, 28, 29, 30"
+ },
+ "3HT/7.2B": {
+  "when": null,
+  "motiv": [
+   "Numbers do not lie.",
+   "saying",
+   "Check the time intervals first. Are they regular?"
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 31, 32, 33, 34"
+ },
+ "3HT/7.3A": {
+  "when": null,
+  "motiv": [
+   "The sky is not the limit.",
+   "saying",
+   "Do you see a percentage? Turn it into a growth factor first."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 39, 40, 41, 42, 43, 44, 45"
+ },
+ "3HT/7.3B": {
+  "when": null,
+  "motiv": [
+   "Time is money.",
+   "Benjamin Franklin",
+   "Use brackets for a fraction in the exponent when you use your calculator."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 46, 47, 48, 49, 50, 51, 52, 53"
+ },
+ "3HT/7.4A": {
+  "when": null,
+  "motiv": [
+   "What a curveball!",
+   "saying",
+   "Look at the growth factor: greater than 1 is up, between 0 and 1 is down."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 58, 59, 60, 61, 62"
+ },
+ "3HT/7.4B": {
+  "when": null,
+  "motiv": [
+   "Learning never goes in a straight line.",
+   "saying",
+   "Look at the largest value in your table before you choose a scale."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 63, 65, 66, 67"
+ },
+ "3HT/7.5A": {
+  "when": null,
+  "motiv": [
+   "Work smarter, not harder.",
+   "saying",
+   "Learn the powers of 2, 3 and 5 by heart. Then you recognise them quickly."
+  ],
+  "ch": 7,
+  "hw": "Chapter 7: assignments 71, 72, 73, 74, 75"
  }
 }
