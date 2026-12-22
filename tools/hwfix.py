@@ -56,13 +56,15 @@ WHEN = {'1HVT/4.1B': ('51', 'Wed'), '1HVT/4.1C': ('51', 'Thu'), '1HVT/4.2A': ('1
 # Trimester 1 study guides (weeks 34-45, chapters 1 and 2): Frank's P1 Word guides, for the lessons already taught
 import json as _j1
 P1 = _j1.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides_p1.json')))
+# Trimester 3 study guides (weeks 13-25), from Frank's P3 Word guides on Drive; only the classes that are in the file
+P3 = _j1.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides_p3.json')))
 def guide_lines(cls):
     g = open(f'/home/user/lessons/studyguides/{cls}.html').read()
     out = [(w, d, a) for w, L in P1.get(cls, []) if isinstance(L, list) for d, a in L]
     for wk, body in re.findall(r'<tr data-week="([^"]+)"><td class="wk">.*?</td><td colspan="2" class="lines">(.*?)</td>', g, re.S):
         for d, a in re.findall(r'<span class="day">(.*?)</span><span class="asg">(.*?)</span></div>', body):
             out.append((wk, d, a.strip()))
-    return out
+    return out + [(w, d, a) for w, L in P3.get(cls, []) if isinstance(L, list) for d, a in L]
 def due_today(key):
     cls = key.split('/')[0]
     if key not in WHEN: return None
@@ -101,7 +103,7 @@ def guide_weeks(cls):
             weeks.append((wk, None, re.sub(r'<[^>]+>', '', re.search(r'class="brk"[^>]*>(.*?)</td>', tr, re.S).group(1)).strip()))
         else:
             weeks.append((wk, re.findall(r'<span class="day">(.*?)</span><span class="asg">(.*?)</span></div>', tr), None))
-    return weeks
+    return weeks + [(w, [tuple(x) for x in L], None) if isinstance(L, list) else (w, None, L) for w, L in P3.get(cls, [])]
 def guide_block(key):
     cls = key.split('/')[0]; ch = CHK.get(key, CH.get(cls)); wk0, day0 = WHEN[key]
     W = guide_weeks(cls)

@@ -3562,13 +3562,15 @@
   "hw": "Chapter 8: assignments 35, 36, 37, 38, 39, 40"
  },
  "3HT/8.X": {
-  "when": null,
+  "when": [
+   "24",
+   "Thu"
+  ],
   "motiv": [
    "Forewarned is half the victory.",
    "after Miguel de Cervantes",
    "Do every question that you had wrong again tomorrow, without looking at the answers."
   ],
-  "ch": 8,
-  "hw": "Chapter 8: practise the questions that you had wrong in the formative test."
+  "ch": 8
  }
 }
