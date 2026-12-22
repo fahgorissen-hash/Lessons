@@ -109,7 +109,7 @@ def guide_block(key):
     W = guide_weeks(cls)
     txt = lambda w: ' '.join(a for _, a in (w[1] or [])) + (w[2] or '')
     i0 = next(i for i, w in enumerate(W) if f'Ch{ch}:' in txt(w))
-    i1 = next((i for i, w in enumerate(W) if i >= i0 and re.search(rf'Test (week \d: )?(Chapter {ch}\b|Chapters \d.*{ch}\b)', re.sub('<[^>]+>', '', txt(w)))), None)
+    i1 = next((i for i, w in enumerate(W) if i >= i0 and re.search(rf'Test (week \d: )?(Chapter {ch}\b|Chapters [^:]*\b{ch}\b)', re.sub('<[^>]+>', '', txt(w)))), None)
     if i1 is None: i1 = next(i for i, w in enumerate(W) if (i > i0 and 'Test ' in txt(w)) or (i == i0 and 'Test ' in txt(w).split(f'Ch{ch}:', 1)[1]))
     j0 = next(i for i, w in enumerate(W) if w[0] == wk0)
     if j0 > i1:  # a second test in the same chapter: show the weeks after the first test

@@ -2123,7 +2123,8 @@
   "title": "The box method",
   "ex": "52",
   "href": "1HVT/5.3B-the-box-method-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-03-30"
  },
  {
   "class": "1HVT",
@@ -2132,7 +2133,8 @@
   "title": "Pi",
   "ex": "61",
   "href": "1HVT/5.4A-pi-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-03-31"
  },
  {
   "class": "1HVT",
@@ -2141,7 +2143,8 @@
   "title": "Area of a circle",
   "ex": "67",
   "href": "1HVT/5.4B-area-of-a-circle-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-01"
  },
  {
   "class": "1HVT",
@@ -2150,7 +2153,8 @@
   "title": "Volume",
   "ex": "75",
   "href": "1HVT/5.5A-volume-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-02"
  },
  {
   "class": "1HVT",
@@ -2159,7 +2163,8 @@
   "title": "Nine questions about volume",
   "ex": "75",
   "href": "1HVT/5.5B-nine-questions-about-volume-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-02"
  },
  {
   "class": "1HVT",
@@ -2168,7 +2173,8 @@
   "title": "Test prep",
   "ex": "",
   "href": "1HVT/5.X-test-prep-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-06"
  },
  {
   "class": "1HVT",
@@ -2297,7 +2303,8 @@
   "title": "Substitution",
   "ex": "7",
   "href": "1HVT/8.1A-substitution-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-08"
  },
  {
   "class": "1HVT",
@@ -2306,7 +2313,8 @@
   "title": "Adding variables",
   "ex": "13",
   "href": "1HVT/8.1B-adding-variables-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-09"
  },
  {
   "class": "1HVT",
@@ -2315,7 +2323,8 @@
   "title": "Multiplying variables",
   "ex": "19",
   "href": "1HVT/8.1C-multiplying-variables-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-13"
  },
  {
   "class": "1HVT",
@@ -2324,7 +2333,8 @@
   "title": "Expanding brackets",
   "ex": "31",
   "href": "1HVT/8.2A-expanding-brackets-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-15"
  },
  {
   "class": "1HVT",
@@ -2333,7 +2343,8 @@
   "title": "Expanding double brackets",
   "ex": "38",
   "href": "1HVT/8.2B-expanding-double-brackets-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-16"
  },
  {
   "class": "1HVT",
@@ -2342,7 +2353,8 @@
   "title": "Factorising",
   "ex": "55",
   "href": "1HVT/8.3A-factorising-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-12"
  },
  {
   "class": "1HVT",
@@ -2351,7 +2363,8 @@
   "title": "Test prep: practise",
   "ex": "",
   "href": "1HVT/8.X-test-prep-practise-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-21"
  },
  {
   "class": "1HVT",
@@ -2360,7 +2373,8 @@
   "title": "Test prep: formative test",
   "ex": "",
   "href": "1HVT/8.Y-formative-test-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-25"
  },
  {
   "class": "1HVT",
@@ -2369,7 +2383,8 @@
   "title": "Angles in a triangle",
   "ex": "4",
   "href": "1HVT/7.1A-angles-in-a-triangle-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-27"
  },
  {
   "class": "1HVT",
@@ -2378,7 +2393,8 @@
   "title": "Special triangles",
   "ex": "9",
   "href": "1HVT/7.1B-special-triangles-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-28"
  },
  {
   "class": "1HVT",
@@ -2387,7 +2403,8 @@
   "title": "Special quadrilaterals",
   "ex": "21",
   "href": "1HVT/7.2A-special-quadrilaterals-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-01"
  },
  {
   "class": "1HVT",
@@ -2396,7 +2413,8 @@
   "title": "Calculating angles",
   "ex": "37",
   "href": "1HVT/7.3A-calculating-angles-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-04"
  },
  {
   "class": "1HVT",
@@ -2405,7 +2423,8 @@
   "title": "Corresponding angles",
   "ex": "55",
   "href": "1HVT/7.4A-corresponding-angles-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-10"
  },
  {
   "class": "1HVT",
@@ -2414,7 +2433,8 @@
   "title": "Alternate angles",
   "ex": "60",
   "href": "1HVT/7.4B-alternate-angles-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-11"
  },
  {
   "class": "1HVT",
@@ -2423,7 +2443,8 @@
   "title": "Test prep: study the solutions",
   "ex": "",
   "href": "1HVT/7.X-test-prep-solutions-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-17"
  },
  {
   "class": "1HVT",
@@ -2432,7 +2453,8 @@
   "title": "Test prep: mock test",
   "ex": "",
   "href": "1HVT/7.Y-mock-test-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-17"
  },
  {
   "class": "2HT",
@@ -2689,7 +2711,8 @@
   "title": "Pythagoras’ theorem",
   "ex": "6",
   "href": "2HT/5.1A-pythagoras-theorem-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-19"
  },
  {
   "class": "2HT",
@@ -2698,7 +2721,8 @@
   "title": "Calculating sides",
   "ex": "10",
   "href": "2HT/5.1B-calculating-sides-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-20"
  },
  {
   "class": "2VTb",
@@ -2707,7 +2731,8 @@
   "title": "Pythagoras’ theorem",
   "ex": "6",
   "href": "2VTb/5.1A-pythagoras-theorem-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-14"
  },
  {
   "class": "2HT",
@@ -2716,7 +2741,8 @@
   "title": "Auxiliary lines",
   "ex": "21",
   "href": "2HT/5.2A-auxiliary-lines-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-21"
  },
  {
   "class": "2HT",
@@ -2725,7 +2751,8 @@
   "title": "Applying Pythagoras’ theorem",
   "ex": "26",
   "href": "2HT/5.2B-applying-pythagoras-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-21"
  },
  {
   "class": "2VTb",
@@ -2734,7 +2761,8 @@
   "title": "Applying Pythagoras’ theorem",
   "ex": "18",
   "href": "2VTb/5.2A-applying-pythagoras-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-18"
  },
  {
   "class": "2VTb",
@@ -2743,7 +2771,8 @@
   "title": "Pythagoras’ theorem in situations",
   "ex": "26",
   "href": "2VTb/5.2B-pythagoras-in-situations-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-19"
  },
  {
   "class": "2HT",
@@ -2752,7 +2781,8 @@
   "title": "Pythagoras’ theorem in solids",
   "ex": "48",
   "href": "2HT/5.4A-pythagoras-in-solids-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-27"
  },
  {
   "class": "2VTb",
@@ -2761,7 +2791,8 @@
   "title": "Pythagoras’ theorem in solids",
   "ex": "48",
   "href": "2VTb/5.4A-pythagoras-in-solids-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-26"
  },
  {
   "class": "2HT",
@@ -2770,7 +2801,8 @@
   "title": "Practising space diagonals",
   "ex": "54",
   "href": "2HT/5.4B-space-diagonals-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-28"
  },
  {
   "class": "2VTb",
@@ -2779,7 +2811,8 @@
   "title": "The converse of Pythagoras’ theorem",
   "ex": "71",
   "href": "2VTb/5.5A-the-converse-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-02"
  },
  {
   "class": "2HT",
@@ -2788,7 +2821,8 @@
   "title": "Powers of variables",
   "ex": "7",
   "href": "2HT/8.1A-powers-of-variables-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-03-31"
  },
  {
   "class": "2VTb",
@@ -2797,7 +2831,8 @@
   "title": "Powers of variables",
   "ex": "7",
   "href": "2VTb/8.1A-powers-of-variables-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-03-30"
  },
  {
   "class": "2HT",
@@ -2806,7 +2841,8 @@
   "title": "Collecting like terms",
   "ex": "14",
   "href": "2HT/8.1B-collecting-like-terms-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-01"
  },
  {
   "class": "2VTb",
@@ -2815,7 +2851,8 @@
   "title": "Like terms and products",
   "ex": "14",
   "href": "2VTb/8.1B-like-terms-and-products-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-03-31"
  },
  {
   "class": "2HT",
@@ -2824,7 +2861,8 @@
   "title": "Multiplying with variables",
   "ex": "18",
   "href": "2HT/8.1C-multiplying-with-variables-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-02"
  },
  {
   "class": "2HT",
@@ -2833,7 +2871,8 @@
   "title": "Laws of exponents",
   "ex": "28",
   "href": "2HT/8.2A-laws-of-exponents-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-08"
  },
  {
   "class": "2VTb",
@@ -2842,7 +2881,8 @@
   "title": "Laws of exponents",
   "ex": "29",
   "href": "2VTb/8.2A-laws-of-exponents-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-02"
  },
  {
   "class": "2HT",
@@ -2851,7 +2891,8 @@
   "title": "Powers of powers",
   "ex": "35",
   "href": "2HT/8.2B-powers-of-powers-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-09"
  },
  {
   "class": "2VTb",
@@ -2860,7 +2901,8 @@
   "title": "A poster about the laws of exponents",
   "ex": "36",
   "href": "2VTb/8.2B-poster-laws-of-exponents-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-06"
  },
  {
   "class": "2HT",
@@ -2869,7 +2911,8 @@
   "title": "Expanding brackets",
   "ex": "46",
   "href": "2HT/8.3A-expanding-brackets-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-15"
  },
  {
   "class": "2VTb",
@@ -2878,7 +2921,8 @@
   "title": "Expanding brackets",
   "ex": "47",
   "href": "2VTb/8.3A-expanding-brackets-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-07"
  },
  {
   "class": "2HT",
@@ -2887,7 +2931,8 @@
   "title": "A minus sign in front of brackets",
   "ex": "50",
   "href": "2HT/8.3B-a-minus-before-the-brackets-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-16"
  },
  {
   "class": "2HT",
@@ -2896,7 +2941,8 @@
   "title": "Expanding three factors",
   "ex": "53",
   "href": "2HT/8.3C-three-factors-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-16"
  },
  {
   "class": "2VTb",
@@ -2905,7 +2951,8 @@
   "title": "Expanding three factors",
   "ex": "53",
   "href": "2VTb/8.3B-three-factors-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-09"
  },
  {
   "class": "2VTb",
@@ -2914,7 +2961,8 @@
   "title": "Calculating with square roots",
   "ex": "62",
   "href": "2VTb/8.4A-calculating-with-square-roots-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-13"
  },
  {
   "class": "2VTb",
@@ -2923,7 +2971,8 @@
   "title": "Simplifying square roots",
   "ex": "69",
   "href": "2VTb/8.4B-simplifying-square-roots-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-14"
  },
  {
   "class": "2VTb",
@@ -2932,7 +2981,8 @@
   "title": "Completing the square",
   "ex": "80",
   "href": "2VTb/8.5A-completing-the-square-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-16"
  },
  {
   "class": "2VTb",
@@ -2950,7 +3000,8 @@
   "title": "Design your own test question",
   "ex": "",
   "href": "2HT/8.X-design-your-own-test-question-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-12"
  },
  {
   "class": "2HT",
@@ -2959,7 +3010,8 @@
   "title": "Mock test chapter 8",
   "ex": "",
   "href": "2HT/8.Y-mock-test-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-13"
  },
  {
   "class": "2VTb",
@@ -2968,7 +3020,8 @@
   "title": "Mock test chapter 8",
   "ex": "",
   "href": "2VTb/8.X-mock-test-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-11"
  },
  {
   "class": "2HT",
@@ -2977,7 +3030,8 @@
   "title": "Calculating angles",
   "ex": "6",
   "href": "2HT/7.1A-calculating-angles-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-02"
  },
  {
   "class": "2VTb",
@@ -2986,7 +3040,8 @@
   "title": "Calculating angles",
   "ex": "6",
   "href": "2VTb/7.1A-calculating-angles-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-04"
  },
  {
   "class": "2HT",
@@ -2995,7 +3050,8 @@
   "title": "Similarity",
   "ex": "15",
   "href": "2HT/7.2A-similarity-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-03"
  },
  {
   "class": "2VTb",
@@ -3004,7 +3060,8 @@
   "title": "Similarity and calculating sides",
   "ex": "22",
   "href": "2VTb/7.2A-similarity-and-calculating-sides-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-08"
  },
  {
   "class": "2HT",
@@ -3013,7 +3070,8 @@
   "title": "Calculating sides and area",
   "ex": "26",
   "href": "2HT/7.3A-calculating-sides-and-area-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-04"
  },
  {
   "class": "2VTb",
@@ -3022,7 +3080,8 @@
   "title": "Area of enlargements",
   "ex": "37",
   "href": "2VTb/7.3A-area-of-enlargements-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-09"
  },
  {
   "class": "2HT",
@@ -3031,7 +3090,8 @@
   "title": "Volume of enlargements",
   "ex": "42",
   "href": "2HT/7.3B-volume-of-enlargements-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-11"
  },
  {
   "class": "2VTb",
@@ -3040,7 +3100,8 @@
   "title": "Volume of enlargements",
   "ex": "42",
   "href": "2VTb/7.3B-volume-of-enlargements-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-09"
  },
  {
   "class": "2HT",
@@ -3049,7 +3110,8 @@
   "title": "Proving similarity",
   "ex": "53",
   "href": "2HT/7.4A-proving-similarity-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-16"
  },
  {
   "class": "2VTb",
@@ -3058,7 +3120,8 @@
   "title": "Proving similarity",
   "ex": "53",
   "href": "2VTb/7.4A-proving-similarity-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-11"
  },
  {
   "class": "3HT",
@@ -3067,7 +3130,8 @@
   "title": "Percentages by multiplying",
   "ex": "6",
   "href": "3HT/7.1A-percentages-by-multiplying-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-03-31"
  },
  {
   "class": "3HT",
@@ -3076,7 +3140,8 @@
   "title": "A percentage of a percentage",
   "ex": "14",
   "href": "3HT/7.1B-percentage-of-a-percentage-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-02"
  },
  {
   "class": "3HT",
@@ -3085,7 +3150,8 @@
   "title": "Exponential growth and decay",
   "ex": "25",
   "href": "3HT/7.2A-exponential-growth-and-decay-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-08"
  },
  {
   "class": "3HT",
@@ -3094,7 +3160,8 @@
   "title": "Investigating growth in a table",
   "ex": "31",
   "href": "3HT/7.2B-investigating-growth-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-09"
  },
  {
   "class": "3HT",
@@ -3103,7 +3170,8 @@
   "title": "Exponential formulas",
   "ex": "39",
   "href": "3HT/7.3A-exponential-formulas-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-14"
  },
  {
   "class": "3HT",
@@ -3112,7 +3180,8 @@
   "title": "Exponential growth over periods",
   "ex": "46",
   "href": "3HT/7.3B-growth-over-periods-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-04-15"
  },
  {
   "class": "3HT",
@@ -3121,7 +3190,8 @@
   "title": "Exponential curves",
   "ex": "58",
   "href": "3HT/7.4A-exponential-curves-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-12"
  },
  {
   "class": "3HT",
@@ -3130,7 +3200,8 @@
   "title": "Drawing exponential curves",
   "ex": "63",
   "href": "3HT/7.4B-drawing-exponential-curves-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-13"
  },
  {
   "class": "3HT",
@@ -3139,7 +3210,8 @@
   "title": "Exponential equations",
   "ex": "71",
   "href": "3HT/7.5A-exponential-equations-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-05-14"
  },
  {
   "class": "3HT",
@@ -3148,7 +3220,8 @@
   "title": "Counting",
   "ex": "14",
   "href": "3HT/8.2A-counting-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-04"
  },
  {
   "class": "3HT",
@@ -3157,7 +3230,8 @@
   "title": "Functions",
   "ex": "29",
   "href": "3HT/8.3A-functions-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-10"
  },
  {
   "class": "3HT",
@@ -3166,7 +3240,8 @@
   "title": "Families of functions",
   "ex": "35",
   "href": "3HT/8.3B-families-of-functions-lesson.html",
-  "kind": "lesson"
+  "kind": "lesson",
+  "date": "2027-06-11"
  },
  {
   "class": "3HT",
