@@ -3530,5 +3530,45 @@
   ],
   "ch": 7,
   "hw": "Chapter 7: assignments 71, 72, 73, 74, 75"
+ },
+ "3HT/8.2A": {
+  "when": null,
+  "motiv": [
+   "So many choices, so little time.",
+   "saying",
+   "Draw one box for each choice. Write the number of options in the box."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments (14, 15), 16, 17, 18, 19"
+ },
+ "3HT/8.3A": {
+  "when": null,
+  "motiv": [
+   "Garbage in, garbage out.",
+   "saying",
+   "Use brackets when you substitute a negative number."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 29, 30, 31, 32, 33, 34"
+ },
+ "3HT/8.3B": {
+  "when": null,
+  "motiv": [
+   "It runs in the family.",
+   "saying",
+   "The minimum is the y-coordinate of the vertex, not the x-coordinate."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: assignments 35, 36, 37, 38, 39, 40"
+ },
+ "3HT/8.X": {
+  "when": null,
+  "motiv": [
+   "Forewarned is half the victory.",
+   "after Miguel de Cervantes",
+   "Do every question that you had wrong again tomorrow, without looking at the answers."
+  ],
+  "ch": 8,
+  "hw": "Chapter 8: practise the questions that you had wrong in the formative test."
  }
 }

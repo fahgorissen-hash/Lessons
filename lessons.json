@@ -3140,5 +3140,41 @@
   "ex": "71",
   "href": "3HT/7.5A-exponential-equations-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 8,
+  "lesson": "8.2 A",
+  "title": "Counting",
+  "ex": "14",
+  "href": "3HT/8.2A-counting-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 8,
+  "lesson": "8.3 A",
+  "title": "Functions",
+  "ex": "29",
+  "href": "3HT/8.3A-functions-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 8,
+  "lesson": "8.3 B",
+  "title": "Families of functions",
+  "ex": "35",
+  "href": "3HT/8.3B-families-of-functions-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "3HT",
+  "chapter": 8,
+  "lesson": "8.X",
+  "title": "Test prep: formative test chapters 7 and 8",
+  "ex": "",
+  "href": "3HT/8.X-formative-test-lesson.html",
+  "kind": "lesson"
  }
 ]
