@@ -2681,5 +2681,104 @@
   "ex": "",
   "href": "3HT/6.X-formative-test-lesson.html",
   "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 5,
+  "lesson": "5.1 A",
+  "title": "Pythagoras’ theorem",
+  "ex": "6",
+  "href": "2HT/5.1A-pythagoras-theorem-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 5,
+  "lesson": "5.1 B",
+  "title": "Calculating sides",
+  "ex": "10",
+  "href": "2HT/5.1B-calculating-sides-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 5,
+  "lesson": "5.1 A",
+  "title": "Pythagoras’ theorem",
+  "ex": "6",
+  "href": "2VTb/5.1A-pythagoras-theorem-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 5,
+  "lesson": "5.2 A",
+  "title": "Auxiliary lines",
+  "ex": "21",
+  "href": "2HT/5.2A-auxiliary-lines-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 5,
+  "lesson": "5.2 B",
+  "title": "Applying Pythagoras’ theorem",
+  "ex": "26",
+  "href": "2HT/5.2B-applying-pythagoras-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 5,
+  "lesson": "5.2 A",
+  "title": "Applying Pythagoras’ theorem",
+  "ex": "18",
+  "href": "2VTb/5.2A-applying-pythagoras-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 5,
+  "lesson": "5.2 B",
+  "title": "Pythagoras’ theorem in situations",
+  "ex": "26",
+  "href": "2VTb/5.2B-pythagoras-in-situations-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 5,
+  "lesson": "5.4 A",
+  "title": "Pythagoras’ theorem in solids",
+  "ex": "48",
+  "href": "2HT/5.4A-pythagoras-in-solids-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 5,
+  "lesson": "5.4 A",
+  "title": "Pythagoras’ theorem in solids",
+  "ex": "48",
+  "href": "2VTb/5.4A-pythagoras-in-solids-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2HT",
+  "chapter": 5,
+  "lesson": "5.4 B",
+  "title": "Practising space diagonals",
+  "ex": "54",
+  "href": "2HT/5.4B-space-diagonals-lesson.html",
+  "kind": "lesson"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 5,
+  "lesson": "5.5 A",
+  "title": "The converse of Pythagoras’ theorem",
+  "ex": "71",
+  "href": "2VTb/5.5A-the-converse-lesson.html",
+  "kind": "lesson"
  }
 ]

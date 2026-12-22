@@ -3020,5 +3020,115 @@
   ],
   "ch": 6,
   "hw": "Chapter 6: practise the questions that you had wrong in the formative test."
+ },
+ "2HT/5.1A": {
+  "when": null,
+  "motiv": [
+   "All good things come in threes.",
+   "proverb",
+   "Find the right angle first. The side opposite it is the hypotenuse."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 6, 7, 8, 9"
+ },
+ "2HT/5.1B": {
+  "when": null,
+  "motiv": [
+   "Order and neatness are half the work.",
+   "after a Dutch proverb",
+   "Always write the theorem with the letters first. Then fill in the numbers."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 10, 11, 12"
+ },
+ "2VTb/5.1A": {
+  "when": null,
+  "motiv": [
+   "All good things come in threes.",
+   "proverb",
+   "Is the answer for the hypotenuse the longest side? If not, check your calculation."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 6, 7, 8, 9, 10, 11, 12"
+ },
+ "2HT/5.2A": {
+  "when": null,
+  "motiv": [
+   "A little help goes a long way.",
+   "saying",
+   "Draw the auxiliary line as a dashed line. Then you still see the original figure."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 21, 23, 24"
+ },
+ "2HT/5.2B": {
+  "when": null,
+  "motiv": [
+   "A good sketch is better than a long speech.",
+   "attributed to Napoleon Bonaparte",
+   "Make a sketch and write all the lengths that you know in it."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 26, 27, 33"
+ },
+ "2VTb/5.2A": {
+  "when": null,
+  "motiv": [
+   "Draw the line somewhere.",
+   "after an English saying",
+   "Make a sketch. Draw the auxiliary line in a different colour."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 18, 19, 20a, 21, 23, 24"
+ },
+ "2VTb/5.2B": {
+  "when": null,
+  "motiv": [
+   "A problem shared is a problem halved.",
+   "English proverb",
+   "Read the last sentence of the question again. Did you round correctly?"
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 26, 27, 33"
+ },
+ "2HT/5.4A": {
+  "when": null,
+  "motiv": [
+   "Take it one step at a time.",
+   "saying",
+   "Draw the right-angled triangle separately, next to the solid."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 48, 49, 50a, 51"
+ },
+ "2VTb/5.4A": {
+  "when": null,
+  "motiv": [
+   "There is more to it than meets the eye.",
+   "saying",
+   "Keep the square root in your calculation. Round only at the end."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 48, 49, 50a, 51"
+ },
+ "2HT/5.4B": {
+  "when": null,
+  "motiv": [
+   "Repetition is the mother of all learning.",
+   "Latin proverb",
+   "Which face do you use first? Write its name in your calculation."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 54, 55, 56"
+ },
+ "2VTb/5.5A": {
+  "when": null,
+  "motiv": [
+   "Look at it from a different angle.",
+   "saying",
+   "Find the longest side first. That is c."
+  ],
+  "ch": 5,
+  "hw": "Chapter 5: assignments 71, 72, 73, 74"
  }
 }
