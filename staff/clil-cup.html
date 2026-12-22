@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Staff · The CLIL Cup (staff meeting)</title><style>:root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMzQzQwOTAiLz4KICA8cmVjdCB4PSIxMCIgeT0iMTciIHdpZHRoPSI0NCIgaGVpZ2h0PSI3IiByeD0iMy41IiBmaWxsPSIjZmZmIi8+CiAgPHBhdGggZD0iTTIzIDI0IEMyMyAzNCAyMSA0MyAxNiA1MCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgogIDxwYXRoIGQ9Ik00MSAyNCBWNDQgUTQxIDUwIDQ3IDUwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPGNpcmNsZSBjeD0iNTIiIGN5PSIxMiIgcj0iNiIgZmlsbD0iI0Q3MjMyMyIvPgo8L3N2Zz4K"><title>Staff · The CLIL Cup (staff meeting)</title><style>:root{--navy:#3c4090;--ink:#26285e;--muted:#6b6e96;--card:#f7f6fb;--line:#d9d8ea;--red:#d72323;--teal:#0e7c7b;--accent:var(--red);--xr:#d72323;--yb:#1f5fd6}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#1c1d33;font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;color:var(--ink);overflow:hidden}
 #stage{position:absolute;left:50%;top:calc(50% - 41px);width:1280px;height:720px;transform-origin:center center;background:#fff;overflow:hidden}
@@ -164,6 +164,36 @@ section.slide.hwslide{padding-top:82px}
 /* spaced entry ticket: answer beside the options so the 1-5 confidence check fits (Frank 16 Dec) */
 section.spaced .mc>div:last-child{display:flex;flex-wrap:wrap;align-items:center;column-gap:36px}
 section.spaced .mc .q{flex-basis:100%}
+/* 3HT PO 2 tally slide (Frank 16 Dec): answers crossed out one by one, tally marks per class */
+.tallyrow{display:flex;gap:28px;align-items:flex-start}
+.chips{display:grid;grid-template-columns:repeat(5,64px);gap:8px;margin:0}
+.chips .chip{position:relative;display:inline-block;text-align:center;font-size:26px;padding:1px 6px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.chips .strike{position:absolute;left:4px;right:4px;top:50%;height:3px;background:#d72323;transform:rotate(-14deg)}
+table.tally td,table.tally th{font-size:26px;padding:4px 16px}
+table.tally td.tl{width:400px;text-align:left;height:40px}
+.tg{position:relative;display:inline-block;margin-right:22px;height:34px;vertical-align:middle}
+.tm{display:inline-block;width:3px;height:34px;background:var(--ink);margin-right:9px}
+.tm5{position:absolute;left:-4px;top:15px;width:50px;height:3px;background:var(--ink);transform:rotate(-30deg)}
+/* PO "Let's begin" table: room for the Done early row (Frank 16 Dec) */
+section.slide[data-title="Homework: what to do"]{padding-top:84px}
+section.slide[data-title="Homework: what to do"] .title-box{margin:0 0 12px 0!important}
+section.slide[data-title="Homework: what to do"] .t td:first-child{white-space:nowrap}
+section.slide[data-title="Homework: what to do"] .t{width:1168px!important}
+section.slide[data-title="Homework: what to do"] .title-box{position:absolute;left:56px;top:10px;margin:0!important;padding:8px 26px;background:#fff}
+section.slide[data-title="Homework: what to do"]{padding-top:92px}
+/* random name picker: small card, fades out by itself (Frank 17 Dec) */
+#picker{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:80;pointer-events:none;opacity:0;transition:opacity .4s}
+#picker.on{opacity:1}
+#picker .pk{background:#fff;border:3px solid var(--navy);border-radius:16px;padding:10px 36px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#picker .pn{font-size:56px;font-weight:bold;color:var(--navy);line-height:1.15;white-space:nowrap}
+#picker .pn.spin{color:#9a9cc0}
+@media (max-width:1100px){#bar{gap:4px;padding:5px 6px}#bar button,#bar a{padding:6px 7px}}
+#picker .pn.note{font-size:30px;color:var(--ink);font-weight:bold}
+/* seating plan from the private Drive folder */
+.seatwrap{display:flex;align-items:center;justify-content:center;min-height:300px;background:var(--card,#f4f4fa);border-radius:12px}
+.seatwrap img{display:none;max-width:100%}
+.seatwrap.loaded{background:none}.seatwrap.loaded img{display:block}.seatwrap.loaded .seatbtn{display:none}
+.seatbtn{font:inherit;font-size:24px;padding:14px 26px;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
 :root{--accent:#3c4090}</style></head>
 <body><div id="stage">
 <style>
@@ -508,7 +538,10 @@ drawTeams();drawMode();ranking();fetchCup();
 })();
 </script>
 </div>
-<script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#Staff";</script><script>'use strict';
+<script>window.LESSON_CLASS="Staff";</script><script>/* Name picker (Frank 17 Dec): NO student names on this public site. The names live in Frank's private Google Sheet
+   "Name picker - student names (PRIVATE)"; its Apps Script web app gives one class's first names, only with the staff password. */
+window.NAMES_API="https://script.google.com/macros/s/AKfycbwBuBV5PUeicVy7WnCMYaD773xJSEFLzPalTw-AKC6uNzjQUtPPbM6MrRhtdBwcqCPK/exec";
+</script><script>window.LESSON_HOME="https://fahgorissen-hash.github.io/Lessons/#Staff";</script><script>'use strict';
 (function(){
 const stage=document.getElementById('stage');
 const slides=[...stage.querySelectorAll('section.slide')];
@@ -537,7 +570,7 @@ function jump(i){S=Math.max(0,Math.min(slides.length-1,i));K=0;render();}
 // bar
 const bar=document.createElement('div');bar.id='bar';
 bar.innerHTML=`<a id="bhome" href="${window.LESSON_HOME||'../index.html'}" title="All lessons">⌂ All lessons</a><button id="prev" title="Back (←)">◀</button><span id="pos"></span><button id="next" title="Next (→ or space)">▶</button>
-<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="tminus" title="One minute less">−</button><button id="timer" title="Click: start / pause">10:00</button><button id="tplus" title="One minute more">+</button><button id="treset" title="Reset the timer">R</button><button id="bfs">Full screen</button>`;
+<button id="bnotes">Notes</button><button id="bov">Overview</button><button id="bpen">Pen</button><button id="tminus" title="One minute less">−</button><button id="timer" title="Click: start / pause">10:00</button><button id="tplus" title="One minute more">+</button><button id="treset" title="Reset the timer">R</button><button id="bpick" title="Random student: one name per pull">🎲 Name</button><button id="bfs">Full screen</button>`;
 document.body.appendChild(bar);
 const notes=document.createElement('div');notes.id='notes';notes.innerHTML='<h3>Teacher notes</h3><div id="notestext"></div>';document.body.appendChild(notes);
 const ov=document.createElement('div');ov.id='overview';document.body.appendChild(ov);
@@ -598,4 +631,36 @@ const _r=render;render=function(){_r();obs();};
 
 /* wall clock in the top bar (Frank 16 Dec) */
 (function(){function tick(){var d=new Date(),s=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');document.querySelectorAll('section.slide>.clock').forEach(function(e){e.textContent=s})}tick();setInterval(tick,5000);})();
+
+/* PRIVATE DATA (Frank 17 Dec): student names and seating plans are NOT on this public site. They come from Frank's private
+   Google Sheet / Drive folder through its Apps Script (window.NAMES_API), only with the staff password (asked once per computer). */
+async function staffGet(what){const api=window.NAMES_API||'';if(!api)return {ok:false,error:'not set up'};
+ let pw=localStorage.getItem('names-key')||localStorage.getItem('cup')||'';
+ for(let t=0;t<3;t++){if(!pw){pw=prompt(t?'Wrong password. Staff password:':'Staff password (seating plan and name picker):')||'';if(!pw)return {ok:false,error:'no password'};}
+  let j;try{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:pw,cls:window.LESSON_CLASS||'',what:what})});j=await r.json();}
+  catch(e){return {ok:false,error:'no connection'};}
+  if(j&&j.ok){try{localStorage.setItem('names-key',pw);}catch(e){}return j;}
+  pw='';try{localStorage.removeItem('names-key');}catch(e){}}
+ return {ok:false,error:'wrong password'};}
+/* seating plan on slide 1: loads by itself when this computer knows the password, otherwise after a click */
+(function(){document.querySelectorAll('.seatwrap').forEach(w=>{const img=w.querySelector('img'),btn=w.querySelector('.seatbtn');
+ async function load(){btn.textContent='Loading the seating plan…';const j=await staffGet('plan');
+  if(j.ok&&j.plan){img.src=j.plan;w.classList.add('loaded');}else{btn.textContent=j.error==='not set up'?'Seating plan: not set up yet':(j.ok?'No seating plan in the folder yet':'Show the seating plan');}}
+ btn.onclick=e=>{e.stopPropagation();load();};
+ if(window.NAMES_API&&(localStorage.getItem('names-key')||localStorage.getItem('cup')))load();});})();
+/* random name picker (Frank 17 Dec): one name per pull, nobody twice until everyone had a turn;
+   small card that fades out 0.5 s after the name lands; the last name stays on the button. */
+(function(){const b=document.getElementById('bpick');if(!b)return;const cls=window.LESSON_CLASS||'';
+const key='pick-'+cls;let all=null,bag=[],busy=false,hide=null;
+const box=document.createElement('div');box.id='picker';box.innerHTML='<div class="pk"><div class="pn"></div></div>';document.body.appendChild(box);
+const pn=box.querySelector('.pn');
+function note(t){clearTimeout(hide);pn.classList.remove('spin');pn.classList.add('note');pn.textContent=t;box.classList.add('on');hide=setTimeout(()=>{box.classList.remove('on');pn.classList.remove('note')},2200);}
+async function load(){if(all)return true;const j=await staffGet('names');
+ if(!j.ok){note(j.error==='not set up'?'The names are not set up yet':j.error==='no connection'?'No connection to the names':'No names: password needed');return false;}
+ all=(j.names||[]).filter(Boolean);if(!all.length){all=null;note('No names for '+cls+' in the sheet');return false;}
+ try{bag=JSON.parse(localStorage.getItem(key)||'[]').filter(n=>all.includes(n));}catch(e){bag=[];}return true;}
+async function pull(){if(busy)return;busy=true;const ok=await load();if(!ok){busy=false;return;}clearTimeout(hide);pn.classList.remove('note');
+ if(!bag.length)bag=all.slice();const i=Math.floor(Math.random()*bag.length);const name=bag.splice(i,1)[0];try{localStorage.setItem(key,JSON.stringify(bag));}catch(e){}
+ box.classList.add('on');pn.classList.add('spin');let t=0;const iv=setInterval(()=>{pn.textContent=all[Math.floor(Math.random()*all.length)];if(++t>10){clearInterval(iv);pn.textContent=name;pn.classList.remove('spin');b.textContent='🎲 '+name;b.title=(bag.length?bag.length+' names left this round':'Everyone had a turn: next pull starts a new round');busy=false;hide=setTimeout(()=>box.classList.remove('on'),500);}},60);}
+b.onclick=e=>{e.stopPropagation();pull();};})();
 </script></body></html>
