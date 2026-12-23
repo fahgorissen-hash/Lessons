@@ -89,8 +89,9 @@ fetch('lessons.json').then(r=>r.json()).then(all=>{
   function practice(cls){
     setMode('P');markClass(cls);
     intro.innerHTML='Choose your class, then your chapter. Your practice opens in a new tab. <a target="_blank" href="'+PRACTICE+'">Open all practice pages ↗</a>';
-    const now=new Set(all.filter(l=>l.class===cls).map(l=>l.chapter));
-    list.innerHTML='<h2>Practice · '+cls+'</h2><ul>'+CH[cls].map((t,i)=>'<li><a target="_blank" href="'+prac(cls,i+1)+'"><span class="nr">Ch '+(i+1)+'</span><span>'+t+'</span>'+(now.has(i+1)?'<span class="tag now">now in class</span>':'')+'<span class="tag">practise ↗</span></a></li>').join('')+'</ul>';
+    // "now in class" = the chapter of the last lesson given up to today (before the first lesson of the year: the first one planned)
+    const dated=all.filter(l=>l.class===cls&&l.date).sort((a,b)=>a.date.localeCompare(b.date)), last=dated.filter(l=>l.date<=TODAY).pop()||dated[0], now=last&&last.chapter;
+    list.innerHTML='<h2>Practice · '+cls+'</h2><ul>'+CH[cls].map((t,i)=>'<li><a target="_blank" href="'+prac(cls,i+1)+'"><span class="nr">Ch '+(i+1)+'</span><span>'+t+'</span>'+(now===i+1?'<span class="tag now">now in class</span>':'')+'<span class="tag">practise ↗</span></a></li>').join('')+'</ul>';
   }
   function guides(){
     setMode('G');
