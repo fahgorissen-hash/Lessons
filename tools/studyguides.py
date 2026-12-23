@@ -147,9 +147,10 @@ def build(cls):
  h2{{margin-top:30px}} table.tests{{border-collapse:collapse;background:#fff;font-size:18px}}
  table.tests th,table.tests td{{border:1px solid #d9d8ea;padding:6px 14px;text-align:left}} table.tests th{{background:#3c4090;color:#fff}}
  p.note{{color:#6b6e96;font-size:16px}}
+ @media(max-width:700px){{header{{flex-wrap:wrap;gap:10px;padding:14px 18px}} header h1{{flex:1 0 100%;order:3;font-size:22px}}}}
  @media print{{header a.home{{display:none}} tr.now td{{background:none}}}}
 </style></head><body>
-<header><a class="home" href="../index.html#guides">⌂ All study guides</a><h1>{H.escape(title)}</h1><img src="../img/logo.png" alt="St. Nicolaas Lyceum"></header>
+<header><a class="home" href="../index.html#guides">⌂ All study guides</a><a class="home" target="_blank" rel="noopener" href="https://fahgorissen-hash.github.io/Maths-practice-SNLTTO/knowledge-web/">★ Knowledge web</a><h1>{H.escape(title)}</h1><img src="../img/logo.png" alt="St. Nicolaas Lyceum"></header>
 <main>
 <p class="note">Underlined assignments are the key assignments. <span class="rev">+ Review: 4.2 ex 28</span> means: make exercise 28 of paragraph 4.2 again, to keep it fresh. The yellow row is this week.</p>
 <table class="sg"><tr><th>Week</th><th colspan="2">Day · Assignments</th><th>Details</th></tr>{trs}</table>
