@@ -12,6 +12,7 @@ def date_of(week, day):
 p = os.path.join(R, 'lessons.json'); L = json.load(open(p)); missing = []
 for l in L:
     k = l['class'] + '/' + l['lesson'].replace(' ', '')
+    if k in hw.WHEN and f"{k}R-" in l['href']: k += 'R'  # the route card is its own lesson and can have its own day
     if k in hw.WHEN: l['date'] = date_of(*hw.WHEN[k])
     else: l.pop('date', None); missing.append(k)
 json.dump(L, open(p, 'w'), indent=1, ensure_ascii=False); open(p, 'a').write('\n')
