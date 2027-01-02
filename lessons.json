@@ -324,7 +324,7 @@
   "chapter": 4,
   "lesson": "4.4 B",
   "title": "Probability trees",
-  "ex": "60",
+  "ex": "57",
   "href": "2HT/4.4B-probability-trees-lesson.html",
   "kind": "lesson",
   "date": "2027-01-20"
@@ -332,22 +332,12 @@
  {
   "class": "2HT",
   "chapter": 4,
-  "lesson": "4.5 A",
-  "title": "With replacement",
-  "ex": "70",
-  "href": "2HT/4.5A-with-replacement-lesson.html",
+  "lesson": "4.4 C",
+  "title": "Probability trees: practice",
+  "ex": "62",
+  "href": "2HT/4.4C-probability-trees-practice-lesson.html",
   "kind": "lesson",
   "date": "2027-01-21"
- },
- {
-  "class": "2HT",
-  "chapter": 4,
-  "lesson": "4.5 B",
-  "title": "Without replacement",
-  "ex": "73",
-  "href": "2HT/4.5B-without-replacement-lesson.html",
-  "kind": "lesson",
-  "date": "2027-01-27"
  },
  {
   "class": "2HT",
@@ -357,7 +347,7 @@
   "ex": "",
   "href": "2HT/4.X-test-prep-chapter-4-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-28"
+  "date": "2027-01-27"
  },
  {
   "class": "2HT",

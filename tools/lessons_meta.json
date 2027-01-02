@@ -203,7 +203,7 @@
   ],
   "ch": 4
  },
- "2HT/4.5A": {
+ "2HT/4.4C": {
   "when": [
    "3",
    "Thu"
@@ -211,26 +211,14 @@
   "motiv": [
    "An investment in knowledge pays the best interest.",
    "Benjamin Franklin",
-   "Before you calculate, write “with” or “without replacement” at the top of your answer."
-  ],
-  "ch": 4
- },
- "2HT/4.5B": {
-  "when": [
-   "4",
-   "Wed"
-  ],
-  "motiv": [
-   "The future belongs to those who prepare for it today.",
-   "Malcolm X",
-   "Tick off every marble you take out in your sketch, so you know how many are left."
+   "Before you calculate, write down which paths in the tree fit the question."
   ],
   "ch": 4
  },
  "2HT/4.X": {
   "when": [
    "4",
-   "Thu"
+   "Wed"
   ],
   "motiv": [
    "Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.",
