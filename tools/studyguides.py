@@ -8,20 +8,21 @@ SRC = '/tmp/sg/'
 OUT = '/home/user/lessons/studyguides/'
 # (src week, src day, exercise, paragraph, target week, target day)
 MOVES = {
- '1HVT': [(1,'Tue','28','4.2',3,'Tue'),(1,'Wed','36','4.2',3,'Wed'),(1,'Thu','46','4.3',3,'Thu'),(1,'Fri','51','4.3',4,'Tue'),
-          (2,'Tue','54','4.3',4,'Thu'),(2,'Wed','58','4.3',4,'Fri'),(2,'Fri','71','4.4',5,'Tue'),(3,'Tue','73','4.4',5,'Wed'),
-          (3,'Wed','83','4.5',5,'Thu'),(3,'Thu','90','4.5',5,'Fri')],
+ # 2 Jan 2027: Tue 5 Jan cancelled and new timetable from 25 Jan; every review exercise moved along with its receiving lesson
+ '1HVT': [(1,'Wed','28','4.2',3,'Wed'),(1,'Thu','36','4.2',3,'Thu'),(1,'Fri','46','4.3',4,'Tue'),(2,'Tue','51','4.3',4,'Wed'),
+          (2,'Wed','54','4.3',4,'Fri'),(2,'Fri','58','4.3',5,'Tue'),(3,'Tue','71','4.4',5,'Wed'),(3,'Wed','73','4.4',5,'Thu'),
+          (3,'Thu','83','4.5',5,'Fri'),(4,'Tue','90','4.5',6,'Tue')],
  '2HT': [(1,'Wed','22','4.2',3,'Wed'),(1,'Thu','28','4.2',3,'Thu'),(1,'Fri','40','4.3',4,'Wed'),(2,'Wed','44','4.3',4,'Thu'),
          (2,'Fri','56','4.4',5,'Wed'),(3,'Wed','59','4.4',5,'Thu'),(3,'Thu','71','4.5',5,'Fri'),(4,'Wed','75','4.5',6,'Wed')],
- '2VTb': [(1,'Tue','25','4.2',3,'Tue'),(1,'Fri','42','4.3',3,'Wed'),(2,'Tue','46','4.3',4,'Tue'),(2,'Wed','56','4.4',4,'Fri'),
-          (2,'Fri','59','4.4',5,'Tue'),(3,'Tue','71','4.5',5,'Wed'),(3,'Wed','75','4.5',5,'Fri')],
- '3HT': [(1,'Fri','8','5.1',3,'Thu'),(2,'Wed','13','5.1',4,'Wed'),(2,'Fri','23','5.2',4,'Fri'),(3,'Wed','26','5.2',5,'Wed'),
-         (3,'Thu','40','5.3',5,'Thu'),(4,'Wed','47','5.3',6,'Thu'),(4,'Fri','59','5.4',5,'Fri')],
- '3VT': [(2,'Fri','12','5.1',4,'Thu'),(3,'Tue','20','5.1',5,'Tue'),(3,'Thu','34','5.2',5,'Thu'),(4,'Tue','36','5.2',6,'Tue'),
-         (4,'Thu','52','5.3',6,'Thu'),(4,'Fri','56','5.3',6,'Thu')],
+ '2VTb': [(1,'Wed','25','4.2',3,'Wed'),(2,'Tue','42','4.3',4,'Wed'),(2,'Wed','46','4.3',4,'Thu'),(2,'Fri','56','4.4',5,'Wed'),
+          (3,'Tue','59','4.4',5,'Thu'),(3,'Wed','71','4.5',5,'Fri'),(4,'Wed','75','4.5',6,'Wed')],
+ '3HT': [(1,'Fri','8','5.1',3,'Thu'),(2,'Wed','13','5.1',4,'Tue'),(2,'Fri','23','5.2',4,'Thu'),(3,'Wed','26','5.2',5,'Tue'),
+         (3,'Thu','40','5.3',5,'Wed'),(4,'Tue','47','5.3',6,'Tue'),(4,'Thu','59','5.4',5,'Thu')],
+ '3VT': [(3,'Tue','12','5.1',4,'Fri'),(3,'Thu','20','5.1',5,'Thu'),(4,'Wed','34','5.2',5,'Fri'),(4,'Thu','36','5.2',6,'Thu'),
+         (4,'Fri','52','5.3',6,'Fri'),(5,'Wed','56','5.3',7,'Wed')],
 }
-# typo fixes Frank confirmed: (class, week, day, old token, new token)
-FIXES = [('2VTb', 3, 'Tue', '10', '70'), ('1HVT', 51, 'Tue', '1,2,6', '6')]  # Frank 16 Dec: 1 and 2 removed (his guide of 15 Dec)  # Frank 16 Dec: 'Yes it's a typo'
+# typo fixes Frank confirmed: (class, week, day, old token, new token); 2VTb "10" -> 70 and 1HVT 1,2 are fixed in the Word files since 2 Jan 2027
+FIXES = []
 TITLE = {'1HVT': '1HVT', '2HT': '2HT', '2VTb': '2VTb', '3HT': '3HT', '3VT': '3VT'}
 
 def cell_lines(cell):

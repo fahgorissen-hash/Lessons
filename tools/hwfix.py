@@ -49,10 +49,10 @@ def motiv(sec, key):
 
 # Frank 16 Dec: slide 1 (welcome + seating plan) shows the homework that was due for TODAY:
 # the previous lesson line in the HTML study guide (studyguides/<class>.html), reviews included.
-WHEN = {'1HVT/4.1B': ('51', 'Wed'), '1HVT/4.1C': ('51', 'Thu'), '1HVT/4.2A': ('1', 'Tue'),
+WHEN = {'1HVT/4.1B': ('51', 'Wed'), '1HVT/4.1C': ('51', 'Thu'), '1HVT/4.2A': ('1', 'Wed'),
         '2HT/4.1A': ('51', 'Wed'), '2HT/4.1B': ('51', 'Thu'), '2VTb/4.1C': ('51', 'Wed'), '3VT/3.4B': ('51', 'Thu'),
         '3HT/PO1': ('51', 'Wed'), '3HT/PO2': ('51', 'Thu'), '3HT/PO3': ('1', 'Wed'), '3HT/PO4': ('1', 'Thu'),
-        '2HT/4.2A': ('1', 'Wed'), '2VTb/4.2A': ('1', 'Tue'), '3HT/5.1A': ('1', 'Fri'), '3VT/3.5A': ('1', 'Tue')}
+        '2HT/4.2A': ('1', 'Wed'), '2VTb/4.2A': ('1', 'Wed'), '3HT/5.1A': ('1', 'Fri'), '3VT/3.5A': ('1', 'Thu')}
 # Trimester 1 study guides (weeks 34-45, chapters 1 and 2): Frank's P1 Word guides, for the lessons already taught
 import json as _j1
 P1 = _j1.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'guides_p1.json')))
@@ -112,6 +112,8 @@ def guide_block(key):
     i1 = next((i for i, w in enumerate(W) if i >= i0 and re.search(rf'Test (week \d: )?(Chapter {ch}\b|Chapters [^:]*\b{ch}\b)', re.sub('<[^>]+>', '', txt(w)))), None)
     if i1 is None: i1 = next(i for i, w in enumerate(W) if (i > i0 and 'Test ' in txt(w)) or (i == i0 and 'Test ' in txt(w).split(f'Ch{ch}:', 1)[1]))
     j0 = next(i for i, w in enumerate(W) if w[0] == wk0)
+    if cls == '3VT' and ch == 5:  # no separate chapter 5 test (2 Jan 2027): stop at the week in which chapter 6 starts, or the slide gets too full
+        i1 = min(i1, next(i for i, w in enumerate(W) if 'Ch6:' in txt(w)))
     if j0 > i1:  # a second test in the same chapter: show the weeks after the first test
         i0, i1 = i1 + 1, next((i for i in range(j0, len(W)) if re.search(r'Test (week|Ch|\d)', txt(W[i])) and i >= j0), len(W) - 1)
     out = ''

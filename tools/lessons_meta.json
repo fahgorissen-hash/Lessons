@@ -2,7 +2,7 @@
  "1HVT/4.2B": {
   "when": [
    "1",
-   "Wed"
+   "Thu"
   ],
   "motiv": [
    "Learning never exhausts the mind.",
@@ -14,7 +14,7 @@
  "1HVT/4.3A": {
   "when": [
    "1",
-   "Thu"
+   "Fri"
   ],
   "motiv": [
    "The expert in anything was once a beginner.",
@@ -25,8 +25,8 @@
  },
  "1HVT/4.3B": {
   "when": [
-   "1",
-   "Fri"
+   "2",
+   "Tue"
   ],
   "motiv": [
    "Mathematics is the music of reason.",
@@ -38,7 +38,7 @@
  "1HVT/4.3C": {
   "when": [
    "2",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Great things are done by a series of small things brought together.",
@@ -50,7 +50,7 @@
  "1HVT/4.3D": {
   "when": [
    "2",
-   "Wed"
+   "Fri"
   ],
   "motiv": [
    "It always seems impossible until it is done.",
@@ -61,8 +61,8 @@
  },
  "1HVT/4.4A": {
   "when": [
-   "2",
-   "Fri"
+   "3",
+   "Tue"
   ],
   "motiv": [
    "Do the difficult things while they are easy.",
@@ -74,7 +74,7 @@
  "1HVT/4.4B": {
   "when": [
    "3",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Whether you think you can or you think you can’t, you’re right.",
@@ -86,7 +86,7 @@
  "1HVT/4.5A": {
   "when": [
    "3",
-   "Wed"
+   "Thu"
   ],
   "motiv": [
    "Go down deep enough into anything and you will find mathematics.",
@@ -97,8 +97,8 @@
  },
  "1HVT/4.5B": {
   "when": [
-   "3",
-   "Thu"
+   "4",
+   "Tue"
   ],
   "motiv": [
    "A journey of a thousand miles begins with a single step.",
@@ -110,7 +110,7 @@
  "1HVT/4.X": {
   "when": [
    "4",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "I am always doing that which I cannot do, in order that I may learn how to do it.",
@@ -122,7 +122,7 @@
  "1HVT/6.1A": {
   "when": [
    "4",
-   "Thu"
+   "Fri"
   ],
   "motiv": [
    "Mistakes are the portals of discovery.",
@@ -133,8 +133,8 @@
  },
  "1HVT/6.1B": {
   "when": [
-   "4",
-   "Fri"
+   "5",
+   "Tue"
   ],
   "motiv": [
    "Everything around you is mathematics. Everything around you is numbers.",
@@ -242,7 +242,7 @@
  "2VTb/4.2B": {
   "when": [
    "1",
-   "Wed"
+   "Fri"
   ],
   "motiv": [
    "Mathematics is the queen of the sciences.",
@@ -253,8 +253,8 @@
  },
  "2VTb/4.3A": {
   "when": [
-   "1",
-   "Fri"
+   "2",
+   "Tue"
   ],
   "motiv": [
    "Young man, in mathematics you do not understand things. You just get used to them.",
@@ -266,7 +266,7 @@
  "2VTb/4.3B": {
   "when": [
    "2",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Measure what is measurable, and make measurable what is not so.",
@@ -278,7 +278,7 @@
  "2VTb/4.4A": {
   "when": [
    "2",
-   "Wed"
+   "Fri"
   ],
   "motiv": [
    "There is no royal road to geometry.",
@@ -289,8 +289,8 @@
  },
  "2VTb/4.4B": {
   "when": [
-   "2",
-   "Fri"
+   "3",
+   "Tue"
   ],
   "motiv": [
    "Like what you do, and then you will do your best.",
@@ -302,7 +302,7 @@
  "2VTb/4.5A": {
   "when": [
    "3",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Knowing is not enough; we must apply. Willing is not enough; we must do.",
@@ -313,7 +313,7 @@
  },
  "2VTb/4.5B": {
   "when": [
-   "3",
+   "4",
    "Wed"
   ],
   "motiv": [
@@ -326,7 +326,7 @@
  "2VTb/4.X": {
   "when": [
    "4",
-   "Tue"
+   "Thu"
   ],
   "motiv": [
    "Success is the sum of small efforts, repeated day in and day out.",
@@ -337,8 +337,8 @@
  },
  "2VTb/6.1A": {
   "when": [
-   "4",
-   "Fri"
+   "5",
+   "Wed"
   ],
   "motiv": [
    "Reserve your right to think, for even to think wrongly is better than not to think at all.",
@@ -398,7 +398,7 @@
  "3HT/5.3B": {
   "when": [
    "4",
-   "Wed"
+   "Tue"
   ],
   "motiv": [
    "A mathematician is a device for turning coffee into theorems.",
@@ -410,7 +410,7 @@
  "3HT/5.4A": {
   "when": [
    "4",
-   "Thu"
+   "Wed"
   ],
   "motiv": [
    "The only way to do great work is to love what you do.",
@@ -422,7 +422,7 @@
  "3HT/5.4B": {
   "when": [
    "4",
-   "Fri"
+   "Thu"
   ],
   "motiv": [
    "For the things we have to learn before we can do them, we learn by doing them.",
@@ -434,7 +434,7 @@
  "3VT/3.5B": {
   "when": [
    "1",
-   "Thu"
+   "Fri"
   ],
   "motiv": [
    "The more I study, the more insatiable do I feel my genius for it to be.",
@@ -445,8 +445,8 @@
  },
  "3VT/3.X": {
   "when": [
-   "1",
-   "Fri"
+   "2",
+   "Tue"
   ],
   "motiv": [
    "Success is where preparation and opportunity meet.",
@@ -457,8 +457,8 @@
  },
  "3VT/5.1A": {
   "when": [
-   "2",
-   "Fri"
+   "3",
+   "Tue"
   ],
   "motiv": [
    "The secret of getting ahead is getting started.",
@@ -470,7 +470,7 @@
  "3VT/5.1B": {
   "when": [
    "3",
-   "Tue"
+   "Thu"
   ],
   "motiv": [
    "An expert is a person who has made all the mistakes that can be made in a very narrow field.",
@@ -481,8 +481,8 @@
  },
  "3VT/5.2A": {
   "when": [
-   "3",
-   "Thu"
+   "4",
+   "Wed"
   ],
   "motiv": [
    "The mind is not a vessel to be filled, but a fire to be kindled.",
@@ -494,7 +494,7 @@
  "3VT/5.2B": {
   "when": [
    "4",
-   "Tue"
+   "Thu"
   ],
   "motiv": [
    "The beautiful thing about learning is that nobody can take it away from you.",
@@ -506,7 +506,7 @@
  "3VT/5.3A": {
   "when": [
    "4",
-   "Thu"
+   "Fri"
   ],
   "motiv": [
    "Little by little, one travels far.",
@@ -517,8 +517,8 @@
  },
  "3VT/5.3B": {
   "when": [
-   "4",
-   "Fri"
+   "5",
+   "Wed"
   ],
   "motiv": [
    "Continuous effort, not strength or intelligence, is the key to unlocking our potential.",
@@ -530,7 +530,7 @@
  "1HVT/4.XR": {
   "when": [
    "4",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Little by little, one travels far.",
@@ -554,7 +554,7 @@
  "2VTb/4.XR": {
   "when": [
    "4",
-   "Tue"
+   "Thu"
   ],
   "motiv": [
    "You miss 100% of the shots you don’t take.",
@@ -565,8 +565,8 @@
  },
  "3VT/3.XR": {
   "when": [
-   "1",
-   "Fri"
+   "2",
+   "Tue"
   ],
   "motiv": [
    "Opportunities don’t happen. You create them.",
@@ -2293,8 +2293,8 @@
  },
  "1HVT/5.1B": {
   "when": [
-   "9",
-   "Fri"
+   "10",
+   "Tue"
   ],
   "motiv": [
    "Time and tide wait for no man.",
@@ -2306,7 +2306,7 @@
  "1HVT/5.1C": {
   "when": [
    "10",
-   "Tue"
+   "Thu"
   ],
   "motiv": [
    "Life is like riding a bicycle. To keep your balance, you must keep moving.",
@@ -2318,7 +2318,7 @@
  "1HVT/5.2A": {
   "when": [
    "10",
-   "Thu"
+   "Fri"
   ],
   "motiv": [
    "Good fences make good neighbours.",
@@ -2329,8 +2329,8 @@
  },
  "1HVT/5.2B": {
   "when": [
-   "10",
-   "Fri"
+   "11",
+   "Tue"
   ],
   "motiv": [
    "Give them an inch and they will take a mile.",
@@ -2350,16 +2350,14 @@
   "hw": "Chapter 5: assignments 40, 41, 42, 43, 44, 45"
  },
  "1HVT/5.3A": {
-  "when": [
-   "11",
-   "Tue"
-  ],
+  "when": null,
   "motiv": [
    "Two’s company, three’s a crowd.",
    "English proverb",
    "Draw the height in another colour before you calculate."
   ],
-  "ch": 5
+  "ch": 5,
+  "hw": "Chapter 5: assignments 46, 47, 48, 49, 50"
  },
  "1HVT/5.3B": {
   "when": [
@@ -2436,7 +2434,7 @@
  "1HVT/6.1C": {
   "when": [
    "5",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Read between the lines.",
@@ -2448,7 +2446,7 @@
  "1HVT/6.1D": {
   "when": [
    "5",
-   "Wed"
+   "Thu"
   ],
   "motiv": [
    "Put your cards on the table.",
@@ -2460,7 +2458,7 @@
  "1HVT/6.2A": {
   "when": [
    "5",
-   "Thu"
+   "Fri"
   ],
   "motiv": [
    "X marks the spot.",
@@ -2471,8 +2469,8 @@
  },
  "1HVT/6.2B": {
   "when": [
-   "5",
-   "Fri"
+   "6",
+   "Tue"
   ],
   "motiv": [
    "Fair exchange is no robbery.",
@@ -2484,7 +2482,7 @@
  "1HVT/6.2C": {
   "when": [
    "6",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "What is good for the goose is good for the gander.",
@@ -2496,7 +2494,7 @@
  "1HVT/6.3A": {
   "when": [
    "6",
-   "Wed"
+   "Thu"
   ],
   "motiv": [
    "You have to draw the line somewhere.",
@@ -2508,7 +2506,7 @@
  "1HVT/6.3B": {
   "when": [
    "6",
-   "Thu"
+   "Fri"
   ],
   "motiv": [
    "The shortest distance between two points is a straight line.",
@@ -2520,7 +2518,7 @@
  "1HVT/6.4A": {
   "when": [
    "7",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Brevity is the soul of wit.",
@@ -2532,7 +2530,7 @@
  "1HVT/6.4B": {
   "when": [
    "7",
-   "Wed"
+   "Thu"
   ],
   "motiv": [
    "Do not bite off more than you can chew.",
@@ -2544,7 +2542,7 @@
  "1HVT/6.5A": {
   "when": [
    "7",
-   "Thu"
+   "Fri"
   ],
   "motiv": [
    "All good things come to those who wait.",
@@ -2555,8 +2553,8 @@
  },
  "1HVT/6.5B": {
   "when": [
-   "7",
-   "Fri"
+   "9",
+   "Tue"
   ],
   "motiv": [
    "Meet me halfway.",
@@ -2568,7 +2566,7 @@
  "1HVT/6.X": {
   "when": [
    "9",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Ready, steady, go!",
@@ -2796,7 +2794,7 @@
  "2VTb/6.1B": {
   "when": [
    "5",
-   "Tue"
+   "Thu"
   ],
   "motiv": [
    "It is not that I am so smart. I just stay with problems longer.",
@@ -2820,7 +2818,7 @@
  "2VTb/6.1C": {
   "when": [
    "5",
-   "Wed"
+   "Fri"
   ],
   "motiv": [
    "Where there is a line, there is a way.",
@@ -2844,7 +2842,7 @@
  "2VTb/6.2A": {
   "when": [
    "6",
-   "Tue"
+   "Thu"
   ],
   "motiv": [
    "Test the water before you jump in.",
@@ -2868,7 +2866,7 @@
  "2VTb/6.2B": {
   "when": [
    "6",
-   "Wed"
+   "Fri"
   ],
   "motiv": [
    "Expect the unexpected.",
@@ -2916,7 +2914,7 @@
  "2VTb/6.3B": {
   "when": [
    "9",
-   "Tue"
+   "Wed"
   ],
   "motiv": [
    "Great oaks from little acorns grow.",
@@ -2952,7 +2950,7 @@
  "2VTb/6.4A": {
   "when": [
    "9",
-   "Wed"
+   "Thu"
   ],
   "motiv": [
    "The whole is greater than the sum of its parts.",
@@ -2964,7 +2962,7 @@
  "2VTb/6.5A": {
   "when": [
    "10",
-   "Tue"
+   "Thu"
   ],
   "motiv": [
    "Give me a lever long enough and I shall move the world.",
@@ -2985,8 +2983,8 @@
  },
  "2VTb/6.X": {
   "when": [
-   "11",
-   "Tue"
+   "10",
+   "Fri"
   ],
   "motiv": [
    "The more I practise, the luckier I get.",
@@ -2998,7 +2996,7 @@
  "3HT/5.X": {
   "when": [
    "6",
-   "Thu"
+   "Tue"
   ],
   "motiv": [
    "By failing to prepare, you are preparing to fail.",
@@ -3010,7 +3008,7 @@
  "3HT/6.1A": {
   "when": [
    "7",
-   "Wed"
+   "Tue"
   ],
   "motiv": [
    "Cut from the same cloth.",
@@ -3022,7 +3020,7 @@
  "3HT/6.2B": {
   "when": [
    "9",
-   "Wed"
+   "Tue"
   ],
   "motiv": [
    "Repetition is the mother of learning.",
@@ -3034,7 +3032,7 @@
  "3HT/6.3A": {
   "when": [
    "9",
-   "Thu"
+   "Wed"
   ],
   "motiv": [
    "Go the extra mile.",
@@ -3046,7 +3044,7 @@
  "3HT/6.3B": {
   "when": [
    "9",
-   "Fri"
+   "Thu"
   ],
   "motiv": [
    "To every action there is always opposed an equal reaction.",
