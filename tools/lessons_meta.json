@@ -3708,5 +3708,185 @@
    "Do every question that you had wrong again tomorrow, without looking at the answers."
   ],
   "ch": 8
+ },
+ "2HT/1.1A": {
+  "when": [
+   "34",
+   "Thu"
+  ],
+  "motiv": [
+   "Little by little, the bird builds its nest.",
+   "French proverb",
+   "Write the multiples in two neat rows, one under the other. Then you see the first shared multiple quickly."
+  ],
+  "ch": 1
+ },
+ "2HT/1.1B": {
+  "when": [
+   "34",
+   "Fri"
+  ],
+  "motiv": [
+   "The best things come in pairs.",
+   "Saying",
+   "Write the factors in pairs: 1 and 24, 2 and 12, 3 and 8, 4 and 6. Then you never miss one."
+  ],
+  "ch": 1
+ },
+ "2HT/1.2A": {
+  "when": [
+   "35",
+   "Wed"
+  ],
+  "motiv": [
+   "With great power comes great responsibility.",
+   "Spider-Man",
+   "Look for the brackets first. They tell you what the base is."
+  ],
+  "ch": 1
+ },
+ "2HT/1.2B": {
+  "when": [
+   "35",
+   "Thu"
+  ],
+  "motiv": [
+   "Divide the work and it becomes easy.",
+   "Saying",
+   "Not sure about the rule? Write the powers out and cross out the pairs."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.1A": {
+  "when": [
+   "34",
+   "Fri"
+  ],
+  "motiv": [
+   "Crack the code.",
+   "English expression",
+   "Write the multiples of the largest number first. Check each time: is it also a multiple of the other number?"
+  ],
+  "ch": 1
+ },
+ "2VTb/1.1B": {
+  "when": [
+   "35",
+   "Tue"
+  ],
+  "motiv": [
+   "Cut it down to size.",
+   "English saying",
+   "Learn the prime numbers up to 30 by heart. You need them in the whole chapter."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.2A": {
+  "when": [
+   "35",
+   "Wed"
+  ],
+  "motiv": [
+   "Turn that frown upside down.",
+   "English saying",
+   "A minus sign in the exponent does not make the answer negative. It makes a fraction."
+  ],
+  "ch": 1
+ },
+ "2VTb/1.2B": {
+  "when": [
+   "35",
+   "Fri"
+  ],
+  "motiv": [
+   "Show me and I remember.",
+   "Saying",
+   "Watch the videos of this paragraph again at home. Stop them and try the next step yourself."
+  ],
+  "ch": 1
+ },
+ "3HT/1.1AB": {
+  "when": [
+   "34",
+   "Thu"
+  ],
+  "motiv": [
+   "The apple does not fall far from the tree.",
+   "English proverb",
+   "Start every factor tree with the smallest prime number that fits: 2, then 3, then 5, then 7."
+  ],
+  "ch": 1
+ },
+ "3HT/1.2A": {
+  "when": [
+   "34",
+   "Fri"
+  ],
+  "motiv": [
+   "There is more than one way to skin a cat.",
+   "English saying",
+   "Learn the perfect squares up to 225 by heart. Then you see them under the root."
+  ],
+  "ch": 1
+ },
+ "3HT/1.2B": {
+  "when": [
+   "35",
+   "Wed"
+  ],
+  "motiv": [
+   "The more, the merrier.",
+   "English proverb",
+   "Make a table with the cubes of 1 to 10. Keep it in your notebook for the whole chapter."
+  ],
+  "ch": 1
+ },
+ "3VT/1.0": {
+  "when": [
+   "34",
+   "Thu"
+  ],
+  "motiv": [
+   "A little every day makes a lot in a year.",
+   "Saying",
+   "Check your formula with n = 1 and n = 2. Do you get the first two terms?"
+  ],
+  "ch": 1
+ },
+ "3VT/1.1B": {
+  "when": [
+   "35",
+   "Tue"
+  ],
+  "motiv": [
+   "Get to the root of the problem.",
+   "English saying",
+   "Multiply your prime factors again at the end. Do you get the number that you started with?"
+  ],
+  "ch": 1
+ },
+ "3VT/1.2A": {
+  "when": [
+   "35",
+   "Thu"
+  ],
+  "motiv": [
+   "History repeats itself.",
+   "Proverb",
+   "Write down the remainders when you divide. They tell you when the decimals start to repeat."
+  ],
+  "ch": 1
+ },
+ "3VT/1.2B": {
+  "when": [
+   "35",
+   "Fri"
+  ],
+  "motiv": [
+   "Call a spade a spade.",
+   "English saying",
+   "Calculate the root first. Only then can you say which type of number it is."
+  ],
+  "ch": 1
  }
 }
