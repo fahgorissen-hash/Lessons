@@ -149,7 +149,7 @@ def build(cls):
  @media(max-width:700px){{header{{gap:10px;padding:14px 18px}} header h1{{flex:1 1 0;font-size:20px}} header img{{order:4}} nav.cls{{order:2;flex:1 0 100%}} nav.cls a{{flex:1;text-align:center;padding:8px 0}}}}
  @media print{{header{{position:static}} header a.home,nav.cls{{display:none}} tr.now td{{background:none}}}}
 </style></head><body>
-<header><a class="home" href="../index.html#guides">⌂ All study guides</a><a class="home" target="_blank" rel="noopener" href="https://fahgorissen-hash.github.io/Maths-practice-SNLTTO/knowledge-web/">★ Knowledge web</a>{nav}<h1>{H.escape(title)}</h1><img src="../img/logo.png" alt="St. Nicolaas Lyceum"></header>
+<header><a class="home" href="../index.html#{cls}">Lessons</a><a class="home" href="../index.html#guides">Study guides</a><a class="home" href="../index.html#practice-{cls}">Practice</a><a class="home" target="_blank" rel="noopener" href="https://fahgorissen-hash.github.io/Maths-practice-SNLTTO/knowledge-web/">★ Knowledge web</a>{nav}<h1>{H.escape(title)}</h1><img src="../img/logo.png" alt="St. Nicolaas Lyceum"></header>
 <main>
 <p class="note">Underlined assignments are the key assignments. <span class="rev">+ Review: 4.2 ex 28</span> means: make exercise 28 of paragraph 4.2 again, to keep it fresh. The yellow row is this week.</p>
 <table class="sg"><tr><th>Week</th><th colspan="2">Day · Assignments</th><th>Details</th></tr>{trs}</table>
