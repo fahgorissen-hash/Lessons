@@ -3241,5 +3241,155 @@
   "href": "3HT/8.X-formative-test-lesson.html",
   "kind": "lesson",
   "date": "2027-06-17"
+ },
+ {
+  "class": "2HT",
+  "chapter": 1,
+  "lesson": "1.1 A",
+  "title": "Multiples, factors and LCM",
+  "ex": "6",
+  "href": "2HT/1.1A-multiples-and-lcm-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-20"
+ },
+ {
+  "class": "2HT",
+  "chapter": 1,
+  "lesson": "1.1 B",
+  "title": "HCF",
+  "ex": "13",
+  "href": "2HT/1.1B-hcf-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-21"
+ },
+ {
+  "class": "2HT",
+  "chapter": 1,
+  "lesson": "1.2 A",
+  "title": "Power rules",
+  "ex": "27",
+  "href": "2HT/1.2A-power-rules-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-26"
+ },
+ {
+  "class": "2HT",
+  "chapter": 1,
+  "lesson": "1.2 B",
+  "title": "Dividing powers",
+  "ex": "38",
+  "href": "2HT/1.2B-dividing-powers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-27"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 1,
+  "lesson": "1.1 A",
+  "title": "Multiples, factors and LCM",
+  "ex": "7",
+  "href": "2VTb/1.1A-multiples-and-lcm-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-21"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 1,
+  "lesson": "1.1 B",
+  "title": "HCF",
+  "ex": "15",
+  "href": "2VTb/1.1B-hcf-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-25"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 1,
+  "lesson": "1.2 A",
+  "title": "Power rules",
+  "ex": "27",
+  "href": "2VTb/1.2A-power-rules-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-26"
+ },
+ {
+  "class": "2VTb",
+  "chapter": 1,
+  "lesson": "1.2 B",
+  "title": "Multiplying and dividing powers",
+  "ex": "34",
+  "href": "2VTb/1.2B-multiplying-and-dividing-powers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-28"
+ },
+ {
+  "class": "3HT",
+  "chapter": 1,
+  "lesson": "1.1 AB",
+  "title": "Types of numbers",
+  "ex": "6",
+  "href": "3HT/1.1AB-types-of-numbers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-20"
+ },
+ {
+  "class": "3HT",
+  "chapter": 1,
+  "lesson": "1.2 A",
+  "title": "Calculations with roots",
+  "ex": "23",
+  "href": "3HT/1.2A-calculations-with-roots-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-21"
+ },
+ {
+  "class": "3HT",
+  "chapter": 1,
+  "lesson": "1.2 B",
+  "title": "Higher power roots",
+  "ex": "27",
+  "href": "3HT/1.2B-higher-power-roots-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-26"
+ },
+ {
+  "class": "3VT",
+  "chapter": 1,
+  "lesson": "1.0",
+  "title": "Arithmetic sequences",
+  "ex": "1",
+  "href": "3VT/1.0-arithmetic-sequences-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-20"
+ },
+ {
+  "class": "3VT",
+  "chapter": 1,
+  "lesson": "1.1 B",
+  "title": "Prime factorisation",
+  "ex": "15",
+  "href": "3VT/1.1B-prime-factorisation-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-25"
+ },
+ {
+  "class": "3VT",
+  "chapter": 1,
+  "lesson": "1.2 A",
+  "title": "Rational numbers",
+  "ex": "26",
+  "href": "3VT/1.2A-rational-numbers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-27"
+ },
+ {
+  "class": "3VT",
+  "chapter": 1,
+  "lesson": "1.2 B",
+  "title": "Real numbers",
+  "ex": "35",
+  "href": "3VT/1.2B-real-numbers-lesson.html",
+  "kind": "lesson",
+  "date": "2026-08-28"
  }
 ]
