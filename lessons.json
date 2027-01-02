@@ -107,7 +107,7 @@
   "ex": "25",
   "href": "1HVT/4.2A-ratios-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-05"
+  "date": "2027-01-06"
  },
  {
   "class": "2HT",
@@ -127,7 +127,7 @@
   "ex": "23",
   "href": "2VTb/4.2A-network-diagrams-and-systematic-listing-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-05"
+  "date": "2027-01-06"
  },
  {
   "class": "3HT",
@@ -147,7 +147,7 @@
   "ex": "73",
   "href": "3VT/3.5A-even-and-odd-functions-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-05"
+  "date": "2027-01-07"
  },
  {
   "class": "1HVT",
@@ -157,7 +157,7 @@
   "ex": "32",
   "href": "1HVT/4.2B-scale-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-06"
+  "date": "2027-01-07"
  },
  {
   "class": "1HVT",
@@ -167,7 +167,7 @@
   "ex": "43",
   "href": "1HVT/4.3A-percentages-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-07"
+  "date": "2027-01-08"
  },
  {
   "class": "1HVT",
@@ -177,7 +177,7 @@
   "ex": "48",
   "href": "1HVT/4.3B-percentages-and-fractions-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-08"
+  "date": "2027-01-12"
  },
  {
   "class": "1HVT",
@@ -187,7 +187,7 @@
   "ex": "52",
   "href": "1HVT/4.3C-calculating-with-percentages-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-12"
+  "date": "2027-01-13"
  },
  {
   "class": "1HVT",
@@ -197,7 +197,7 @@
   "ex": "57",
   "href": "1HVT/4.3D-discount-and-VAT-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-13"
+  "date": "2027-01-15"
  },
  {
   "class": "1HVT",
@@ -207,7 +207,7 @@
   "ex": "68",
   "href": "1HVT/4.4A-graphs-and-charts-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-15"
+  "date": "2027-01-19"
  },
  {
   "class": "1HVT",
@@ -217,7 +217,7 @@
   "ex": "74",
   "href": "1HVT/4.4B-pie-charts-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-19"
+  "date": "2027-01-20"
  },
  {
   "class": "1HVT",
@@ -227,7 +227,7 @@
   "ex": "82",
   "href": "1HVT/4.5A-relationships-and-graphs-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-20"
+  "date": "2027-01-21"
  },
  {
   "class": "1HVT",
@@ -237,7 +237,7 @@
   "ex": "86",
   "href": "1HVT/4.5B-connecting-points-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-21"
+  "date": "2027-01-26"
  },
  {
   "class": "1HVT",
@@ -247,7 +247,7 @@
   "ex": "",
   "href": "1HVT/4.X-test-prep-chapter-4-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-26"
+  "date": "2027-01-27"
  },
  {
   "class": "1HVT",
@@ -257,7 +257,7 @@
   "ex": "",
   "href": "1HVT/4.XR-test-prep-route-card-chapter-4-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-26"
+  "date": "2027-01-27"
  },
  {
   "class": "1HVT",
@@ -267,7 +267,7 @@
   "ex": "1",
   "href": "1HVT/6.1A-linear-formulas-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-28"
+  "date": "2027-01-29"
  },
  {
   "class": "1HVT",
@@ -277,7 +277,7 @@
   "ex": "9",
   "href": "1HVT/6.1B-increasing-and-decreasing-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-29"
+  "date": "2027-02-02"
  },
  {
   "class": "2HT",
@@ -377,7 +377,7 @@
   "ex": "31",
   "href": "2VTb/4.2B-systematic-listing-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-06"
+  "date": "2027-01-08"
  },
  {
   "class": "2VTb",
@@ -387,7 +387,7 @@
   "ex": "38",
   "href": "2VTb/4.3A-probability-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-08"
+  "date": "2027-01-12"
  },
  {
   "class": "2VTb",
@@ -397,7 +397,7 @@
   "ex": "45",
   "href": "2VTb/4.3B-estimating-probabilities-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-12"
+  "date": "2027-01-13"
  },
  {
   "class": "2VTb",
@@ -407,7 +407,7 @@
   "ex": "54",
   "href": "2VTb/4.4A-frequency-trees-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-13"
+  "date": "2027-01-15"
  },
  {
   "class": "2VTb",
@@ -417,7 +417,7 @@
   "ex": "57",
   "href": "2VTb/4.4B-probability-trees-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-15"
+  "date": "2027-01-19"
  },
  {
   "class": "2VTb",
@@ -427,7 +427,7 @@
   "ex": "68",
   "href": "2VTb/4.5A-with-replacement-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-19"
+  "date": "2027-01-20"
  },
  {
   "class": "2VTb",
@@ -437,7 +437,7 @@
   "ex": "73",
   "href": "2VTb/4.5B-without-replacement-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-20"
+  "date": "2027-01-27"
  },
  {
   "class": "2VTb",
@@ -447,7 +447,7 @@
   "ex": "",
   "href": "2VTb/4.X-test-prep-chapter-4-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-26"
+  "date": "2027-01-28"
  },
  {
   "class": "2VTb",
@@ -457,7 +457,7 @@
   "ex": "",
   "href": "2VTb/4.XR-test-prep-route-card-chapter-4-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-26"
+  "date": "2027-01-28"
  },
  {
   "class": "2VTb",
@@ -467,7 +467,7 @@
   "ex": "7",
   "href": "2VTb/6.1A-linear-equations-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-29"
+  "date": "2027-02-03"
  },
  {
   "class": "3HT",
@@ -517,7 +517,7 @@
   "ex": "43",
   "href": "3HT/5.3B-the-discriminant-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-27"
+  "date": "2027-01-26"
  },
  {
   "class": "3HT",
@@ -527,7 +527,7 @@
   "ex": "55",
   "href": "3HT/5.4A-quadratic-inequalities-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-28"
+  "date": "2027-01-27"
  },
  {
   "class": "3HT",
@@ -537,7 +537,7 @@
   "ex": "58",
   "href": "3HT/5.4B-solving-quadratic-inequalities-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-29"
+  "date": "2027-01-28"
  },
  {
   "class": "3VT",
@@ -547,7 +547,7 @@
   "ex": "78",
   "href": "3VT/3.5B-periodic-relationships-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-07"
+  "date": "2027-01-08"
  },
  {
   "class": "3VT",
@@ -557,7 +557,7 @@
   "ex": "",
   "href": "3VT/3.X-test-prep-chapter-3-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-08"
+  "date": "2027-01-12"
  },
  {
   "class": "3VT",
@@ -567,7 +567,7 @@
   "ex": "",
   "href": "3VT/3.XR-test-prep-route-card-chapter-3-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-08"
+  "date": "2027-01-12"
  },
  {
   "class": "3VT",
@@ -577,7 +577,7 @@
   "ex": "9",
   "href": "3VT/5.1A-equations-with-two-variables-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-15"
+  "date": "2027-01-19"
  },
  {
   "class": "3VT",
@@ -587,7 +587,7 @@
   "ex": "17",
   "href": "3VT/5.1B-systems-of-equations-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-19"
+  "date": "2027-01-21"
  },
  {
   "class": "3VT",
@@ -597,7 +597,7 @@
   "ex": "29",
   "href": "3VT/5.2A-quadratic-equations-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-21"
+  "date": "2027-01-27"
  },
  {
   "class": "3VT",
@@ -607,7 +607,7 @@
   "ex": "37",
   "href": "3VT/5.2B-the-quadratic-formula-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-26"
+  "date": "2027-01-28"
  },
  {
   "class": "3VT",
@@ -617,7 +617,7 @@
   "ex": "48",
   "href": "3VT/5.3A-linear-inequalities-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-28"
+  "date": "2027-01-29"
  },
  {
   "class": "3VT",
@@ -627,7 +627,7 @@
   "ex": "54",
   "href": "3VT/5.3B-quadratic-inequalities-lesson.html",
   "kind": "lesson",
-  "date": "2027-01-29"
+  "date": "2027-02-03"
  },
  {
   "class": "1HVT",
@@ -2065,7 +2065,7 @@
   "ex": "9",
   "href": "1HVT/5.1B-length-and-time-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-05"
+  "date": "2027-03-09"
  },
  {
   "class": "1HVT",
@@ -2075,7 +2075,7 @@
   "ex": "18",
   "href": "1HVT/5.1C-speed-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-09"
+  "date": "2027-03-11"
  },
  {
   "class": "1HVT",
@@ -2085,7 +2085,7 @@
   "ex": "27",
   "href": "1HVT/5.2A-perimeter-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-11"
+  "date": "2027-03-12"
  },
  {
   "class": "1HVT",
@@ -2095,7 +2095,7 @@
   "ex": "34",
   "href": "1HVT/5.2B-area-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-12"
+  "date": "2027-03-16"
  },
  {
   "class": "1HVT",
@@ -2113,8 +2113,7 @@
   "title": "Area of a triangle",
   "ex": "46",
   "href": "1HVT/5.3A-area-of-a-triangle-lesson.html",
-  "kind": "lesson",
-  "date": "2027-03-16"
+  "kind": "lesson"
  },
  {
   "class": "1HVT",
@@ -2184,7 +2183,7 @@
   "ex": "13",
   "href": "1HVT/6.1C-formula-from-a-graph-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-02"
+  "date": "2027-02-03"
  },
  {
   "class": "1HVT",
@@ -2194,7 +2193,7 @@
   "ex": "17",
   "href": "1HVT/6.1D-formula-from-a-table-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-03"
+  "date": "2027-02-04"
  },
  {
   "class": "1HVT",
@@ -2204,7 +2203,7 @@
   "ex": "23",
   "href": "1HVT/6.2A-equations-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-04"
+  "date": "2027-02-05"
  },
  {
   "class": "1HVT",
@@ -2214,7 +2213,7 @@
   "ex": "28",
   "href": "1HVT/6.2B-the-balance-model-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-05"
+  "date": "2027-02-09"
  },
  {
   "class": "1HVT",
@@ -2224,7 +2223,7 @@
   "ex": "33",
   "href": "1HVT/6.2C-solving-equations-step-by-step-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-09"
+  "date": "2027-02-10"
  },
  {
   "class": "1HVT",
@@ -2234,7 +2233,7 @@
   "ex": "41",
   "href": "1HVT/6.3A-types-of-lines-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-10"
+  "date": "2027-02-11"
  },
  {
   "class": "1HVT",
@@ -2244,7 +2243,7 @@
   "ex": "47",
   "href": "1HVT/6.3B-a-line-through-two-points-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-11"
+  "date": "2027-02-12"
  },
  {
   "class": "1HVT",
@@ -2254,7 +2253,7 @@
   "ex": "58",
   "href": "1HVT/6.4A-simplifying-and-three-step-equations-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-16"
+  "date": "2027-02-17"
  },
  {
   "class": "1HVT",
@@ -2264,7 +2263,7 @@
   "ex": "64",
   "href": "1HVT/6.4B-equations-with-fractions-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-17"
+  "date": "2027-02-18"
  },
  {
   "class": "1HVT",
@@ -2274,7 +2273,7 @@
   "ex": "75",
   "href": "1HVT/6.5A-a-certain-result-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-18"
+  "date": "2027-02-19"
  },
  {
   "class": "1HVT",
@@ -2284,7 +2283,7 @@
   "ex": "79",
   "href": "1HVT/6.5B-the-same-result-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-19"
+  "date": "2027-03-02"
  },
  {
   "class": "1HVT",
@@ -2294,7 +2293,7 @@
   "ex": "",
   "href": "1HVT/6.X-test-prep-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-02"
+  "date": "2027-03-03"
  },
  {
   "class": "1HVT",
@@ -2484,7 +2483,7 @@
   "ex": "11",
   "href": "2VTb/6.1B-equations-with-fractions-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-02"
+  "date": "2027-02-04"
  },
  {
   "class": "2HT",
@@ -2504,7 +2503,7 @@
   "ex": "15",
   "href": "2VTb/6.1C-point-of-intersection-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-03"
+  "date": "2027-02-05"
  },
  {
   "class": "2HT",
@@ -2524,7 +2523,7 @@
   "ex": "25",
   "href": "2VTb/6.2A-linear-inequalities-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-09"
+  "date": "2027-02-11"
  },
  {
   "class": "2HT",
@@ -2544,7 +2543,7 @@
   "ex": "33",
   "href": "2VTb/6.2B-solving-linear-inequalities-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-10"
+  "date": "2027-02-12"
  },
  {
   "class": "2HT",
@@ -2584,7 +2583,7 @@
   "ex": "46",
   "href": "2VTb/6.3B-taking-the-square-root-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-02"
+  "date": "2027-03-03"
  },
  {
   "class": "2HT",
@@ -2614,7 +2613,7 @@
   "ex": "56",
   "href": "2VTb/6.4A-solving-by-factorising-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-03"
+  "date": "2027-03-04"
  },
  {
   "class": "2VTb",
@@ -2624,7 +2623,7 @@
   "ex": "77",
   "href": "2VTb/6.5A-the-quadratic-formula-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-09"
+  "date": "2027-03-11"
  },
  {
   "class": "2HT",
@@ -2643,7 +2642,7 @@
   "ex": "",
   "href": "2VTb/6.X-formative-test-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-16"
+  "date": "2027-03-12"
  },
  {
   "class": "3HT",
@@ -2653,7 +2652,7 @@
   "ex": "",
   "href": "3HT/5.X-formative-test-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-11"
+  "date": "2027-02-09"
  },
  {
   "class": "3HT",
@@ -2663,7 +2662,7 @@
   "ex": "6",
   "href": "3HT/6.1A-similar-right-angled-triangles-lesson.html",
   "kind": "lesson",
-  "date": "2027-02-17"
+  "date": "2027-02-16"
  },
  {
   "class": "3HT",
@@ -2673,7 +2672,7 @@
   "ex": "30",
   "href": "3HT/6.2B-soh-cah-toa-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-03"
+  "date": "2027-03-02"
  },
  {
   "class": "3HT",
@@ -2683,7 +2682,7 @@
   "ex": "41",
   "href": "3HT/6.3A-the-length-of-a-side-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-04"
+  "date": "2027-03-03"
  },
  {
   "class": "3HT",
@@ -2693,7 +2692,7 @@
   "ex": "48",
   "href": "3HT/6.3B-calculating-angles-lesson.html",
   "kind": "lesson",
-  "date": "2027-03-05"
+  "date": "2027-03-04"
  },
  {
   "class": "3HT",
